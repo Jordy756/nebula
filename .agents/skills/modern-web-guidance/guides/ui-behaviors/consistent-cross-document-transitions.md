@@ -50,10 +50,11 @@ If a non-blocking script in the `<head>` must run before the transition animates
   <!--
     DO: Mark layout-critical scripts with blocking="render".
   -->
-  <script type="module" blocking="render">
+  <script type=module blocking="render">
     // Example: apply a stored theme before the page renders,
     // so the transition snapshot reflects the correct theme.
-    document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
+    document.documentElement.dataset.theme =
+      localStorage.getItem('theme') || 'light';
   </script>
 </head>
 ```
@@ -72,7 +73,7 @@ Even when no individual elements have a `view-transition-name`, the default `roo
 
 ```html
 <head>
-  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/styles.css">
 
   <!--
     DO: Block rendering until the main content area is parsed,
@@ -80,7 +81,7 @@ Even when no individual elements have a `view-transition-name`, the default `roo
     snapshot the page before visible content exists in the DOM,
     causing the cross-fade to reveal a blank or partial page.
   -->
-  <link rel="expect" href="#main-content" blocking="render" />
+  <link rel="expect" href="#main-content" blocking="render">
 </head>
 <body>
   <header>...</header>
@@ -101,7 +102,7 @@ Because `<link rel="expect">` only pauses rendering until the target DOM element
 
 ```html
 <head>
-  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/styles.css">
 
   <!--
     DO: Preload critical transition images so their pixels are
@@ -109,7 +110,7 @@ Because `<link rel="expect">` only pauses rendering until the target DOM element
     <link rel="expect"> only waits for the DOM element to be parsed,
     NOT for image pixels to download or decode.
   -->
-  <link rel="preload" as="image" href="/img/product.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="/img/product.webp" fetchpriority="high">
 
   <!--
     DO: Block rendering until the element participating in the
@@ -117,7 +118,7 @@ Because `<link rel="expect">` only pauses rendering until the target DOM element
     may start the transition before #hero exists, causing the
     morph to degrade to a fade-out/fade-in.
   -->
-  <link rel="expect" href="#hero" blocking="render" />
+  <link rel="expect" href="#hero" blocking="render">
 
   <!--
     When multiple blocking="render" resources are present,
@@ -136,7 +137,13 @@ Because `<link rel="expect">` only pauses rendering until the target DOM element
       as a sizing fallback so the snapshot captures the correct layout
       box even if image decoding is still in progress.
     -->
-    <img style="view-transition-name: hero-image" src="/img/product.webp" width="800" height="600" alt="Product" />
+    <img
+      style="view-transition-name: hero-image"
+      src="/img/product.webp"
+      width="800"
+      height="600"
+      alt="Product"
+    >
   </section>
 </body>
 ```
@@ -153,8 +160,18 @@ Different viewport sizes may show different amounts of content above the fold. U
     so block until both are parsed. On narrow screens, only the
     hero is visible initially.
   -->
-  <link rel="expect" href="#hero" blocking="render" media="screen and (width <= 768px)" />
-  <link rel="expect" href="#sidebar" blocking="render" media="screen and (width > 768px)" />
+  <link
+    rel="expect"
+    href="#hero"
+    blocking="render"
+    media="screen and (width <= 768px)"
+  >
+  <link
+    rel="expect"
+    href="#sidebar"
+    blocking="render"
+    media="screen and (width > 768px)"
+  >
 </head>
 ```
 

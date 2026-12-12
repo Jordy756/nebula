@@ -26,9 +26,7 @@ const ALLOWLIST_DESTS = new Set(['document', 'iframe', 'worker', 'sharedworker',
 // - Strips a bare trailing slash on origin-only URLs (e.g. from new URL(...).href)
 //   so all subpaths on the origin are permitted instead of only "/".
 export function normalizeAllowlistPattern(rawPattern) {
-  const trimmed = String(rawPattern)
-    .trim()
-    .replace(/^ws(s?):\/\//i, 'http$1://');
+  const trimmed = String(rawPattern).trim().replace(/^ws(s?):\/\//i, 'http$1://');
   if (!/^https?:\/\//i.test(trimmed)) {
     throw new Error(`Pattern must include an http:// or https:// scheme: ${rawPattern}`);
   }
@@ -63,9 +61,7 @@ export function buildConnectionAllowlistHeader({
   if (redirects === 'allow') header += '; redirects=allow';
   if (webrtc === 'allow') header += '; webrtc=allow';
   if (reportTo) {
-    const endpointToken = String(reportTo)
-      .trim()
-      .replace(/^"+|"+$/g, '');
+    const endpointToken = String(reportTo).trim().replace(/^"+|"+$/g, '');
     header += `; report-to=${endpointToken}`;
   }
   return header;

@@ -8,8 +8,7 @@ Build a button that copies the text of another element (code block, inline value
 
 ```html
 <!-- Custom commands MUST start with "--". commandfor is the id of the element whose text is copied. -->
-<span class="copy">
-  <!-- positioning context for the bubble -->
+<span class="copy"> <!-- positioning context for the bubble -->
   <!-- aria-label names the content being copied; several bare "Copy" buttons are indistinguishable to screen readers -->
   <button type="button" class="copy-button" command="--copy" commandfor="snippet" aria-label="Copy CSS code">
     <!-- Decorative icon, rendered however the codebase renders icons -->
@@ -36,12 +35,9 @@ let selectedText = ''; // set by the optional selection popover (step 3)
 
 async function copy(button, target, command = '--copy') {
   // Form controls expose text via .value; innerText (unlike textContent) keeps rendered line breaks
-  const text =
-    command === '--copy-selection'
-      ? selectedText
-      : target.matches('input, textarea')
-        ? target.value
-        : target.innerText.trim();
+  const text = command === '--copy-selection'
+    ? selectedText
+    : target.matches('input, textarea') ? target.value : target.innerText.trim();
   if (!text) return;
   try {
     await navigator.clipboard.writeText(text);
@@ -53,13 +49,9 @@ async function copy(button, target, command = '--copy') {
 
 // `command` events do not bubble: listen in the capture phase on document.
 // event.source is the clicked button; event.target is the commandfor element.
-document.addEventListener(
-  'command',
-  (event) => {
-    if (event.command.startsWith('--copy')) copy(event.source, event.target, event.command);
-  },
-  true,
-);
+document.addEventListener('command', (event) => {
+  if (event.command.startsWith('--copy')) copy(event.source, event.target, event.command);
+}, true);
 ```
 
 - **One element for sighted and screen reader users:** `report()` sets `data-copied` (or `data-failed`) on the button and writes the message into the bubble, which is both the visible feedback and the live region. Sighted and screen reader users then get the same message for both outcomes. Keep messages short ("Copied", "Copy failed").
@@ -82,15 +74,11 @@ function report(button, ok) {
   void button.offsetWidth; // restart the CSS animation
   button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
   requestAnimationFrame(() => (tip.textContent = message));
-  timers.set(
-    button,
-    setTimeout(() => {
-      // 2000ms is an example value
-      button.removeAttribute('data-copied');
-      button.removeAttribute('data-failed');
-      tip.textContent = '';
-    }, 2000),
-  );
+  timers.set(button, setTimeout(() => { // 2000ms is an example value
+    button.removeAttribute('data-copied');
+    button.removeAttribute('data-failed');
+    tip.textContent = '';
+  }, 2000));
 }
 ```
 
@@ -110,38 +98,19 @@ When a page repeats copyable elements (code blocks, list rows, token or ID cells
 
 ```css
 /* Touch devices (no hover): the button stays visible, so keep it in flow where it cannot cover content */
-.copyable {
-  display: flex;
-  align-items: start;
-  gap: 0.5rem;
-}
-.copyable .copy {
-  flex: none;
-  order: 1;
-}
+.copyable { display: flex; align-items: start; gap: .5rem; }
+.copyable .copy { flex: none; order: 1; }
 
 /* Only hide where hover exists; the overlay is then revealed on demand */
 @media (hover: hover) {
-  .copyable {
-    display: block;
-    position: relative;
-  }
-  .copyable .copy {
-    position: absolute;
-    inset-block-start: 0.5rem;
-    inset-inline-end: 0.5rem;
-  } /* .copy is the bubble's positioning context, so move it, not the button */
-  .copyable .copy-button {
-    opacity: 0;
-    transition: opacity 0.15s;
-  }
+  .copyable { display: block; position: relative; }
+  .copyable .copy { position: absolute; inset-block-start: .5rem; inset-inline-end: .5rem; } /* .copy is the bubble's positioning context, so move it, not the button */
+  .copyable .copy-button { opacity: 0; transition: opacity .15s; }
   .copyable:hover .copy-button,
   .copyable:focus-within .copy-button,
   .copyable .copy-button:focus-visible,
   .copyable .copy-button[data-copied],
-  .copyable .copy-button[data-failed] {
-    opacity: 1;
-  }
+  .copyable .copy-button[data-failed] { opacity: 1; }
 }
 ```
 
@@ -228,15 +197,14 @@ With a bundler or import map:
 
 ```js
 // MANDATORY: Feature detect 'popover' on HTMLElement.prototype.
-if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
-  import('@oddbird/popover-polyfill');
+if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+  import("@oddbird/popover-polyfill");
 }
 ```
 
 If not using a package manager, import from a CDN, e.g. `"https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js"`.
 
 Caveats when using the polyfill:
-
 - Do NOT use the `popover` IDL attribute for any code that may run before the polyfill is fully loaded. It will not be mirrored as an attribute, the popover will not be picked up by the polyfill, and the property will be shadowing the accessor the polyfill adds forever. Use `setAttribute()`/`removeAttribute()` instead.
 - **Styling caveat:** The polyfill cannot define the real `:popover-open` pseudo-class, so it applies a `.\:popover-open` class instead. **MANDATORY:** Combine the two with `:is()` or `:where()`, otherwise browsers that lack `:popover-open` discard the entire rule:
 
@@ -276,3 +244,4 @@ let lastMessage = '';
 if (message === lastMessage) message += '\u00A0'; // differs from the last one, so it is announced
 lastMessage = message;
 ```
+

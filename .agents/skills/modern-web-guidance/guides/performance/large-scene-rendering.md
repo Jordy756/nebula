@@ -49,10 +49,8 @@ async function createGpuDevice({ f16 = false, largeBuffers = false } = {}) {
     const requiredLimits = {};
     if (largeBuffers) {
       requiredLimits.maxBufferSize = Math.min(LARGE_BUFFER_BYTES, adapter.limits.maxBufferSize);
-      requiredLimits.maxStorageBufferBindingSize = Math.min(
-        LARGE_BUFFER_BYTES,
-        adapter.limits.maxStorageBufferBindingSize,
-      );
+      requiredLimits.maxStorageBufferBindingSize =
+        Math.min(LARGE_BUFFER_BYTES, adapter.limits.maxStorageBufferBindingSize);
     }
     const device = await adapter.requestDevice({
       requiredFeatures: supportsF16 ? ['shader-f16'] : [],
@@ -114,8 +112,7 @@ async function recordSceneBundle(device, format, cameraBindGroup, objects) {
 
   let pipeline = null;
   let mesh = null;
-  for (const object of objects) {
-    // Sorted by pipeline, then mesh
+  for (const object of objects) { // Sorted by pipeline, then mesh
     if (object.pipeline !== pipeline) {
       pipeline = object.pipeline;
       encoder.setPipeline(pipeline);
@@ -145,14 +142,12 @@ function renderFrame() {
 
   const commandEncoder = device.createCommandEncoder();
   const renderPass = commandEncoder.beginRenderPass({
-    colorAttachments: [
-      {
-        view: context.getCurrentTexture().createView(),
-        clearValue: { r: 0.05, g: 0.08, b: 0.14, a: 1 },
-        loadOp: 'clear',
-        storeOp: 'store',
-      },
-    ],
+    colorAttachments: [{
+      view: context.getCurrentTexture().createView(),
+      clearValue: { r: 0.05, g: 0.08, b: 0.14, a: 1 },
+      loadOp: 'clear',
+      storeOp: 'store',
+    }],
   });
 
   renderPass.executeBundles([sceneBundle]); // Replays every recorded draw call

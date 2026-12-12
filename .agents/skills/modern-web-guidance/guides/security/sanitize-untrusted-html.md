@@ -33,9 +33,9 @@ When using `Element.setHTML()` and `Document.parseHTML()`, the default `Sanitize
 ```javascript
 // Define a restrictive configuration that only allows the specified elements and attributes.
 const config = {
-  elements: ['p', 'b', 'i', 'strong', 'em'],
-  attributes: ['class'],
-  replaceWithChildrenElements: ['div'],
+  elements: ["p", "b", "i", "strong", "em"],
+  attributes: ["class"],
+  replaceWithChildrenElements: ['div']
 };
 
 const mySanitizer = new Sanitizer(config);
@@ -71,8 +71,8 @@ const customDoc = Document.parseHTML(rawHTML, {
   sanitizer: {
     // 'html' and 'body' are required here; omitting either leaves customDoc.body null
     elements: ['html', 'body', 'p', 'b', 'i', 'strong', 'em'],
-    attributes: ['class'],
-  },
+    attributes: ['class']
+  }
 });
 preview.replaceChildren(...customDoc.body.childNodes);
 ```
@@ -109,7 +109,7 @@ export async function safeSetHTML(el, html) {
       // Match the native Sanitizer: strip aria-*/data-* and disallowed element content
       ALLOW_ARIA_ATTR: false,
       ALLOW_DATA_ATTR: false,
-      KEEP_CONTENT: false,
+      KEEP_CONTENT: false
     });
   }
 }

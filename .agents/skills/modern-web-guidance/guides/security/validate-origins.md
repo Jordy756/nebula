@@ -187,7 +187,8 @@ export function checkSameSiteWithFallback(candidate) {
     return (
       candidateUrl.origin !== 'null' &&
       candidateUrl.protocol === trustedUrl.protocol &&
-      (candidateUrl.hostname === TRUSTED_SITE_DOMAIN || candidateUrl.hostname.endsWith(`.${TRUSTED_SITE_DOMAIN}`))
+      (candidateUrl.hostname === TRUSTED_SITE_DOMAIN ||
+        candidateUrl.hostname.endsWith(`.${TRUSTED_SITE_DOMAIN}`))
     );
   } catch {
     return false;

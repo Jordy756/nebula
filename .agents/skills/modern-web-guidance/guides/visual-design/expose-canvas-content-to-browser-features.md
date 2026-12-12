@@ -28,13 +28,20 @@ if ('content' in HTMLCanvasElement.prototype) {
 ```js
 const observer = new ResizeObserver(([entry]) => {
   const dpc = entry.devicePixelContentBoxSize;
-  canvas.width = dpc ? dpc[0].inlineSize : Math.round(entry.contentRect.width * window.devicePixelRatio);
-  canvas.height = dpc ? dpc[0].blockSize : Math.round(entry.contentRect.height * window.devicePixelRatio);
+  canvas.width = dpc
+    ? dpc[0].inlineSize
+    : Math.round(entry.contentRect.width * window.devicePixelRatio);
+  canvas.height = dpc
+    ? dpc[0].blockSize
+    : Math.round(entry.contentRect.height * window.devicePixelRatio);
 });
 
 const supportsDevicePixelContentBox =
-  typeof ResizeObserverEntry !== 'undefined' && 'devicePixelContentBoxSize' in ResizeObserverEntry.prototype;
-const options = supportsDevicePixelContentBox ? { box: 'device-pixel-content-box' } : {};
+  typeof ResizeObserverEntry !== "undefined" &&
+  "devicePixelContentBoxSize" in ResizeObserverEntry.prototype;
+const options = supportsDevicePixelContentBox
+  ? { box: "device-pixel-content-box" }
+  : {};
 observer.observe(canvas, options);
 ```
 
@@ -83,14 +90,14 @@ function allocateElementTexture(gl, texture, state, width, height) {
 
   gl.texImage2D(
     gl.TEXTURE_2D,
-    0, // Mipmap level
-    gl.RGBA8, // Internal format: 8 bits per RGBA channel
-    width, // Size in canvas grid pixels
+    0,                // Mipmap level
+    gl.RGBA8,         // Internal format: 8 bits per RGBA channel
+    width,            // Size in canvas grid pixels
     height,
-    0, // Border: must be 0
-    gl.RGBA, // Format and type that match RGBA8
+    0,                // Border: must be 0
+    gl.RGBA,          // Format and type that match RGBA8
     gl.UNSIGNED_BYTE,
-    null, // null reserves GPU memory without uploading pixels
+    null              // null reserves GPU memory without uploading pixels
   );
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   state.width = width;
@@ -143,8 +150,11 @@ function ensureElementTexture(device, state, width, height) {
   state.texture?.destroy();
   state.texture = device.createTexture({
     size: { width, height },
-    format: 'rgba8unorm',
-    usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST | GPUTextureUsage.RENDER_ATTACHMENT,
+    format: "rgba8unorm",
+    usage:
+      GPUTextureUsage.TEXTURE_BINDING |
+      GPUTextureUsage.COPY_DST |
+      GPUTextureUsage.RENDER_ATTACHMENT,
   });
   return state.texture; // Recreate the bind groups that used the previous texture.
 }
@@ -228,16 +238,15 @@ The browser needs to know where the HTML element is drawn, so that its DOM posit
 
 Then pass the transform to `canvas.updateElementGeometry()` as `canvasTransform`. This moves the HTML element to sit directly on top of its rendered pixels. This ensures that when a user clicks a button or selects text, they are actually hitting the real HTML element. The browser also uses the transform for the element's accessibility bounds, for example, for screen reader focus rings:
 
-```js
-canvas.updateElementGeometry(targetHTMLElement, {
-  canvasTransform: computeCanvasTransform(canvas, targetHTMLElement, htmlElementMVP),
-});
-```
+  ```js
+  canvas.updateElementGeometry(targetHTMLElement, {
+    canvasTransform: computeCanvasTransform(canvas, targetHTMLElement, htmlElementMVP),
+  });
+  ```
 
 Use these options to control hit testing:
-
-- Each `updateElementGeometry()` call moves the element to the top of the hit-testing order. Pass `{ preserveHitTestOrder: true }` to keep its position.
-- Call `canvas.clearElementGeometry(element)` to remove an element from hit testing, for example, when you hide it.
+  - Each `updateElementGeometry()` call moves the element to the top of the hit-testing order. Pass `{ preserveHitTestOrder: true }` to keep its position.
+  - Call `canvas.clearElementGeometry(element)` to remove an element from hit testing, for example, when you hide it.
 
 ## Example code
 
@@ -246,16 +255,18 @@ Use these options to control hit testing:
 ```html
 <canvas id="canvas" content="drawable" style="width: 400px; height: 200px;">
   <div id="ui-element" drawable>
-    <p>This text is rendered inside the canvas but is present in the DOM tree.</p>
+    <p>
+      This text is rendered inside the canvas but is present in the DOM tree.
+    </p>
     <input type="email" name="email" placeholder="enter your email" />
     <button type="button">Submit</button>
   </div>
 </canvas>
 
 <script>
-  const canvas = document.getElementById('canvas');
-  const ctx = canvas.getContext('2d');
-  const uiElement = document.getElementById('ui-element');
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+  const uiElement = document.getElementById("ui-element");
 
   canvas.onpaint = () => {
     ctx.reset();
@@ -267,14 +278,21 @@ Use these options to control hit testing:
   // Handle resizing to match device pixels
   const observer = new ResizeObserver(([entry]) => {
     const dpc = entry.devicePixelContentBoxSize;
-    canvas.width = dpc ? dpc[0].inlineSize : Math.round(entry.contentRect.width * window.devicePixelRatio);
-    canvas.height = dpc ? dpc[0].blockSize : Math.round(entry.contentRect.height * window.devicePixelRatio);
+    canvas.width = dpc
+      ? dpc[0].inlineSize
+      : Math.round(entry.contentRect.width * window.devicePixelRatio);
+    canvas.height = dpc
+      ? dpc[0].blockSize
+      : Math.round(entry.contentRect.height * window.devicePixelRatio);
     canvas.requestPaint();
   });
 
   const supportsDevicePixelContentBox =
-    typeof ResizeObserverEntry !== 'undefined' && 'devicePixelContentBoxSize' in ResizeObserverEntry.prototype;
-  const options = supportsDevicePixelContentBox ? { box: 'device-pixel-content-box' } : {};
+    typeof ResizeObserverEntry !== "undefined" &&
+    "devicePixelContentBoxSize" in ResizeObserverEntry.prototype;
+  const options = supportsDevicePixelContentBox
+    ? { box: "device-pixel-content-box" }
+    : {};
   observer.observe(canvas, options);
 </script>
 ```
@@ -290,9 +308,9 @@ Use these options to control hit testing:
 </canvas>
 
 <script>
-  const canvas = document.getElementById('canvas');
-  const gl = canvas.getContext('webgl2');
-  const uiElement = document.getElementById('ui-element');
+  const canvas = document.getElementById("canvas");
+  const gl = canvas.getContext("webgl2");
+  const uiElement = document.getElementById("ui-element");
 
   // getElementImageSize(), allocateElementTexture(), and uploadElementWebGL()
   // are defined in step 5.
@@ -331,9 +349,9 @@ Use these options to control hit testing:
 </canvas>
 
 <script>
-  const canvas = document.getElementById('canvas');
-  const context = canvas.getContext('webgpu');
-  const uiElement = document.getElementById('ui-element');
+  const canvas = document.getElementById("canvas");
+  const context = canvas.getContext("webgpu");
+  const uiElement = document.getElementById("ui-element");
 
   // getElementImageSize() and ensureElementTexture() are defined in step 5.
   // computeCanvasTransform() is defined in step 6.

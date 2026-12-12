@@ -18,7 +18,7 @@ MANDATORY: Put `aria-busy="true"` on the container and scope every skeleton styl
 <p class="loading-status" role="status"></p>
 <section class="cards skeleton" aria-busy="true" inert aria-hidden="true">
   <article>
-    <img src="/images/launch-event.jpg" alt="Crowd at the product launch event" width="160" height="100" />
+    <img src="/images/launch-event.jpg" alt="Crowd at the product launch event" width="160" height="100">
     <h2></h2>
     <p></p>
     <a href="/more"></a>
@@ -37,15 +37,12 @@ MANDATORY: Put `aria-busy="true"` on the container and scope every skeleton styl
 const status = document.querySelector('.loading-status');
 let lastMessage = ''; // One per status element
 // Set the text after the region exists; the 100ms delay is an example value
-const startLoading = (message) =>
-  setTimeout(() => {
-    if (message === lastMessage) message += '\u00A0'; // Differs from the last one, so VoiceOver announces it again
-    lastMessage = message;
-    status.textContent = message;
-  }, 100);
-const finishLoading = () => {
-  status.textContent = '';
-};
+const startLoading = (message) => setTimeout(() => {
+  if (message === lastMessage) message += '\u00A0'; // Differs from the last one, so VoiceOver announces it again
+  lastMessage = message;
+  status.textContent = message;
+}, 100);
+const finishLoading = () => { status.textContent = ''; };
 ```
 
 ## 2. Colors
@@ -56,13 +53,13 @@ MANDATORY: Handle forced colors. It replaces text and background colors, so the 
 
 ```css
 @media (forced-colors: active) {
-  .skeleton[aria-busy='true'] {
+  .skeleton[aria-busy="true"] {
     --skeleton-tone: GrayText;
     --skeleton-highlight: GrayText; /* Same as the tone, so there is no shimmer */
   }
 
   /* On the placeholders, not the container: the property inherits to the cards' borders */
-  .skeleton[aria-busy='true'] :is(p, h2, li, a, input, button, img, video, canvas) {
+  .skeleton[aria-busy="true"] :is(p, h2, li, a, input, button, img, video, canvas) {
     forced-color-adjust: none;
   }
 }
@@ -77,13 +74,11 @@ Text, standalone links and list items share one rule that hides the content and 
    Reads --bar-height, --bar-gap and --bar-radius from the element it is used on. */
 @function --skeleton-bar(--i <number>: 0, --end <length-percentage>: 100%, --start <length>: 0px) {
   --y: calc(var(--i) * (var(--bar-height) + var(--bar-gap)) + var(--bar-gap) / 2);
-  result:
-    move to calc(var(--start) + var(--bar-radius)) var(--y),
+  result: move to calc(var(--start) + var(--bar-radius)) var(--y),
     hline to calc(var(--end) - var(--bar-radius)),
     arc to var(--end) calc(var(--y) + var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
     vline to calc(var(--y) + var(--bar-height) - var(--bar-radius)),
-    arc to calc(var(--end) - var(--bar-radius)) calc(var(--y) + var(--bar-height)) of var(--bar-radius)
-      var(--bar-radius) cw,
+    arc to calc(var(--end) - var(--bar-radius)) calc(var(--y) + var(--bar-height)) of var(--bar-radius) var(--bar-radius) cw,
     hline to calc(var(--start) + var(--bar-radius)),
     arc to var(--start) calc(var(--y) + var(--bar-height) - var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
     vline to calc(var(--y) + var(--bar-radius)),
@@ -91,7 +86,7 @@ Text, standalone links and list items share one rule that hides the content and 
     close;
 }
 
-.skeleton[aria-busy='true'] :is(p, h2, li, a:where(:not(:is(p, li, h1, h2, h3) a))) {
+.skeleton[aria-busy="true"] :is(p, h2, li, a:where(:not(:is(p, li, h1, h2, h3) a))) {
   /* Bar height follows the element's own glyphs, and the gap fills the rest of the line,
      so bars sit on the real line pitch for any font size or leading. No per-element overrides. */
   --bar-height: 1.25cap; /* Real text reads taller than its cap height alone */
@@ -100,7 +95,7 @@ Text, standalone links and list items share one rule that hides the content and 
   display: block;
   min-block-size: calc(var(--lines, 1) * 1lh); /* Reserves the height of the real text lines */
   line-clamp: var(--lines, 1); /* Limits real text to the bar count (see Fallbacks) */
-  overflow: hidden; /* Clips whatever the clamp or fallback cuts off */
+  overflow: hidden;      /* Clips whatever the clamp or fallback cuts off */
   user-select: none;
   color: transparent;
   text-decoration: none; /* Link underlines would otherwise show through */
@@ -109,22 +104,19 @@ Text, standalone links and list items share one rule that hides the content and 
 }
 
 /* Inline links keep their own color and underline, so make them inherit the hidden text */
-.skeleton[aria-busy='true'] :is(p, h2, li) a {
-  color: inherit;
-  text-decoration: none;
-}
+.skeleton[aria-busy="true"] :is(p, h2, li) a { color: inherit; text-decoration: none; }
 
 /* Each bar is --skeleton-bar(line index, end position); --lines is the bar count (default 1) */
-.skeleton[aria-busy='true'] h2 {
+.skeleton[aria-busy="true"] h2 {
   --bars: shape(from 0 0, --skeleton-bar(0, 88%));
 }
 
-.skeleton[aria-busy='true'] p {
+.skeleton[aria-busy="true"] p {
   --lines: 3;
   --bars: shape(from 0 0, --skeleton-bar(0, 100%), --skeleton-bar(1, 92%), --skeleton-bar(2, 68%));
 }
 
-.skeleton[aria-busy='true'] a:where(:not(:is(p, li, h1, h2, h3) a)) {
+.skeleton[aria-busy="true"] a:where(:not(:is(p, li, h1, h2, h3) a)) {
   --bars: shape(from 0 0, --skeleton-bar(0, 42%));
 }
 ```
@@ -140,48 +132,48 @@ For more than one bar, call `--skeleton-bar()` once per bar with its index and e
 Bars reused across elements can be memoized once in the shared rule, named by index and end position, so each element only lists them. They resolve against each element's own `--bar-*` values.
 
 ```css
-.skeleton[aria-busy='true'] :is(p, h2, li, a:where(:not(:is(p, li, h1, h2, h3) a))) {
+.skeleton[aria-busy="true"] :is(p, h2, li, a:where(:not(:is(p, li, h1, h2, h3) a))) {
   --skeleton-bar-0: --skeleton-bar(0);
   --skeleton-bar-1-92p: --skeleton-bar(1, 92%);
 }
 
-.skeleton[aria-busy='true'] p {
+.skeleton[aria-busy="true"] p {
   --bars: shape(from 0 0, var(--skeleton-bar-0), var(--skeleton-bar-1-92p), --skeleton-bar(2, 68%));
 }
 ```
 
-| Element   | Treatment                                                                                                                                                                                                                                  |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `h1`–`h3` | 1 bar, sized by the heading's own font size so hierarchy matches the real template. For headings that usually wrap, add a second `--skeleton-bar()` and set `--lines: 2`                                                                   |
-| `p`       | 3 bars, last one shorter like a real paragraph. A paragraph that is one line in the real template (a byline or metadata row, for example `p:has(> time)`) gets 1 short bar and `--lines: 1`, so the card does not read as extra paragraphs |
-| `li`      | 1 bar each, drawn by `li::after`, with the native marker replaced by a `li::before` dot (see Lists); vary widths. Leave the list's padding alone so the indent matches the real list                                                       |
-| `a`       | Standalone link (not inside `p`, `li` or a heading): 1 short bar (ending at 42%). Inline links are hidden with the surrounding text                                                                                                        |
+| Element | Treatment |
+|---|---|
+| `h1`–`h3` | 1 bar, sized by the heading's own font size so hierarchy matches the real template. For headings that usually wrap, add a second `--skeleton-bar()` and set `--lines: 2` |
+| `p` | 3 bars, last one shorter like a real paragraph. A paragraph that is one line in the real template (a byline or metadata row, for example `p:has(> time)`) gets 1 short bar and `--lines: 1`, so the card does not read as extra paragraphs |
+| `li` | 1 bar each, drawn by `li::after`, with the native marker replaced by a `li::before` dot (see Lists); vary widths. Leave the list's padding alone so the indent matches the real list |
+| `a` | Standalone link (not inside `p`, `li` or a heading): 1 short bar (ending at 42%). Inline links are hidden with the surrounding text |
 
 ## 4. Lists
 
 Items are one line tall like the text, not tall blocks: hide the native marker and draw the bullet with `li::before`, because a `::marker` cannot be sized reliably. Set `list-style: none` and make the item `position: relative`, clear its own fill, and draw the bar with `li::after` using the shared `--bar-height` and `--bar-radius`, so list items match the other bars. Place the dot in `em` units so it scales with the item's text, in the flat `--skeleton-tone` color. Leave the list's `padding-inline-start` untouched so the indent matches the loaded list and nothing shifts when loading finishes. Set `clip-path: none` and `overflow: visible` so the dot, which sits outside the item, is not clipped. This applies to numbered lists too.
 
 ```css
-.skeleton[aria-busy='true'] li {
-  list-style: none; /* Hides the native marker */
+.skeleton[aria-busy="true"] li {
+  list-style: none;      /* Hides the native marker */
   position: relative;
-  background: none; /* The bar is drawn by ::after */
-  clip-path: none; /* Would clip the dot outside the item */
-  overflow: visible; /* Lets the dot show */
+  background: none;      /* The bar is drawn by ::after */
+  clip-path: none;       /* Would clip the dot outside the item */
+  overflow: visible;     /* Lets the dot show */
 
   &::before,
   &::after {
-    content: '';
+    content: "";
     position: absolute;
     background-color: var(--skeleton-tone);
   }
 
   &::before {
     inset-inline-start: -1.25em;
-    inset-block-start: 0.5lh;
+    inset-block-start: .5lh;
     translate: 0 -50%;
-    inline-size: 0.6em; /* Scales with the item's text size */
-    block-size: 0.6em;
+    inline-size: .6em;   /* Scales with the item's text size */
+    block-size: .6em;
     border-radius: 50%;
   }
 
@@ -200,13 +192,13 @@ Items are one line tall like the text, not tall blocks: hide the native marker a
 Style the real `<img>`, `<video>` or `<canvas>` in place. Do not swap in a placeholder `<div>`. Push the picture out of the box so the tone shows through, and reserve space with `aspect-ratio`. This needs definite dimensions, so set `inline-size` (or `block-size`) as well.
 
 ```css
-.skeleton[aria-busy='true'] :is(img, video, canvas) {
+.skeleton[aria-busy="true"] :is(img, video, canvas) {
   background-color: var(--skeleton-tone);
   aspect-ratio: 16 / 10;
   object-position: -9999px 0; /* A length, not a percentage, moves the picture outside the box so it is clipped */
 }
 
-.skeleton[aria-busy='true'] .avatar {
+.skeleton[aria-busy="true"] .avatar {
   border-radius: 50%;
   aspect-ratio: 1;
 }
@@ -224,33 +216,31 @@ Elements that are themselves the visible shape and have no children with their o
 Containers such as a card, `<footer>` or `<nav>` keep their real background and layout. Style the text, media and controls inside them instead.
 
 ```css
-.skeleton[aria-busy='true'] :is(button, input) {
-  /* Add badge and chip selectors here */
+.skeleton[aria-busy="true"] :is(button, input) { /* Add badge and chip selectors here */
   color: transparent;
   border-color: transparent; /* Keeps the border width, so the box does not change size */
   caret-color: transparent;
-  background-image: none; /* Drop a real gradient; the shimmer sets its own */
+  background-image: none;    /* Drop a real gradient; the shimmer sets its own */
   user-select: none;
   background-color: var(--skeleton-tone);
 }
 
-.skeleton[aria-busy='true'] input::placeholder {
+.skeleton[aria-busy="true"] input::placeholder {
   color: transparent;
 }
 
-.skeleton[aria-busy='true'] button > * {
-  /* Add badge and chip selectors here too */
+.skeleton[aria-busy="true"] button > * { /* Add badge and chip selectors here too */
   visibility: hidden; /* Icons and nested elements keep their space but disappear */
 }
 ```
 
 Put a representative label in the skeleton markup (as in the example above) so the control gets its natural size. If the label is unknown, give an empty button a line box with `::before { content: "\200b" }` and size its inline axis with `ch` or `em`, not a fixed length.
 
-| Element     | Treatment                                                                                     |
-| ----------- | --------------------------------------------------------------------------------------------- |
-| `button`    | Own padding, border and radius, with the tone as its fill and the label hidden                |
-| `input`     | Own size, padding, border and radius, with the tone as its fill; value and placeholder hidden |
-| Badge, chip | Own padding and radius, with the tone as its fill and the text hidden                         |
+| Element | Treatment |
+|---|---|
+| `button` | Own padding, border and radius, with the tone as its fill and the label hidden |
+| `input` | Own size, padding, border and radius, with the tone as its fill; value and placeholder hidden |
+| Badge, chip | Own padding and radius, with the tone as its fill and the text hidden |
 
 ## 7. Simplify
 
@@ -286,7 +276,7 @@ If your Baseline target does not support `shape()` in `clip-path`, let other bro
 
 ```css
 @supports not (clip-path: shape(from 0 0, close)) {
-  .skeleton[aria-busy='true'] :is(p, h2, li, a:where(:not(:is(p, li, h1, h2, h3) a))) {
+  .skeleton[aria-busy="true"] :is(p, h2, li, a:where(:not(:is(p, li, h1, h2, h3) a))) {
     border-radius: var(--bar-radius);
   }
 }
@@ -303,9 +293,8 @@ Unsupported in: Firefox and Safari.
 If your Baseline target does not support `@function`, do not use CSS functions at all: write each bar out as a `shape()` subpath in `--bars`, and the same for the bullet's two arcs. Browsers without `@function` otherwise drop the `--bars` value and show a solid `--skeleton-tone` fill without bars. A single bar ending at 42%:
 
 ```css
-.skeleton[aria-busy='true'] a:where(:not(:is(p, li, h1, h2, h3) a)) {
-  --bars: shape(
-    from var(--bar-radius) 0,
+.skeleton[aria-busy="true"] a:where(:not(:is(p, li, h1, h2, h3) a)) {
+  --bars: shape(from var(--bar-radius) 0,
     hline to calc(42% - var(--bar-radius)),
     arc to 42% var(--bar-radius) of var(--bar-radius) var(--bar-radius) cw,
     vline to calc(var(--bar-height) - var(--bar-radius)),
@@ -314,8 +303,7 @@ If your Baseline target does not support `@function`, do not use CSS functions a
     arc to 0 calc(var(--bar-height) - var(--bar-radius)) of var(--bar-radius) var(--bar-radius) cw,
     vline to var(--bar-radius),
     arc to var(--bar-radius) 0 of var(--bar-radius) var(--bar-radius) cw,
-    close
-  );
+    close);
 }
 ```
 
@@ -329,7 +317,7 @@ If your Baseline target does not support `line-clamp`, cap the height instead. `
 
 ```css
 @supports not (line-clamp: 1) {
-  .skeleton[aria-busy='true'] :is(p, h2, li, a:where(:not(:is(p, li, h1, h2, h3) a))) {
+  .skeleton[aria-busy="true"] :is(p, h2, li, a:where(:not(:is(p, li, h1, h2, h3) a))) {
     max-block-size: calc(var(--lines, 1) * 1lh);
   }
 }

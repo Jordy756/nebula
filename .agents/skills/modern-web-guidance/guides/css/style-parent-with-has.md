@@ -1,11 +1,9 @@
 # Style a Form Group When a Field Is Invalid with :has()
 
 ## The Problem
-
-Often, an error state requires styling elements _outside_ the input itself—for example, changing the color of a parent `fieldset` border, highlighting the `<label>`, or showing a global error icon in the card header. Historically, this required JavaScript to toggle classes on parent elements.
+Often, an error state requires styling elements *outside* the input itself—for example, changing the color of a parent `fieldset` border, highlighting the `<label>`, or showing a global error icon in the card header. Historically, this required JavaScript to toggle classes on parent elements.
 
 ## The Solution
-
 By combining `:has()` with `:user-invalid`, we can declaratively style any ancestor based on the validity state of a specific descendant. This keeps all presentation logic in CSS.
 
 ### Implementation Strategy
@@ -17,7 +15,6 @@ By combining `:has()` with `:user-invalid`, we can declaratively style any ances
 ## Implementation Guide
 
 ### 1. HTML Structure
-
 ```html
 <form>
   <div class="card-section">
@@ -28,14 +25,13 @@ By combining `:has()` with `:user-invalid`, we can declaratively style any ances
 
     <div class="field">
       <label for="username">Username</label>
-      <input type="text" id="username" required />
+      <input type="text" id="username" required>
     </div>
   </div>
 </form>
 ```
 
 ### 2. CSS
-
 ```css
 /* Default State */
 .card-section {
@@ -54,7 +50,7 @@ By combining `:has()` with `:user-invalid`, we can declaratively style any ances
 
 /* Change the icon too */
 .card-section:has(:user-invalid) .status-icon::after {
-  content: '⚠️' / 'Error';
+  content: "⚠️" / "Error";
 }
 ```
 
@@ -66,7 +62,6 @@ Baseline status for :user-valid and :user-invalid: Widely available. It's been B
 Supported by: Chrome 119 (Oct 2023), Edge 119 (Nov 2023), Firefox 88 (Apr 2021), and Safari 16.5 (May 2023).
 
 ### CSS for Fallback
-
 We use a class `.has-error` on the parent to mimic the `:has()` behavior.
 
 ```css
@@ -186,22 +181,18 @@ UserInvalidFallback.init(form);
 const supportsHas = CSS.supports('selector(:has(a))');
 if (!supportsHas) {
   // Listen for changes to form validity after interaction
-  form.addEventListener(
-    'blur',
-    (e) => {
-      if (!e.target.matches('input, select, textarea')) return;
+  form.addEventListener('blur', (e) => {
+    if (!e.target.matches('input, select, textarea')) return;
 
-      // Find the container we want to style (sync with CSS)
-      const container = e.target.closest('.card-section');
-      if (!container) return;
+    // Find the container we want to style (sync with CSS)
+    const container = e.target.closest('.card-section');
+    if (!container) return;
 
-      // Check if ANY input in this container is invalid. Match :user-invalid as well as the
-      // fallback class: a browser can support :user-invalid but not :has().
-      const hasError = container.querySelector(':is(:user-invalid, .user-invalid-fallback)');
-      container.classList.toggle('has-error-fallback', !!hasError);
-    },
-    true,
-  ); // Capture phase to ensure we run after the fallback's blur listener
+    // Check if ANY input in this container is invalid. Match :user-invalid as well as the
+    // fallback class: a browser can support :user-invalid but not :has().
+    const hasError = container.querySelector(':is(:user-invalid, .user-invalid-fallback)');
+    container.classList.toggle('has-error-fallback', !!hasError);
+  }, true); // Capture phase to ensure we run after the fallback's blur listener
 
   // Also handle input events for immediate cleanup
   form.addEventListener('input', (e) => {
@@ -214,21 +205,17 @@ if (!supportsHas) {
 
   // A submit attempt flags every failing field through the invalid event, the only event
   // it fires on fields the user never touched. invalid doesn't bubble, so use the capture phase.
-  form.addEventListener(
-    'invalid',
-    (e) => {
-      const container = e.target.closest('.card-section');
-      if (container) {
-        const hasError = container.querySelector(':is(:user-invalid, .user-invalid-fallback)');
-        container.classList.toggle('has-error-fallback', !!hasError);
-      }
-    },
-    true,
-  );
+  form.addEventListener('invalid', (e) => {
+    const container = e.target.closest('.card-section');
+    if (container) {
+      const hasError = container.querySelector(':is(:user-invalid, .user-invalid-fallback)');
+      container.classList.toggle('has-error-fallback', !!hasError);
+    }
+  }, true);
 
   // Handle form resets
   form.addEventListener('reset', () => {
-    form.querySelectorAll('.has-error-fallback').forEach((el) => {
+    form.querySelectorAll('.has-error-fallback').forEach(el => {
       el.classList.remove('has-error-fallback');
     });
   });
@@ -239,9 +226,9 @@ if (!supportsHas) {
 
 1.  **Accessibility**: Native `:user-invalid` does not automatically sync with ARIA attributes. Add the following JavaScript to keep `aria-invalid` in sync with the visual state:
 
-- Set `aria-invalid="false"` until `:user-invalid` matches, rather than leaving it unset. Firefox and Safari expose an empty `required` field as invalid from page load, and Chromium doesn't expose an empty `required` field as invalid after interaction unless `aria-invalid="true"` is set.
-- Link each field to its error message by setting the field's `data-error` attribute to the error message's `id` (`data-error="email-error"` for `<div id="email-error">`), and let the script list that `id` in `aria-describedby` only while the field is invalid. Don't reference the error from `aria-describedby` in the markup: the error element is always in the page, and text that `aria-describedby` references is announced even when it's hidden.
-- Announce an error that appears when the user leaves or changes a field through one polite live region for the page, a moment later so it doesn't talk over the next field. Don't make each error message a live region: a live region that is shown, rather than changed, isn't announced reliably. After a failed submit, move focus to the first invalid field so that its error is announced instead.
+* Set `aria-invalid="false"` until `:user-invalid` matches, rather than leaving it unset. Firefox and Safari expose an empty `required` field as invalid from page load, and Chromium doesn't expose an empty `required` field as invalid after interaction unless `aria-invalid="true"` is set.
+* Link each field to its error message by setting the field's `data-error` attribute to the error message's `id` (`data-error="email-error"` for `<div id="email-error">`), and let the script list that `id` in `aria-describedby` only while the field is invalid. Don't reference the error from `aria-describedby` in the markup: the error element is always in the page, and text that `aria-describedby` references is announced even when it's hidden.
+* Announce an error that appears when the user leaves or changes a field through one polite live region for the page, a moment later so it doesn't talk over the next field. Don't make each error message a live region: a live region that is shown, rather than changed, isn't announced reliably. After a failed submit, move focus to the first invalid field so that its error is announced instead.
 
 ```javascript
 // List the field's error message (the id in data-error) in aria-describedby only while
@@ -279,9 +266,7 @@ const announceError = (el) => {
   announcer.textContent = '';
   announcedField = el;
   // Wait until the screen reader has announced the field that receives focus next.
-  announceTimer = setTimeout(() => {
-    announcer.textContent = label + spokenText(error);
-  }, 500);
+  announceTimer = setTimeout(() => { announcer.textContent = label + spokenText(error); }, 500);
 };
 
 // Sync aria-invalid with the CSS :user-invalid state. Only form fields are synced, and
@@ -331,23 +316,15 @@ document.addEventListener('change', (e) => syncAria(e.target, true), true);
 // A failed submit fires 'invalid' on each failing field, including required fields the
 // user never touched, so update those too. 'invalid' doesn't bubble. Focus moving to the
 // first invalid field announces its error, so these aren't announced.
-document.addEventListener(
-  'invalid',
-  (e) => {
-    announced.add(e.target);
-    syncAria(e.target);
-  },
-  true,
-);
+document.addEventListener('invalid', (e) => {
+  announced.add(e.target);
+  syncAria(e.target);
+}, true);
 
 // Reset clears :user-invalid after the 'reset' event, so update each field afterwards.
-document.addEventListener(
-  'reset',
-  (e) => {
-    setTimeout(() => [...e.target.elements].forEach((el) => syncAria(el)));
-  },
-  true,
-);
+document.addEventListener('reset', (e) => {
+  setTimeout(() => [...e.target.elements].forEach((el) => syncAria(el)));
+}, true);
 ```
 
 Hide the live region with the `.visually-hidden` utility:

@@ -62,16 +62,15 @@ const cleanHTML = myPolicy.createHTML(untrustedInput);
 Update each instance where you write to a sink to first convert it to a Trusted Type object. To help locate where code needs to be updated, you can define a temporary `default` policy that logs when a sink is written to with a string rather than a TrustedType.
 
 ```javascript
-trustedTypes.createPolicy('default', {
+trustedTypes.createPolicy("default", {
   createHTML(value) {
-    console.warn('String passed instead of Trusted Type.');
+    console.warn("String passed instead of Trusted Type.");
     return DOMPurify.sanitize(value, { RETURN_TRUSTED_TYPE: false });
   },
 });
 ```
 
 Common sinks that support Trusted Types include:
-
 - **HTML:** `element.innerHTML`, `element.outerHTML`, `document.write()`, `element.setHTMLUnsafe()`, `Document.parseHTMLUnsafe()`
 - **Script:** `<script>` text content, `eval()`
 - **ScriptURL:** `<script src>`, `Worker()`, `SharedWorker()`

@@ -92,7 +92,9 @@ const translator = await Translator.create({
   },
 });
 
-const result = await translator.translate('Where is the next bus stop, please?');
+const result = await translator.translate(
+  'Where is the next bus stop, please?',
+);
 console.log(result);
 // Output: "Où est le prochain arrêt de bus, s'il vous plaît ?"
 ```

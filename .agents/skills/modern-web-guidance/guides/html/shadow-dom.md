@@ -42,23 +42,24 @@ Keep templates lean. Deeply nested "div soup" and many levels of nested shadow r
 Default vs. named slots work as documented; these are the behaviors that bite:
 
 - **Whitespace counts.** Text nodes between elements (including pure whitespace) are assigned to the default slot, so a default slot is rarely truly "empty."
-- **DOM order is preserved, not slot order.** Projected nodes keep their original Light DOM order for `:first-child`/`:last-child` purposes, regardless of which slot they fill. A `::slotted(*:first-child)` rule targets the first _DOM_ child, not the first child of that slot, so it often will not match what you expect.
+- **DOM order is preserved, not slot order.** Projected nodes keep their original Light DOM order for `:first-child`/`:last-child` purposes, regardless of which slot they fill. A `::slotted(*:first-child)` rule targets the first *DOM* child, not the first child of that slot, so it often will not match what you expect.
 - **`slotchange` is the upgrade-timing signal.** It fires when assigned nodes change (including initial assignment) and is the reliable way to know Light DOM children have arrived after an upgrade, when they may not have existed during `connectedCallback`.
 
 ```javascript
-this.shadowRoot.querySelector('slot[name="header"]').addEventListener('slotchange', (e) => {
-  const nodes = e.target.assignedElements();
-  this.toggleAttribute('has-header', nodes.length > 0);
-});
+this.shadowRoot.querySelector('slot[name="header"]')
+  .addEventListener('slotchange', (e) => {
+    const nodes = e.target.assignedElements();
+    this.toggleAttribute('has-header', nodes.length > 0);
+  });
 ```
 
 ## Loading stylesheets into a shadow root
 
-| Method                    | Pros                                                               | Cons                                                     |
-| :------------------------ | :----------------------------------------------------------------- | :------------------------------------------------------- |
-| `<style>` in the template | Simple, fully encapsulated, works without JS.                      | Duplicated per instance; bloats the DOM at scale.        |
-| `<link rel="stylesheet">` | Cacheable external file.                                           | Extra request; risks a flash of unstyled content.        |
-| `adoptedStyleSheets`      | One shared `CSSStyleSheet` across all instances; fastest at scale. | Requires JS; constructed sheets don't support `@import`. |
+| Method | Pros | Cons |
+| :--- | :--- | :--- |
+| `<style>` in the template | Simple, fully encapsulated, works without JS. | Duplicated per instance; bloats the DOM at scale. |
+| `<link rel="stylesheet">` | Cacheable external file. | Extra request; risks a flash of unstyled content. |
+| `adoptedStyleSheets` | One shared `CSSStyleSheet` across all instances; fastest at scale. | Requires JS; constructed sheets don't support `@import`. |
 
 For many instances of one component, prefer a shared constructed stylesheet:
 
@@ -75,3 +76,4 @@ class MyCard extends HTMLElement {
   }
 }
 ```
+
