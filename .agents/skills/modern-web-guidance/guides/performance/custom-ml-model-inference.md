@@ -41,8 +41,10 @@ async function createGpuDevice({ f16 = false, largeBuffers = false } = {}) {
     const requiredLimits = {};
     if (largeBuffers) {
       requiredLimits.maxBufferSize = Math.min(LARGE_BUFFER_BYTES, adapter.limits.maxBufferSize);
-      requiredLimits.maxStorageBufferBindingSize =
-        Math.min(LARGE_BUFFER_BYTES, adapter.limits.maxStorageBufferBindingSize);
+      requiredLimits.maxStorageBufferBindingSize = Math.min(
+        LARGE_BUFFER_BYTES,
+        adapter.limits.maxStorageBufferBindingSize,
+      );
     }
     const device = await adapter.requestDevice({
       requiredFeatures: supportsF16 ? ['shader-f16'] : [],
@@ -326,8 +328,10 @@ function toHalfBits(float32Values, length = float32Values.length + (float32Value
     const x = u32[i];
     const sign = (x >>> 16) & 0x8000;
     const exp = ((x >>> 23) & 0xff) - 112; // Re-bias the exponent: 127 - 15
-    if (exp <= 0) bits[i] = sign; // Too small: signed zero
-    else if (exp >= 31) bits[i] = sign | 0x7c00; // Too large: infinity
+    if (exp <= 0)
+      bits[i] = sign; // Too small: signed zero
+    else if (exp >= 31)
+      bits[i] = sign | 0x7c00; // Too large: infinity
     else bits[i] = sign | (exp << 10) | ((x >>> 13) & 0x3ff);
   }
   return bits;

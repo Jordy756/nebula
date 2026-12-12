@@ -57,7 +57,7 @@ Use `<dialog popover>` for a top-layer panel with popover dismissal (`auto` ligh
 <button type="button" popovertarget="find">Find</button>
 <dialog id="find" popover="manual" aria-labelledby="find-title">
   <h2 id="find-title">Find</h2>
-  <input type="search" aria-label="Search">
+  <input type="search" aria-label="Search" />
   <button type="button" popovertarget="find" popovertargetaction="hide">Close</button>
 </dialog>
 ```
@@ -158,9 +158,13 @@ if (!('closedBy' in HTMLDialogElement.prototype)) {
   };
   for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
     let pressedOutside = false;
-    dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, dialog); });
+    dialog.addEventListener('pointerdown', (e) => {
+      pressedOutside = outside(e, dialog);
+    });
     // Require the press and the release outside, so a text-selection drag that ends on the backdrop does not dismiss
-    dialog.addEventListener('pointerup', (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+    dialog.addEventListener('pointerup', (e) => {
+      if (pressedOutside && outside(e, dialog)) dialog.close();
+    });
   }
 }
 ```
@@ -202,14 +206,15 @@ With a bundler or import map:
 
 ```js
 // MANDATORY: Feature detect 'popover' on HTMLElement.prototype.
-if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
-  import("@oddbird/popover-polyfill");
+if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+  import('@oddbird/popover-polyfill');
 }
 ```
 
 If not using a package manager, import from a CDN, e.g. `"https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js"`.
 
 Caveats when using the polyfill:
+
 - Do NOT use the `popover` IDL attribute for any code that may run before the polyfill is fully loaded. It will not be mirrored as an attribute, the popover will not be picked up by the polyfill, and the property will be shadowing the accessor the polyfill adds forever. Use `setAttribute()`/`removeAttribute()` instead.
 - **Styling caveat:** The polyfill cannot define the real `:popover-open` pseudo-class, so it applies a `.\:popover-open` class instead. **MANDATORY:** Combine the two with `:is()` or `:where()`, otherwise browsers that lack `:popover-open` discard the entire rule:
 

@@ -18,13 +18,13 @@ Create an endpoint that generates WebAuthn request parameters using a vetted lib
 // Options generation example (discoverable flow)
 const options = {
   challenge: serverGeneratedBase64UrlChallenge, // High-entropy random challenge stored in session
-  rpId: "example.com",
+  rpId: 'example.com',
   allowCredentials: [], // Request discoverable passkeys
-  userVerification: "preferred",
+  userVerification: 'preferred',
 };
 
 // Persist expected UV level to user session
-req.session.expectedUserVerification = "preferred";
+req.session.expectedUserVerification = 'preferred';
 ```
 
 ### Verification Endpoint
@@ -57,7 +57,7 @@ Give every input a visible `<label>` associated through `for` and `id`. `aria-de
     type="text"
     id="username"
     name="username"
-    aria-describedby="signin-passkey" 
+    aria-describedby="signin-passkey"
     autocomplete="username webauthn"
     autofocus
     data-testid="username-field"
@@ -91,7 +91,7 @@ Activate form autofill suggestions on page load to offer passkey authentication 
 
 ```javascript
 // optionsFetch and loginVerifyFetch are app-defined HTTP methods
-import { optionsFetch, loginVerifyFetch } from "./api.js";
+import { optionsFetch, loginVerifyFetch } from './api.js';
 
 let autofillAbortController = new AbortController();
 
@@ -100,15 +100,14 @@ async function initializeConditionalAutofill() {
   const capabilities = await PublicKeyCredential.getClientCapabilities();
   if (capabilities.conditionalGet === true) {
     const loginOptionsJSON = await optionsFetch();
-    const publicKey =
-      PublicKeyCredential.parseRequestOptionsFromJSON(loginOptionsJSON);
+    const publicKey = PublicKeyCredential.parseRequestOptionsFromJSON(loginOptionsJSON);
 
     try {
       // Initiate Conditional UI form autofill suggestions
       const credential = await navigator.credentials.get({
         publicKey,
         signal: autofillAbortController.signal,
-        mediation: "conditional",
+        mediation: 'conditional',
       });
 
       // Segregated verification fetch
@@ -125,10 +124,10 @@ async function initializeConditionalAutofill() {
       }
     } catch (err) {
       // Silently swallow expected client WebAuthn exceptions
-      if (["NotAllowedError", "AbortError"].includes(err.name)) {
+      if (['NotAllowedError', 'AbortError'].includes(err.name)) {
         return;
       }
-      console.error("Unexpected conditional get error:", err);
+      console.error('Unexpected conditional get error:', err);
     }
   }
 }
@@ -139,8 +138,7 @@ async function triggerButtonAuthentication() {
   autofillAbortController = new AbortController(); // Reset controller for next triggers
 
   const loginOptionsJSON = await optionsFetch();
-  const publicKey =
-    PublicKeyCredential.parseRequestOptionsFromJSON(loginOptionsJSON);
+  const publicKey = PublicKeyCredential.parseRequestOptionsFromJSON(loginOptionsJSON);
 
   let credential;
   try {
@@ -150,10 +148,10 @@ async function triggerButtonAuthentication() {
       signal: autofillAbortController.signal,
     });
   } catch (err) {
-    if (err.name === "NotAllowedError") {
-      console.log("User cancelled passkey login.");
-    } else if (err.name === "AbortError") {
-      console.log("The authentication operation was aborted.");
+    if (err.name === 'NotAllowedError') {
+      console.log('User cancelled passkey login.');
+    } else if (err.name === 'AbortError') {
+      console.log('The authentication operation was aborted.');
     }
     // Re-arm Conditional autofill Suggestions after cancelled explicit button prompts
     initializeConditionalAutofill();
@@ -174,12 +172,12 @@ async function triggerButtonAuthentication() {
       }
     }
   } catch (serverErr) {
-    console.error("Verification request error:", serverErr);
+    console.error('Verification request error:', serverErr);
   }
 }
 
 // Trigger Conditional Get on load
-window.addEventListener("DOMContentLoaded", initializeConditionalAutofill);
+window.addEventListener('DOMContentLoaded', initializeConditionalAutofill);
 ```
 
 ## Fallback Strategies

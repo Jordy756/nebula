@@ -4,13 +4,13 @@ Recording chronological data that should remain identical regardless of the view
 
 The `Temporal` API provides a family of location-agnostic **"Plain" types** that carry no time zone offset and represent calendar dates and wall-clock times exactly as read off a calendar or clock:
 
-| Type | What It Models | Typical Use Cases |
-|---|---|---|
-| `Temporal.PlainDate` | Full calendar date (`year`, `month`, `day`) | Birthdates, event dates, subscription billing dates |
-| `Temporal.PlainTime` | Wall-clock time (`hour`, `minute`, `second`, ...) | Daily alarms (9:00 AM wherever the user is), store hours |
-| `Temporal.PlainDateTime` | Calendar date + wall-clock time without a time zone | Floating local schedules, combining a `PlainDate` and `PlainTime` before attaching a zone |
-| `Temporal.PlainMonthDay` | Month and day without a year | Recurring annual birthdays, anniversaries, fixed holidays |
-| `Temporal.PlainYearMonth` | Year and month without a day | Credit card expirations (`2027-12`), monthly billing periods |
+| Type                      | What It Models                                      | Typical Use Cases                                                                         |
+| ------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `Temporal.PlainDate`      | Full calendar date (`year`, `month`, `day`)         | Birthdates, event dates, subscription billing dates                                       |
+| `Temporal.PlainTime`      | Wall-clock time (`hour`, `minute`, `second`, ...)   | Daily alarms (9:00 AM wherever the user is), store hours                                  |
+| `Temporal.PlainDateTime`  | Calendar date + wall-clock time without a time zone | Floating local schedules, combining a `PlainDate` and `PlainTime` before attaching a zone |
+| `Temporal.PlainMonthDay`  | Month and day without a year                        | Recurring annual birthdays, anniversaries, fixed holidays                                 |
+| `Temporal.PlainYearMonth` | Year and month without a day                        | Credit card expirations (`2027-12`), monthly billing periods                              |
 
 ## How to Implement
 
@@ -89,7 +89,7 @@ try {
 
 ### Example: Interoperating with Legacy `Date`
 
-A legacy `Date` is a timestamp (an instant), not a calendar date. Storing `"1990-01-01"` as a `Date` forces you to pick *some* instant (typically midnight UTC), and reading it back in a time zone west of UTC yields `"31/12/1989"`. If a library or API still requires a `Date`, convert explicitly through `Temporal.Instant` rather than building ISO strings by hand:
+A legacy `Date` is a timestamp (an instant), not a calendar date. Storing `"1990-01-01"` as a `Date` forces you to pick _some_ instant (typically midnight UTC), and reading it back in a time zone west of UTC yields `"31/12/1989"`. If a library or API still requires a `Date`, convert explicitly through `Temporal.Instant` rather than building ISO strings by hand:
 
 ```javascript
 // PlainDate -> Date: attach a time zone (time of day defaults to the start of

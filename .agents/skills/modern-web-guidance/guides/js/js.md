@@ -25,14 +25,14 @@ Modern JavaScript and Web platform runtimes provide built-in primitives for deep
 
 For specialized temporal, scheduling, and security workflows, consult the dedicated guides below:
 
-| Workflow / Domain | Guide |
-| :--- | :--- |
-| Calculating exact calendar durations (`years`, `months`, `days`) between dates or events | `calculate-event-differentials` (via `npx -y modern-web-guidance@latest retrieve "calculate-event-differentials"`) |
-| Representing calendar dates (`PlainDate`), wall-clock times (`PlainTime`), or recurring rules without time-zone shift bugs | `capture-location-agnostic-data` (via `npx -y modern-web-guidance@latest retrieve "capture-location-agnostic-data"`) |
-| Converting instants across IANA time zones (`ZonedDateTime`) with DST disambiguation | `coordinate-global-events` (via `npx -y modern-web-guidance@latest retrieve "coordinate-global-events"`) |
-| Sorting and comparing nanosecond-precision timestamps (`Temporal.Instant.compare`) | `sort-high-precision-timestamps` (via `npx -y modern-web-guidance@latest retrieve "sort-high-precision-timestamps"`) |
-| Projecting dates into non-Gregorian calendar systems (`hebrew`, `islamic-civil`, `japanese`, `chinese`) | `support-global-calendar-systems` (via `npx -y modern-web-guidance@latest retrieve "support-global-calendar-systems"`) |
-| Sanitizing untrusted HTML strings before DOM insertion | `sanitize-untrusted-html` (via `npx -y modern-web-guidance@latest retrieve "sanitize-untrusted-html"`) |
+| Workflow / Domain                                                                                                          | Guide                                                                                                                  |
+| :------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
+| Calculating exact calendar durations (`years`, `months`, `days`) between dates or events                                   | `calculate-event-differentials` (via `npx -y modern-web-guidance@latest retrieve "calculate-event-differentials"`)     |
+| Representing calendar dates (`PlainDate`), wall-clock times (`PlainTime`), or recurring rules without time-zone shift bugs | `capture-location-agnostic-data` (via `npx -y modern-web-guidance@latest retrieve "capture-location-agnostic-data"`)   |
+| Converting instants across IANA time zones (`ZonedDateTime`) with DST disambiguation                                       | `coordinate-global-events` (via `npx -y modern-web-guidance@latest retrieve "coordinate-global-events"`)               |
+| Sorting and comparing nanosecond-precision timestamps (`Temporal.Instant.compare`)                                         | `sort-high-precision-timestamps` (via `npx -y modern-web-guidance@latest retrieve "sort-high-precision-timestamps"`)   |
+| Projecting dates into non-Gregorian calendar systems (`hebrew`, `islamic-civil`, `japanese`, `chinese`)                    | `support-global-calendar-systems` (via `npx -y modern-web-guidance@latest retrieve "support-global-calendar-systems"`) |
+| Sanitizing untrusted HTML strings before DOM insertion                                                                     | `sanitize-untrusted-html` (via `npx -y modern-web-guidance@latest retrieve "sanitize-untrusted-html"`)                 |
 
 ---
 
@@ -149,9 +149,7 @@ const euShipments = byRegion['eu-west'] ?? [];
 // Non-string or object keys preserved in a Map
 const heavyKey = { tier: 'heavy' };
 const standardKey = { tier: 'standard' };
-const byTier = Map.groupBy(deliveries, (item) =>
-  item.weightKg >= 5 ? heavyKey : standardKey,
-);
+const byTier = Map.groupBy(deliveries, (item) => (item.weightKg >= 5 ? heavyKey : standardKey));
 ```
 
 ---
@@ -245,10 +243,7 @@ export async function loadUserProfile(userId, readRecord) {
     const raw = await readRecord(`users:${userId}`);
     return JSON.parse(raw);
   } catch (err) {
-    throw new ProfileLoadError(
-      `Failed to load profile for user "${userId}": ${err.message}`,
-      { cause: err },
-    );
+    throw new ProfileLoadError(`Failed to load profile for user "${userId}": ${err.message}`, { cause: err });
   }
 }
 ```

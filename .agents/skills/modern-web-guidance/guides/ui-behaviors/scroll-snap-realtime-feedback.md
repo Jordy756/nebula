@@ -1,11 +1,13 @@
 # Scroll Snap Real-Time Feedback
 
 ## Overview
-Users expect immediate visual feedback when interacting with UI elements like carousels or galleries. Traditional scroll snap only provides feedback *after* the scroll gesture completes and the element settles. By using Scroll Snap Events, specifically `scrollsnapchanging`, you can provide real-time feedback during the scroll gesture, highlighting the pending snap target before the user releases their touch or mouse.
+
+Users expect immediate visual feedback when interacting with UI elements like carousels or galleries. Traditional scroll snap only provides feedback _after_ the scroll gesture completes and the element settles. By using Scroll Snap Events, specifically `scrollsnapchanging`, you can provide real-time feedback during the scroll gesture, highlighting the pending snap target before the user releases their touch or mouse.
 
 ## Implementation
 
 ### 1. Listen for `scrollsnapchanging`
+
 Attach an event listener for `scrollsnapchanging` to the scroll container. This event fires when the browser determines a new snap target is likely to be selected.
 
 ```javascript
@@ -31,6 +33,7 @@ container.addEventListener('scrollsnapchanging', (event) => {
 This example uses `snapTargetInline` because the gallery scrolls horizontally. If your scroll container scrolls vertically, use `snapTargetBlock` instead.
 
 ### 2. Listen for `scrollsnapchange`
+
 To finalize the state when the scroll gesture completes and the element actually snaps, listen for the `scrollsnapchange` event. This is required to establish the final active state.
 
 ```javascript
@@ -52,10 +55,11 @@ container.addEventListener('scrollsnapchange', (event) => {
 ```
 
 ### 3. Sync initial state
+
 When the page loads, the scroll position might be restored by the browser (e.g., via history traversal or an anchor link). Neither `scrollsnapchange` nor `scroll` events will fire automatically. Run a one-off geometric check to sync the UI with the initial scroll position.
 
 ```javascript
-// Note: For item.offsetLeft to be relative to the container, 
+// Note: For item.offsetLeft to be relative to the container,
 // the container MUST be the offsetParent (e.g., `position: relative`).
 const findClosestItemIndex = () => {
   // Center-distance assumes scroll-snap-align: center on items.
@@ -108,6 +112,7 @@ If creating a carousel or gallery pattern, which has associated controls for nav
 To ensure consistent operability across different browsers and assistive technology combinations, ensure that the scrollable container can receive focus (by applying `tabindex="0"`), and has an accessible name that describes the content, along with an appropriate role (such as `role="region"`).
 
 ## Fallback strategies
+
 Browser support for Scroll snap events: Limited availability.
 Supported by: Chrome 129 (Sep 2024) and Edge 129 (Sep 2024).
 Unsupported in: Firefox and Safari.
@@ -141,22 +146,26 @@ if ('onscrollsnapchanging' in HTMLElement.prototype) {
     thumbnails[closestIndex].setAttribute('aria-current', 'true');
   };
 
-  container.addEventListener('scroll', () => {
-    if (rafId) return;
-    rafId = requestAnimationFrame(() => {
-      rafId = null;
-      const closestIndex = findClosestItemIndex();
-      if (!thumbnails[closestIndex]) return;
+  container.addEventListener(
+    'scroll',
+    () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        const closestIndex = findClosestItemIndex();
+        if (!thumbnails[closestIndex]) return;
 
-      // DO NOT forget to clean up stale pending classes
-      thumbnails.forEach((thumb) => thumb.classList.remove('pending'));
-      thumbnails[closestIndex].classList.add('pending');
-    });
+        // DO NOT forget to clean up stale pending classes
+        thumbnails.forEach((thumb) => thumb.classList.remove('pending'));
+        thumbnails[closestIndex].classList.add('pending');
+      });
 
-    // Debounce fallback for browsers that don't support scrollend
-    clearTimeout(scrollTimeout);
-    scrollTimeout = setTimeout(promotePendingToActive, 100);
-  }, { passive: true });
+      // Debounce fallback for browsers that don't support scrollend
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(promotePendingToActive, 100);
+    },
+    { passive: true },
+  );
 
   // Fallback: use Baseline `scrollend` event to promote pending to active cleanly where supported
   container.addEventListener('scrollend', () => {
@@ -178,19 +187,20 @@ Keep `focusgroup="toolbar wrap"` in the markup. If `'focusGroup' in HTMLElement.
 
 ```js
 if (!('focusGroup' in HTMLElement.prototype)) {
-  document.querySelectorAll('[focusgroup~="toolbar"]').forEach(group => {
+  document.querySelectorAll('[focusgroup~="toolbar"]').forEach((group) => {
     group.setAttribute('role', 'toolbar');
 
-    const items = () => [...group.querySelectorAll('button')]
-      .filter(item => item.closest('[focusgroup]') === group)
-      .filter(item => !item.disabled && item.getAttribute('aria-disabled') !== 'true');
+    const items = () =>
+      [...group.querySelectorAll('button')]
+        .filter((item) => item.closest('[focusgroup]') === group)
+        .filter((item) => !item.disabled && item.getAttribute('aria-disabled') !== 'true');
 
     const syncTabIndex = () => {
       const list = items();
       let current = list.indexOf(document.activeElement);
 
       if (current < 0) {
-        current = list.indexOf(list.find(item => item.getAttribute('aria-current') === 'true'));
+        current = list.indexOf(list.find((item) => item.getAttribute('aria-current') === 'true'));
       }
 
       list.forEach((item, index) => {
@@ -199,19 +209,23 @@ if (!('focusGroup' in HTMLElement.prototype)) {
     };
 
     group.addEventListener('focusin', syncTabIndex);
-    group.addEventListener('keydown', event => {
-      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-      const list = items();
-      const current = list.indexOf(document.activeElement);
-      if (current < 0) return;
-      const next = (current + (event.key === 'ArrowLeft' ? -1 : 1) + list.length) % list.length;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      list.forEach((item, index) => {
-        item.tabIndex = index === next ? 0 : -1;
-      });
-      list[next].focus({ preventScroll: true });
-    }, true);
+    group.addEventListener(
+      'keydown',
+      (event) => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        const list = items();
+        const current = list.indexOf(document.activeElement);
+        if (current < 0) return;
+        const next = (current + (event.key === 'ArrowLeft' ? -1 : 1) + list.length) % list.length;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        list.forEach((item, index) => {
+          item.tabIndex = index === next ? 0 : -1;
+        });
+        list[next].focus({ preventScroll: true });
+      },
+      true,
+    );
 
     syncTabIndex();
   });

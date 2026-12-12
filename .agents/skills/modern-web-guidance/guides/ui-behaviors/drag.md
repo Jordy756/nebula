@@ -83,6 +83,7 @@ The drag handle that is exposed to assistive technologies must be a dedicated bu
 ```
 
 Ensure the draggable element can also be moved or operated using a single pointer without dragging (for example, clicks or taps). What the UI for this looks like depends on the use case. A few examples:
+
 - Kanban boards: a "move to column" menu or buttons
 - Maps: directional pan buttons
 - Sliders: clicking on the track, and sometimes adjusting the value via a linked `<input>`
@@ -97,9 +98,7 @@ Provide feedback for screen reader users when the draggable element is moved. Us
 Update the region when the draggable element is moved:
 
 ```html
-<div class="visually-hidden" aria-live="polite">
-  [Name of element] moved [new position]
-</div>
+<div class="visually-hidden" aria-live="polite">[Name of element] moved [new position]</div>
 ```
 
 Do not display raw coordinates for the position, prefer a descriptive name (e.g. "docked left", "moved left", "moved up", and so on) or omit it if there is no meaningful description.

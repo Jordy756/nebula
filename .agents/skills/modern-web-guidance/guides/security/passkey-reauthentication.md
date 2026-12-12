@@ -16,15 +16,15 @@ Create an endpoint that populates the allowed credentials parameters specificall
 
 ```javascript
 // Node.js step-up options generation example
-router.post("/api/reauth/options", enforceActiveSession, async (req, res) => {
+router.post('/api/reauth/options', enforceActiveSession, async (req, res) => {
   const userPasskeys = await db.findCredentialsByUserId(req.user.id);
 
   const options = {
     challenge: serverGeneratedBase64UrlChallenge, // Random challenge stored in user session
-    rpId: "example.com",
+    rpId: 'example.com',
     // Enforce allowance strictly limited to the user's credentials list
     allowCredentials: userPasskeys.map((cred) => ({
-      type: "public-key",
+      type: 'public-key',
       id: cred.id,
       transports: cred.transports, // Speeds up resolution by indicating platform transports
     })),
@@ -59,12 +59,11 @@ async function triggerButtonReauth() {
   reauthAbortController.abort();
   reauthAbortController = new AbortController();
 
-  const optionsResponse = await fetch("/api/reauth/options", {
-    method: "POST",
+  const optionsResponse = await fetch('/api/reauth/options', {
+    method: 'POST',
   });
   const optionsJSON = await optionsResponse.json();
-  const publicKey =
-    PublicKeyCredential.parseRequestOptionsFromJSON(optionsJSON);
+  const publicKey = PublicKeyCredential.parseRequestOptionsFromJSON(optionsJSON);
 
   try {
     const credential = await navigator.credentials.get({
@@ -74,9 +73,9 @@ async function triggerButtonReauth() {
 
     if (credential) {
       const encodedCredential = credential.toJSON();
-      const verifyResponse = await fetch("/api/reauth/verify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+      const verifyResponse = await fetch('/api/reauth/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(encodedCredential),
       });
 
@@ -85,20 +84,18 @@ async function triggerButtonReauth() {
       } else if (verifyResponse.status === 404 && PublicKeyCredential.signalUnknownCredential) {
         await PublicKeyCredential.signalUnknownCredential({
           rpId: publicKey.rpId, // Always use the server-provided rpId; DO NOT use window.location.hostname
-          credentialId: encodedCredential.id
+          credentialId: encodedCredential.id,
         });
       }
     }
   } catch (err) {
-    if (err.name === "NotAllowedError") {
-      console.log("User cancelled reauthentication.");
+    if (err.name === 'NotAllowedError') {
+      console.log('User cancelled reauthentication.');
     }
   }
 }
 
-document
-  .getElementById("reauth-btn")
-  .addEventListener("click", triggerButtonReauth);
+document.getElementById('reauth-btn').addEventListener('click', triggerButtonReauth);
 ```
 
 ## Fallback Strategies

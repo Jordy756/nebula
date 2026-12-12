@@ -31,9 +31,7 @@ const isoDate = Temporal.Now.plainDateISO();
 
 // 3. Convert to Hebrew calendar if supported
 const calendarId = 'hebrew';
-const targetDate = isCalendarSupported(calendarId) 
-  ? isoDate.withCalendar(calendarId)
-  : isoDate; // Fallback to ISO if not supported
+const targetDate = isCalendarSupported(calendarId) ? isoDate.withCalendar(calendarId) : isoDate; // Fallback to ISO if not supported
 
 if (targetDate.calendarId !== calendarId) {
   console.warn(`Calendar ${calendarId} not supported; falling back to ISO 8601`);
@@ -60,7 +58,7 @@ const localizedDisplay = targetDate.toLocaleString(`en-u-ca-${targetDate.calenda
   day: 'numeric',
   month: 'long',
   year: 'numeric',
-  era: 'long'
+  era: 'long',
 });
 ```
 

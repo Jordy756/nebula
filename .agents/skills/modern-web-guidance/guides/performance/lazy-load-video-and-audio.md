@@ -21,33 +21,20 @@ If the media is intended to autoplay, with audio playing for longer than 3 secon
 ```html
 <!-- Above-the-fold hero video: DO NOT use loading="lazy".
      Omit loading (defaults to "eager") so the poster and initial media load immediately. -->
-<video
-  controls
-  width="1280"
-  height="720"
-  poster="/images/hero-poster.jpg"
-  preload="metadata"
->
-  <source src="/media/keynote.webm" type="video/webm">
-  <source src="/media/keynote.mp4" type="video/mp4">
-  <track src="/media/keynote-en.vtt" kind="captions" srclang="en" label="English">
+<video controls width="1280" height="720" poster="/images/hero-poster.jpg" preload="metadata">
+  <source src="/media/keynote.webm" type="video/webm" />
+  <source src="/media/keynote.mp4" type="video/mp4" />
+  <track src="/media/keynote-en.vtt" kind="captions" srclang="en" label="English" />
 </video>
 
 <!-- Below-the-fold video player:
      MANDATORY: Specify integer width and height attributes so the unloaded video
      has a non-zero layout box to intersect the viewport and avoids layout shift.
      Both the poster image and preload="metadata" are deferred until near the viewport. -->
-<video
-  controls
-  loading="lazy"
-  width="800"
-  height="450"
-  poster="/images/tutorial-poster.jpg"
-  preload="metadata"
->
-  <source src="/media/tutorial.webm" type="video/webm">
-  <source src="/media/tutorial.mp4" type="video/mp4">
-  <track src="/media/tutorial-en.vtt" kind="captions" srclang="en" label="English">
+<video controls loading="lazy" width="800" height="450" poster="/images/tutorial-poster.jpg" preload="metadata">
+  <source src="/media/tutorial.webm" type="video/webm" />
+  <source src="/media/tutorial.mp4" type="video/mp4" />
+  <track src="/media/tutorial-en.vtt" kind="captions" srclang="en" label="English" />
 </video>
 
 <!-- Below-the-fold inline product loop:
@@ -64,9 +51,9 @@ If the media is intended to autoplay, with audio playing for longer than 3 secon
   height="360"
   poster="/images/feature-loop-poster.jpg"
 >
-  <source src="/media/feature-loop.webm" type="video/webm">
-  <source src="/media/feature-loop.mp4" type="video/mp4">
-  <track src="/media/feature-loop-en.vtt" kind="captions" srclang="en" label="English">
+  <source src="/media/feature-loop.webm" type="video/webm" />
+  <source src="/media/feature-loop.mp4" type="video/mp4" />
+  <track src="/media/feature-loop-en.vtt" kind="captions" srclang="en" label="English" />
 </video>
 
 <!-- Below-the-fold audio player:
@@ -138,9 +125,7 @@ When your Baseline target requires strictly deferring `<video poster>` downloads
 const supportsLazyMedia = Object.hasOwn(HTMLMediaElement.prototype, 'loading');
 
 if (!supportsLazyMedia) {
-  const lazyMediaElements = document.querySelectorAll(
-    'video[loading="lazy"], audio[loading="lazy"][controls]',
-  );
+  const lazyMediaElements = document.querySelectorAll('video[loading="lazy"], audio[loading="lazy"][controls]');
 
   // Example-only rootMargin value; adjust distance threshold for your layout
   const mediaObserver = new IntersectionObserver(

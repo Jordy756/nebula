@@ -26,7 +26,7 @@ const rawEvents = [
 
 // 1. Parse recorded timestamps as Temporal.Instant (never `new Date(ts)`,
 // which drops everything below the millisecond).
-const events = rawEvents.map(evt => ({
+const events = rawEvents.map((evt) => ({
   ...evt,
   timestamp: Temporal.Instant.from(evt.ts),
 }));

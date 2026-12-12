@@ -64,17 +64,17 @@ Render a dedicated settings panel allowing users to easily audit and manage thei
 1.  **Display saved list**: Fetch list from your endpoint and render individual credential rows. If the response is empty, render a helpful empty-state message (e.g., "No passkeys found").
 2.  **Map AAGUID Metadata**: For each passkey, lookup its `aaguid` property against your local registry to render its provider details. See [Determine the passkey provider from AAGUID](#aaguid) section for more details.
 3.  **Per-Item UI Requirements**: Every row inside the list container MUST render:
-    *   **Provider Icon**: AAGUID-derived image or data URI.
-    *   **Provider/Custom Name**: AAGUID-derived name or user-renamed string.
-    *   **Registration Date**: The database-persisted raw epoch timestamp `registeredAt` formatted to a human-readable date for client display.
-    *   **Last Used Date**: The database-persisted raw epoch timestamp `lastUsedAt` formatted to a human-readable date (if present) for client display.
-    *   **Rename Button**: Triggers a rename action to update the credential's custom nickname on the server (`PUT /api/credential/:id`). Note: Renaming an individual passkey's nickname is a server-side label change and does NOT invoke `signalCurrentUserDetails()`.
-    *   **Delete Button**: Triggers deletion of the credential (`DELETE /api/credential/:id`) and synchronizes the remaining credential IDs via `signalAllAcceptedCredentials()`.
+    - **Provider Icon**: AAGUID-derived image or data URI.
+    - **Provider/Custom Name**: AAGUID-derived name or user-renamed string.
+    - **Registration Date**: The database-persisted raw epoch timestamp `registeredAt` formatted to a human-readable date for client display.
+    - **Last Used Date**: The database-persisted raw epoch timestamp `lastUsedAt` formatted to a human-readable date (if present) for client display.
+    - **Rename Button**: Triggers a rename action to update the credential's custom nickname on the server (`PUT /api/credential/:id`). Note: Renaming an individual passkey's nickname is a server-side label change and does NOT invoke `signalCurrentUserDetails()`.
+    - **Delete Button**: Triggers deletion of the credential (`DELETE /api/credential/:id`) and synchronizes the remaining credential IDs via `signalAllAcceptedCredentials()`.
 4.  **User Account Rename UI**:
-    *   Provide a control allowing the user to update their account username (`name`) or `displayName` (`PUT /api/user`), and immediately synchronize the updated user details with the password manager via `PublicKeyCredential.signalCurrentUserDetails()`.
+    - Provide a control allowing the user to update their account username (`name`) or `displayName` (`PUT /api/user`), and immediately synchronize the updated user details with the password manager via `PublicKeyCredential.signalCurrentUserDetails()`.
 5.  **Conditional "Create Passkey" Button**:
-    *   Offer a prominent "Create passkey" registration trigger button on the management page. Before rendering this UI element, the page MUST feature-detect capabilities using `PublicKeyCredential.getClientCapabilities()` to verify platform authenticator is supported. If passkeys are unsupported, hide this button and gracefully encourage standard MFA enrollments instead.
-    *   Allow registering a security key by omitting `authenticatorSelection.authenticatorAttachment` on `navigator.credentials.create()` call.
+    - Offer a prominent "Create passkey" registration trigger button on the management page. Before rendering this UI element, the page MUST feature-detect capabilities using `PublicKeyCredential.getClientCapabilities()` to verify platform authenticator is supported. If passkeys are unsupported, hide this button and gracefully encourage standard MFA enrollments instead.
+    - Allow registering a security key by omitting `authenticatorSelection.authenticatorAttachment` on `navigator.credentials.create()` call.
 
 ## Signal API Synchronization
 
@@ -83,18 +83,18 @@ The Signal API lets the application communicate credential states to password ma
 > [!IMPORTANT]
 > Browsers strictly validate Base64URL encoding and string length (`length % 4 !== 1`, characters strictly `[A-Za-z0-9_-]`, no `=` padding) in native code. Passing arbitrary human-readable placeholder or mock IDs (such as `'passkey-1'`, `'cred:01'`, or unencoded strings like `'cred_yubikey_01'`) throws `TypeError: Invalid base64url string for allAcceptedCredentialIds` on page load. Always encode mock/test IDs as genuine unpadded Base64URL strings (for example, `'dGVzdC1jcmVkLTE'` or `Buffer.from('cred-1').toString('base64url')`) and validate format before invoking the Signal API.
 
-*   **Use the Server-Provided `rpId` (DO NOT Use `window.location.hostname`)**:
-    *   Always pass the `rpId` returned by your backend API (matching the `rp.id` used when registering passkeys). **DO NOT** derive `rpId` from `window.location.hostname` on the client: when credentials are registered to a registrable parent domain (for example, `example.com` while the settings page is served on `accounts.example.com`) or shared via Related Origin Requests (`/.well-known/webauthn`), `window.location.hostname` will not match the credential's RP ID, causing password manager synchronization to silently target the wrong RP ID or throw a `SecurityError`.
-*   **Feature Detection & Parameter Encoding Rule**:
-    *   Always feature-detect Signal API methods before invoking them (`if (PublicKeyCredential.signalAllAcceptedCredentials)` and `if (PublicKeyCredential.signalCurrentUserDetails)`).
-    *   All `userId` and credential ID parameters passed to Signal API methods (`signalAllAcceptedCredentials`, `signalCurrentUserDetails`) MUST be **valid unpadded Base64URL-encoded strings**. Validate `userId` and `allAcceptedCredentialIds` before calling the API so malformed IDs are skipped safely rather than throwing on load.
-*   **Initiating Page Load Sync**:
-    *   The application MUST invoke `signalAllAcceptedCredentials()` automatically when the management page loads (for example, inside a `DOMContentLoaded` event listener, module initialization, or framework component mount hook such as `useEffect`).
-*   **Management Updates Sync**:
-    *   The application MUST invoke `signalAllAcceptedCredentials()` immediately within your delete credential click handler post-fetch.
-    *   The application MUST invoke `signalCurrentUserDetails()` immediately within your user account rename (`name` or `displayName`) click handler post-fetch.
-*   **Non-Fatal Error Handling (`console.warn`)**:
-    *   Signal API calls perform passive background synchronization and MUST NOT break the UI or emit `console.error` when synchronization fails. Wrap Signal API calls in `try...catch` and log failures with `console.warn` instead of `console.error` so passive sync issues do not trigger Lighthouse Best Practices failures (`errors-in-console`) on page load.
+- **Use the Server-Provided `rpId` (DO NOT Use `window.location.hostname`)**:
+  - Always pass the `rpId` returned by your backend API (matching the `rp.id` used when registering passkeys). **DO NOT** derive `rpId` from `window.location.hostname` on the client: when credentials are registered to a registrable parent domain (for example, `example.com` while the settings page is served on `accounts.example.com`) or shared via Related Origin Requests (`/.well-known/webauthn`), `window.location.hostname` will not match the credential's RP ID, causing password manager synchronization to silently target the wrong RP ID or throw a `SecurityError`.
+- **Feature Detection & Parameter Encoding Rule**:
+  - Always feature-detect Signal API methods before invoking them (`if (PublicKeyCredential.signalAllAcceptedCredentials)` and `if (PublicKeyCredential.signalCurrentUserDetails)`).
+  - All `userId` and credential ID parameters passed to Signal API methods (`signalAllAcceptedCredentials`, `signalCurrentUserDetails`) MUST be **valid unpadded Base64URL-encoded strings**. Validate `userId` and `allAcceptedCredentialIds` before calling the API so malformed IDs are skipped safely rather than throwing on load.
+- **Initiating Page Load Sync**:
+  - The application MUST invoke `signalAllAcceptedCredentials()` automatically when the management page loads (for example, inside a `DOMContentLoaded` event listener, module initialization, or framework component mount hook such as `useEffect`).
+- **Management Updates Sync**:
+  - The application MUST invoke `signalAllAcceptedCredentials()` immediately within your delete credential click handler post-fetch.
+  - The application MUST invoke `signalCurrentUserDetails()` immediately within your user account rename (`name` or `displayName`) click handler post-fetch.
+- **Non-Fatal Error Handling (`console.warn`)**:
+  - Signal API calls perform passive background synchronization and MUST NOT break the UI or emit `console.error` when synchronization fails. Wrap Signal API calls in `try...catch` and log failures with `console.warn` instead of `console.error` so passive sync issues do not trigger Lighthouse Best Practices failures (`errors-in-console`) on page load.
 
 ```javascript
 // Client-side management synchronization ES module
@@ -102,17 +102,16 @@ import { listFetch, renameCredentialFetch, updateUserFetch, deleteFetch } from '
 
 // Valid unpadded Base64URL: non-empty, [A-Za-z0-9_-] only, no '=' padding, length % 4 !== 1
 function isValidBase64Url(value) {
-  return typeof value === 'string' &&
-    value.length > 0 &&
-    value.length % 4 !== 1 &&
-    /^[A-Za-z0-9_-]+$/.test(value);
+  return typeof value === 'string' && value.length > 0 && value.length % 4 !== 1 && /^[A-Za-z0-9_-]+$/.test(value);
 }
 
 async function syncAcceptedCredentials(rpId, userId, currentCredentialsList) {
   if (!window.PublicKeyCredential || !PublicKeyCredential.signalAllAcceptedCredentials) return;
-  const credentialIds = currentCredentialsList.map(c => c.id); // Array of Base64URL credential ID strings
+  const credentialIds = currentCredentialsList.map((c) => c.id); // Array of Base64URL credential ID strings
   if (!rpId || !isValidBase64Url(userId) || !credentialIds.every(isValidBase64Url)) {
-    console.warn('SignalAllAcceptedCredentials skipped: server rpId and valid unpadded Base64URL userId and credential IDs are required.');
+    console.warn(
+      'SignalAllAcceptedCredentials skipped: server rpId and valid unpadded Base64URL userId and credential IDs are required.',
+    );
     return;
   }
 
@@ -120,7 +119,7 @@ async function syncAcceptedCredentials(rpId, userId, currentCredentialsList) {
     await PublicKeyCredential.signalAllAcceptedCredentials({
       rpId, // Always use the server-provided rpId; DO NOT use window.location.hostname
       userId, // Base64URL-encoded user ID from the server
-      allAcceptedCredentialIds: credentialIds
+      allAcceptedCredentialIds: credentialIds,
     });
   } catch (e) {
     // Use console.warn instead of console.error so passive sync failures do not fail Lighthouse errors-in-console
@@ -131,7 +130,7 @@ async function syncAcceptedCredentials(rpId, userId, currentCredentialsList) {
 async function loadManagementPanel() {
   const response = await listFetch();
   const { rpId, userId, credentials } = await response.json();
-  
+
   renderUI(credentials);
   // Sync accepted credentials on initial load using server-provided rpId and userId
   await syncAcceptedCredentials(rpId, userId, credentials);
@@ -142,7 +141,7 @@ async function performDelete(credentialId) {
   if (response.ok) {
     const updatedResponse = await listFetch();
     const { rpId, userId, credentials } = await updatedResponse.json();
-    
+
     renderUI(credentials);
     // Sync remaining accepted credentials after deletion
     await syncAcceptedCredentials(rpId, userId, credentials);
@@ -173,7 +172,7 @@ async function performUserRename(updatedName, updatedDisplayName) {
         rpId, // Always use the server-provided rpId; DO NOT use window.location.hostname
         userId, // Base64URL-encoded user ID from the server
         name: updatedName, // Updated username
-        displayName: updatedDisplayName // Updated display name
+        displayName: updatedDisplayName, // Updated display name
       });
     } catch (e) {
       // Use console.warn instead of console.error for passive background sync
@@ -271,7 +270,7 @@ const createButton = document.getElementById('create-passkey');
 if (!(await isPasskeySupported())) {
   createButton.hidden = true;
 }
-``` 
+```
 
 ### Signal API Synchronization Fallback
 
@@ -307,4 +306,3 @@ if (window.PublicKeyCredential && PublicKeyCredential.signalCurrentUserDetails) 
   }
 }
 ```
-

@@ -1,9 +1,11 @@
 # Select Menu Interaction
 
 ## The Problem
+
 For mandatory dropdowns (e.g., "Choose a Country"), standard validation flags the field as invalid immediately if the default option has an empty value. This can create visual noise. We want to show the error only after the user has interacted with the menu and left it without choosing an option, or attempts to submit the form without choosing one.
 
 ## The Solution
+
 The `:user-invalid` pseudo-class works seamlessly with `<select>` elements. It respects the user's interaction flow: simply loading the page or focusing/blurring without making a change doesn't count as an interaction, so the field stays neutral until they actively attempt a selection.
 
 ### Implementation Strategy
@@ -16,6 +18,7 @@ The `:user-invalid` pseudo-class works seamlessly with `<select>` elements. It r
 ## Implementation Guide
 
 ### 1. HTML Structure
+
 The "placeholder" option is key here.
 
 ```html
@@ -23,12 +26,7 @@ The "placeholder" option is key here.
   <div class="field">
     <label for="country">Country</label>
     <!-- Set data-error to the error message's id. The aria-invalid script lists that id in aria-describedby while the select is invalid. -->
-    <select
-      id="country"
-      name="country"
-      required
-      data-error="country-error"
-    >
+    <select id="country" name="country" required data-error="country-error">
       <option value="" disabled selected>Select a country...</option>
       <option value="us">United States</option>
       <option value="ca">Canada</option>
@@ -42,6 +40,7 @@ The "placeholder" option is key here.
 ```
 
 ### 2. CSS
+
 ```css
 .error-msg {
   display: none;
@@ -191,9 +190,9 @@ UserInvalidFallback.init(form);
 1.  **Mobile behavior**: On mobile devices, "blur" might happen differently depending on the OS picker. Testing on actual devices is recommended.
 2.  **Accessibility**: Native `:user-invalid` does not automatically sync with ARIA attributes. Add the following JavaScript to keep `aria-invalid` in sync with the visual state:
 
-* Set `aria-invalid="false"` until `:user-invalid` matches, rather than leaving it unset. Firefox and Safari expose an empty `required` field as invalid from page load, and Chromium doesn't expose an empty `required` field as invalid after interaction unless `aria-invalid="true"` is set.
-* Link each field to its error message by setting the field's `data-error` attribute to the error message's `id` (`data-error="email-error"` for `<div id="email-error">`), and let the script list that `id` in `aria-describedby` only while the field is invalid. Don't reference the error from `aria-describedby` in the markup: the error element is always in the page, and text that `aria-describedby` references is announced even when it's hidden.
-* Announce an error that appears when the user leaves or changes a field through one polite live region for the page, a moment later so it doesn't talk over the next field. Don't make each error message a live region: a live region that is shown, rather than changed, isn't announced reliably. After a failed submit, move focus to the first invalid field so that its error is announced instead.
+- Set `aria-invalid="false"` until `:user-invalid` matches, rather than leaving it unset. Firefox and Safari expose an empty `required` field as invalid from page load, and Chromium doesn't expose an empty `required` field as invalid after interaction unless `aria-invalid="true"` is set.
+- Link each field to its error message by setting the field's `data-error` attribute to the error message's `id` (`data-error="email-error"` for `<div id="email-error">`), and let the script list that `id` in `aria-describedby` only while the field is invalid. Don't reference the error from `aria-describedby` in the markup: the error element is always in the page, and text that `aria-describedby` references is announced even when it's hidden.
+- Announce an error that appears when the user leaves or changes a field through one polite live region for the page, a moment later so it doesn't talk over the next field. Don't make each error message a live region: a live region that is shown, rather than changed, isn't announced reliably. After a failed submit, move focus to the first invalid field so that its error is announced instead.
 
 ```javascript
 // List the field's error message (the id in data-error) in aria-describedby only while
@@ -231,7 +230,9 @@ const announceError = (el) => {
   announcer.textContent = '';
   announcedField = el;
   // Wait until the screen reader has announced the field that receives focus next.
-  announceTimer = setTimeout(() => { announcer.textContent = label + spokenText(error); }, 500);
+  announceTimer = setTimeout(() => {
+    announcer.textContent = label + spokenText(error);
+  }, 500);
 };
 
 // Sync aria-invalid with the CSS :user-invalid state. Only form fields are synced, and
@@ -281,15 +282,23 @@ document.addEventListener('change', (e) => syncAria(e.target, true), true);
 // A failed submit fires 'invalid' on each failing field, including required fields the
 // user never touched, so update those too. 'invalid' doesn't bubble. Focus moving to the
 // first invalid field announces its error, so these aren't announced.
-document.addEventListener('invalid', (e) => {
-  announced.add(e.target);
-  syncAria(e.target);
-}, true);
+document.addEventListener(
+  'invalid',
+  (e) => {
+    announced.add(e.target);
+    syncAria(e.target);
+  },
+  true,
+);
 
 // Reset clears :user-invalid after the 'reset' event, so update each field afterwards.
-document.addEventListener('reset', (e) => {
-  setTimeout(() => [...e.target.elements].forEach((el) => syncAria(el)));
-}, true);
+document.addEventListener(
+  'reset',
+  (e) => {
+    setTimeout(() => [...e.target.elements].forEach((el) => syncAria(el)));
+  },
+  true,
+);
 ```
 
 Hide the live region with the `.visually-hidden` utility:

@@ -37,8 +37,10 @@ async function createGpuDevice({ f16 = false, largeBuffers = false } = {}) {
     const requiredLimits = {};
     if (largeBuffers) {
       requiredLimits.maxBufferSize = Math.min(LARGE_BUFFER_BYTES, adapter.limits.maxBufferSize);
-      requiredLimits.maxStorageBufferBindingSize =
-        Math.min(LARGE_BUFFER_BYTES, adapter.limits.maxStorageBufferBindingSize);
+      requiredLimits.maxStorageBufferBindingSize = Math.min(
+        LARGE_BUFFER_BYTES,
+        adapter.limits.maxStorageBufferBindingSize,
+      );
     }
     const device = await adapter.requestDevice({
       requiredFeatures: supportsF16 ? ['shader-f16'] : [],
@@ -200,9 +202,11 @@ let queue = Promise.resolve();
 self.addEventListener('message', ({ data }) => {
   // Run one computation at a time: the staging buffer can't be mapped twice at once.
   // The catch keeps the queue running after a failed run.
-  queue = queue.then(() => compute(data.input)).catch((error) => {
-    self.postMessage({ error: error.message });
-  });
+  queue = queue
+    .then(() => compute(data.input))
+    .catch((error) => {
+      self.postMessage({ error: error.message });
+    });
 });
 
 async function compute(input) {
@@ -330,7 +334,9 @@ If you compile the CPU fallback to WebAssembly with SIMD and your Baseline targe
 
 ```js
 // A tiny module that uses one SIMD instruction: validation fails without SIMD support.
-const simdTest = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]);
+const simdTest = new Uint8Array([
+  0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11,
+]);
 const wasmUrl = WebAssembly.validate(simdTest) ? 'compute-simd.wasm' : 'compute.wasm';
 ```
 

@@ -5,6 +5,7 @@ Synchronizing UI state with a scrollable container's snap position traditionally
 ## Implementation
 
 ### 1. Configure Scroll Snap in CSS
+
 The container must have `scroll-snap-type` defined, and have children with `scroll-snap-align` for the browser to track snap targets. In a long article with a table of contents, you can use this to snap section headers to the top of the viewport.
 
 ```css
@@ -21,6 +22,7 @@ h2 {
 ```
 
 ### 2. Listen for Snap Changes
+
 Use the `scrollsnapchange` event on the scroll container to react when the user finishes scrolling and the browser snaps to a new element, such as highlighting the active link in a table of contents.
 
 ```html
@@ -94,17 +96,14 @@ if (!('onscrollsnapchange' in HTMLElement.prototype)) {
     () => {
       // Account for any top border on the scroll container so scrollportTop
       // matches the IntersectionObserver root's padding-box top.
-      const scrollportTop =
-        main.getBoundingClientRect().top + main.clientTop;
+      const scrollportTop = main.getBoundingClientRect().top + main.clientTop;
       const topEntry = [...headers].reduce((currentTop, header) => {
         // Use the bottom to handle scrolling up, when the top is still offscreen
         const { bottom } = header.getBoundingClientRect();
         // Exclude targets whose bottom has scrolled past the 1px top rootMargin
         if (bottom <= scrollportTop + 1) return currentTop;
         if (!currentTop) return header;
-        return bottom < currentTop.getBoundingClientRect().bottom
-          ? header
-          : currentTop;
+        return bottom < currentTop.getBoundingClientRect().bottom ? header : currentTop;
       }, undefined);
       if (topEntry) setActiveLink(topEntry.id);
     },
