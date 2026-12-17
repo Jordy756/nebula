@@ -27,7 +27,11 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
 
 <aside
   data-pagefind-ignore
-  class="sticky top-14.25 left-0 z-50 flex max-h-screen scrollbar-none flex-col overflow-y-auto border-b grid-area-toc max-xl:bg-background lg:top-0 xl:py-12"
+  class:list={[
+    'sticky top-14 left-0 z-10 flex max-h-screen scrollbar-none flex-col overflow-y-auto border-b grid-area-toc max-xl:bg-background lg:top-2 xl:py-12',
+    'max-lg:before:pointer-events-none max-lg:before:absolute max-lg:before:-top-2 max-lg:before:left-0 max-lg:before:size-8 max-lg:before:border-t-8 max-lg:before:border-l-8 max-lg:before:border-surface max-lg:before:rounded-tl-2xl',
+    'max-lg:after:pointer-events-none max-lg:after:absolute max-lg:after:-top-2 max-lg:after:right-0 max-lg:after:size-8 max-lg:after:border-t-8 max-lg:after:border-r-8 max-lg:after:border-surface max-lg:after:rounded-tr-2xl',
+  ]}
 >
   <nav class="mx-auto flex w-[min(65ch,100%)] flex-col gap-2 p-4 max-xl:items-start lg:p-4 lg:pl-0 xl:py-0">
     <div class="flex items-center gap-2 max-xl:hidden">

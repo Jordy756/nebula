@@ -19,7 +19,7 @@ const currentPath = Astro.url.pathname.replace(`/${currentLocale}`, '') || '/';
 <!doctype html>
 <html
   lang={currentLocale}
-  class="scroll-pt-38.5 scrollbar-thin scrollbar-thumb-neutral-500 scrollbar-track-transparent scrollbar-gutter-stable scroll-smooth scheme-light lg:scroll-pt-22.25 xl:scroll-pt-12 dark:scheme-dark"
+  class="scroll-pt-36 scrollbar-thin scrollbar-thumb-neutral-500 scrollbar-track-transparent scrollbar-gutter-stable scroll-smooth scheme-light lg:scroll-pt-24 xl:scroll-pt-10 dark:scheme-dark"
 >
   <head>
     <meta charset="UTF-8" />
@@ -71,7 +71,7 @@ const currentPath = Astro.url.pathname.replace(`/${currentLocale}`, '') || '/';
   >
     <slot />
   </body> -->
-  <body class="overflow-x-clip bg-background text-base font-light text-pretty text-foreground transition-[color,background-color] duration-1000">
+  <body class="overflow-x-clip bg-background text-base font-light text-pretty text-foreground transition-[color,background-color]">
     <slot />
   </body>
 </html>

@@ -12,7 +12,13 @@ const { title, description } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description}>
-  <div class="relative mx-auto layout-grid min-h-screen w-[min(100%,var(--max-width))]">
+  <div
+    class:list={[
+      'relative mx-auto layout-grid min-h-screen w-[min(100%,var(--max-width))]',
+      'before:pointer-events-none before:fixed before:inset-0 before:z-100 before:border-8 before:border-surface before:rounded-2xl',
+      'after:pointer-events-none after:fixed after:inset-0 after:z-100 after:border-8 after:border-surface',
+    ]}
+  >
     <Sidebar class="grid-area-sidebar" />
     <main class="flex min-w-0 flex-col items-center grid-area-main">
       <slot />
