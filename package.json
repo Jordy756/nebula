@@ -25,6 +25,6 @@
   "devDependencies": {
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
-    "prettier-plugin-tailwindcss": "^0.8.1"
+    "prettier-plugin-tailwindcss": "0.0.0-insiders.5b27f94"
   }
 }
