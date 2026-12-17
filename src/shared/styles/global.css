@@ -21,9 +21,14 @@
   --color-surface: light-dark(var(--color-neutral-100), var(--color-neutral-900));
   --color-foreground: light-dark(var(--color-neutral-950), var(--color-neutral-50));
   --color-line: light-dark(var(--color-neutral-200), var(--color-neutral-800));
+  --color-line-hover: light-dark(var(--color-neutral-300), var(--color-neutral-700));
 
   --font-sans: var(--font-host-grotesk), system-ui, sans-serif;
   --font-mono: var(--font-inter), Montserrat, sans-serif;
+
+  --grid-area-sidebar: sidebar;
+  --grid-area-main: main;
+  --grid-area-toc: toc;
 
   --position-area-top: top;
   --position-area-bottom: bottom;
@@ -31,6 +36,9 @@
   --position-area-right: right;
 
   --max-width: 1856px;
+
+  --default-transition-duration: 300ms;
+  --default-transition-timing-function: var(--ease-in-out);
 }
 
 @utility layout-grid {
@@ -58,16 +66,8 @@
   }
 }
 
-@utility area-sidebar {
-  grid-area: sidebar;
-}
-
-@utility area-main {
-  grid-area: main;
-}
-
-@utility area-toc {
-  grid-area: toc;
+@utility grid-area-* {
+  grid-area: --value(--grid-area-*, [*]);
 }
 
 @utility position-area-* {
@@ -77,13 +77,13 @@
 @utility overlay-backdrop {
   &::backdrop {
     backdrop-filter: blur(var(--blur-xs));
-    transition:
-      opacity 350ms var(--ease-in-out),
-      overlay 350ms var(--ease-in-out),
-      display 350ms var(--ease-in-out);
-    background-color: color-mix(in oklab, var(--color-black) 10%, transparent);
     opacity: 0;
+    background-color: color-mix(in oklab, var(--color-black) 10%, transparent);
+    transition-property: opacity, overlay, display;
+    transition-duration: 300ms;
+    transition-timing-function: var(--ease-in-out);
     transition-behavior: allow-discrete;
+    will-change: opacity;
   }
 
   &:where([open], :popover-open, :open)::backdrop {
@@ -144,24 +144,43 @@
 
   dialog {
     @apply overlay-backdrop;
+    top: 50%;
+    left: 50%;
     opacity: 0;
-    transition:
-      opacity 350ms var(--ease-in-out),
-      overlay 350ms var(--ease-in-out),
-      display 350ms var(--ease-in-out);
+    translate: -50% -50%;
+    transition-property: opacity, scale, overlay, display;
+    transition-duration: 300ms;
+    transition-timing-function: var(--ease-in-out);
     transition-behavior: allow-discrete;
+    will-change: opacity, scale;
   }
 
   dialog[open] {
     opacity: 1;
-    transform: scale(1);
+    /*scale: 1;*/
   }
 
   @starting-style {
     dialog[open] {
       opacity: 0;
-      transform: scale(1);
+      /*scale: 0.75;*/
     }
+  }
+
+  ::details-content {
+    transition-property: content-visibility, height;
+    transition-duration: 300ms;
+    transition-timing-function: var(--ease-in-out);
+    transition-behavior: allow-discrete;
+    will-change: height;
+  }
+
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-line);
   }
 }
 

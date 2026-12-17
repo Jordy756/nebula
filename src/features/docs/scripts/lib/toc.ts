@@ -76,4 +76,5 @@ const initTocObserver = () => {
   if (!tocLinks.length) observer.disconnect();
 };
 
-document.addEventListener('astro:page-load', initTocObserver);
+initTocObserver();
+// document.addEventListener('astro:page-load', initTocObserver);

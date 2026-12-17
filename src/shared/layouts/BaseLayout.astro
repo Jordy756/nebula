@@ -3,7 +3,7 @@ import { defaultLocale, getCurrentLocale, locales } from '@shared/i18n/utils.ts'
 import '@shared/styles/global.css';
 import { Font } from 'astro:assets';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
-import { ClientRouter } from 'astro:transitions';
+// import { ClientRouter } from 'astro:transitions';
 
 interface Props {
   title: string;
@@ -13,7 +13,7 @@ interface Props {
 const { title, description } = Astro.props;
 const currentLocale = getCurrentLocale(Astro.currentLocale);
 const currentPath = Astro.url.pathname.replace(`/${currentLocale}`, '') || '/';
-const normalizedPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+// const normalizedPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <!doctype html>
@@ -42,33 +42,36 @@ const normalizedPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
     <meta name="description" content={description} />
 
-    <ClientRouter />
+    <!-- <ClientRouter /> -->
 
-    <style
+    <!-- <style
       set:html={`[data-current-path="${normalizedPath}"] a[data-sidebar-link][href="${normalizedPath}"] { font-weight: 500; color: var(--color-primary); }`}
-    ></style>
+    ></style> -->
 
     <script is:inline>
-      const applyTheme = () => {
-        const theme = (() => {
-          const localStorageTheme = localStorage?.getItem('theme') ?? '';
-          if (['dark', 'light'].includes(localStorageTheme)) return localStorageTheme;
-          if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
-          return 'light';
-        })();
+      // const applyTheme = () => {
+      const theme = (() => {
+        const localStorageTheme = localStorage?.getItem('theme') ?? '';
+        if (['dark', 'light'].includes(localStorageTheme)) return localStorageTheme;
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+        return 'light';
+      })();
 
-        document.documentElement.classList.toggle('dark', theme === 'dark');
-      };
-
-      applyTheme();
-      document.addEventListener('astro:after-swap', applyTheme);
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+      //       };
+      //
+      //       applyTheme();
+      // document.addEventListener('astro:after-swap', applyTheme);
     </script>
     <script src="../scripts/config/lenis.ts"></script>
   </head>
-  <body
+  <!-- <body
     data-current-path={normalizedPath}
     class="overflow-x-clip bg-background text-base font-light text-pretty text-foreground transition-[color,background-color] duration-1000"
   >
+    <slot />
+  </body> -->
+  <body class="overflow-x-clip bg-background text-base font-light text-pretty text-foreground transition-[color,background-color] duration-1000">
     <slot />
   </body>
 </html>

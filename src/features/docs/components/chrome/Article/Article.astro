@@ -20,8 +20,8 @@ const currentLocale = getCurrentLocale(Astro.currentLocale);
 const t = useTranslations(currentLocale);
 ---
 
-<article data-pagefind-body class="flex w-full max-w-[65ch] flex-col gap-4 px-4 py-12">
-  <header class="flex flex-col gap-4 border-b border-line">
+<article id="doc-article" data-pagefind-body class="flex w-full max-w-[65ch] flex-col gap-4 px-4 py-12">
+  <header class="flex flex-col gap-4 border-b">
     <h1 data-pagefind-meta="title">{title}</h1>
     <p data-pagefind-meta="description" class="mb-12">
       {description}

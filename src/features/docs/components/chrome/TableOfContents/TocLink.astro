@@ -19,7 +19,7 @@ const { slug, text, depth, index, x, prevX, hasTransition } = link;
   <a
     href={`#${slug}`}
     class:list={[
-      'group text-neutral-600 transition-[color,opacity] duration-300 ease-in-out hover:opacity-75 data-[active=true]:text-primary dark:text-neutral-400',
+      'group text-neutral-600 transition-[color,opacity] hover:opacity-75 data-[active=true]:text-primary dark:text-neutral-400',
       depth === 2 ? 'ms-5' : 'ms-8',
     ]}
     data-toc-link
@@ -38,7 +38,7 @@ const { slug, text, depth, index, x, prevX, hasTransition } = link;
             fill="none"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="stroke-line transition-colors duration-300 group-data-[active=true]:stroke-primary"
+            class="stroke-line transition-[stroke] group-data-[active=true]:stroke-primary"
           />
           <line
             x1={x}
@@ -46,7 +46,7 @@ const { slug, text, depth, index, x, prevX, hasTransition } = link;
             x2={x}
             y2="100%"
             stroke-width="1"
-            class="stroke-line transition-colors duration-300 group-data-[active=true]:stroke-primary"
+            class="stroke-line transition-[stroke] group-data-[active=true]:stroke-primary"
           />
         </>
       ) : (
@@ -56,20 +56,20 @@ const { slug, text, depth, index, x, prevX, hasTransition } = link;
           x2={x}
           y2="100%"
           stroke-width="1"
-          class="stroke-line transition-colors duration-300 group-data-[active=true]:stroke-primary"
+          class="stroke-line transition-[stroke] group-data-[active=true]:stroke-primary"
         />
       )}
       <circle
         cx={prevX}
         cy="0"
         r="2"
-        class="fill-primary opacity-0 transition-opacity duration-300 group-data-[active-edge=top]:opacity-100"
+        class="fill-primary opacity-0 transition-opacity group-data-[active-edge=top]:opacity-100"
       ></circle>
       <circle
         cx={x}
         cy="100%"
         r="2"
-        class="fill-primary opacity-0 transition-opacity duration-300 group-data-[active-edge=bottom]:opacity-100"
+        class="fill-primary opacity-0 transition-opacity group-data-[active-edge=bottom]:opacity-100"
       ></circle>
     </svg>
     {text}

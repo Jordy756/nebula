@@ -1,6 +1,6 @@
 ---
-import Footer from '@shared/components/shell/Footer.astro';
-import Header from '@shared/components/shell/Header.astro';
+import Footer from '@shared/components/chrome/Footer.astro';
+import Header from '@shared/components/chrome/Header.astro';
 import HomeLayout from '@features/home/layouts/HomeLayout.astro';
 import { getCurrentLocale, useTranslations } from '@shared/i18n/utils.ts';
 
@@ -15,7 +15,7 @@ const t = useTranslations(currentLocale);
     <p class="text-foreground/70">{t('notFound.message')}</p>
     <a
       href={`/${currentLocale}/`}
-      class="rounded-sm border border-line bg-line/50 px-3 py-1.5 text-sm transition-opacity hover:opacity-75"
+      class="rounded-sm border bg-line/50 px-3 py-1.5 text-sm transition-opacity hover:opacity-75"
     >
       {t('notFound.homeLink')}
     </a>
