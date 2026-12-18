@@ -1,13 +1,29 @@
 ---
 title: Images
-description: Display images in docs using the MDX image component.
+description: Display local and external images in docs using the MDX image component.
 ---
 
 import Img from '@features/docs/components/mdx/Img.astro';
 
 ## Image component
 
-Use the `Img` component when you need an image inside an MDX page.
+Use the `Img` component when you need an image inside an MDX page. The `alt` prop is required because it describes the image for screen readers and when the image cannot load.
+
+### Local image
+
+Use a path that starts with `/` for images stored in the `public/` folder.
+
+<Img src="/logo.webp" alt="Nebula logo" />
+
+```mdx
+import Img from '@features/docs/components/mdx/Img.astro';
+
+<Img src="/logo.webp" alt="Nebula logo" />
+```
+
+### External image
+
+Use a full URL for images hosted outside your project.
 
 <Img
   src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop"
@@ -15,16 +31,39 @@ Use the `Img` component when you need an image inside an MDX page.
 />
 
 ```mdx
-import Img from '@features/docs/components/mdx/Img.astro';
-
 <Img
   src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop"
   alt="Code editor on a screen"
 />
 ```
 
-## Good practices
+## Image orientations
 
-- Always write a meaningful `alt` text.
-- Use images that support the explanation.
-- Prefer optimized images when possible.
+You can use images with different orientations. These examples show horizontal, vertical, and square images.
+
+### Horizontal
+
+<Img
+  src="https://images.unsplash.com/photo-1605379399642-870262d3d051?q=80&w=1506&auto=format&fit=crop"
+  alt="Developer desk setup"
+/>
+
+### Vertical
+
+<Img
+  src="https://images.unsplash.com/photo-1512850183-6d7990f42385?q=80&w=687&auto=format&fit=crop"
+  alt="Vertical landscape"
+/>
+
+### Square
+
+<Img
+  src="https://images.unsplash.com/photo-1632516643720-e7f5d7d6ecc9?q=80&w=711&auto=format&fit=crop"
+  alt="Square abstract image"
+/>
+
+```mdx
+<Img src="https://images.unsplash.com/photo-1605379399642-870262d3d051?q=80&w=1506&auto=format&fit=crop" alt="Developer desk setup" />
+<Img src="https://images.unsplash.com/photo-1512850183-6d7990f42385?q=80&w=687&auto=format&fit=crop" alt="Vertical landscape" />
+<Img src="https://images.unsplash.com/photo-1632516643720-e7f5d7d6ecc9?q=80&w=711&auto=format&fit=crop" alt="Square abstract image" />
+```

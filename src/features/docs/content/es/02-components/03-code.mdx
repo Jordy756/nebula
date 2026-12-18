@@ -1,6 +1,6 @@
 ---
 title: Código
-description: Código en línea y bloques de codigo para comandos y ejemplos.
+description: Código en línea y bloques de código para comandos y ejemplos.
 ---
 
 ## Código en línea
@@ -13,26 +13,63 @@ Usa el campo `title` en el frontmatter y ejecuta `npm run dev` para ver la pági
 Usa el campo `title` en el frontmatter y ejecuta `npm run dev` para ver la página.
 ```
 
-## Bloque de codigo
+## Bloques de código
 
-Usa bloques de codigo para ejemplos completos.
+Usa bloques de código para ejemplos completos. Agrega el nombre del lenguaje para habilitar el resaltado de sintaxis.
+
+### JavaScript
+
+```javascript
+const greet = (name) => {
+  return `Hola, ${name}!`;
+};
+
+console.log(greet('Nebula'));
+```
+
+### TypeScript
 
 ```ts
 import { getCollection } from 'astro:content';
 
 const docs = await getCollection('docs');
+console.log(docs.length);
 ```
 
-````md
-```ts
-import { getCollection } from 'astro:content';
+### Bash
 
-const docs = await getCollection('docs');
+```bash
+npm install
+npm run dev
 ```
-````
 
-## Buenas prácticas
+### JSON
 
-- Mostrar el ejemplo útil mas pequeño.
-- Usar la etiqueta de lenguaje correcta para el resaltado.
-- Preferir ejemplos reales del proyecto cuando sea posible.
+```json
+{
+  "name": "nebula",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev"
+  }
+}
+```
+
+### HTML
+
+```html
+<nav aria-label="Navegación principal">
+  <a href="/es/docs/getting-started/introduction">Docs</a>
+</nav>
+```
+
+### CSS
+
+```css
+.card {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+}
+```

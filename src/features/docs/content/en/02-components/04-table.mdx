@@ -21,7 +21,24 @@ Use tables when information is easier to compare in columns.
 | Code | Show commands or snippets | `npm run dev` |
 ```
 
-## When to use a table
+## Column alignment
 
-- Use a table for structured data with repeated fields.
-- Avoid tables for long paragraphs or complex layouts.
+You can align columns using `:` in the separator row.
+
+- `:---` aligns content to the left.
+- `:---:` centers content.
+- `---:` aligns content to the right.
+
+| Left | Center | Right |
+| :--- | :---: | ---: |
+| Text | Text | Text |
+| Left aligned | Centered | Right aligned |
+| 100 | 200 | 300 |
+
+```md
+| Left | Center | Right |
+| :--- | :---: | ---: |
+| Text | Text | Text |
+| Left aligned | Centered | Right aligned |
+| 100 | 200 | 300 |
+```

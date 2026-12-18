@@ -1,6 +1,6 @@
 ---
 title: Tabla
-description: Tablas para informacion estructurada y fácil de comparar.
+description: Tablas para información estructurada y fácil de comparar.
 ---
 
 ## Tabla básica
@@ -21,7 +21,24 @@ Usa tablas cuando la información se compara mejor en columnas.
 | Código | Mostrar comandos o fragmentos | `npm run dev` |
 ```
 
-## Cuándo usar una tabla
+## Alineación de columnas
 
-- Usa una tabla para datos estructurados con campos repetidos.
-- Evita tablas para párrafos largos o layouts complejos.
+Puedes alinear columnas usando `:` en la fila separadora.
+
+- `:---` alinea el contenido a la izquierda.
+- `:---:` centra el contenido.
+- `---:` alinea el contenido a la derecha.
+
+| Izquierda | Centro | Derecha |
+| :--- | :---: | ---: |
+| Texto | Texto | Texto |
+| Alineado a la izquierda | Centrado | Alineado a la derecha |
+| 100 | 200 | 300 |
+
+```md
+| Izquierda | Centro | Derecha |
+| :--- | :---: | ---: |
+| Texto | Texto | Texto |
+| Alineado a la izquierda | Centrado | Alineado a la derecha |
+| 100 | 200 | 300 |
+```

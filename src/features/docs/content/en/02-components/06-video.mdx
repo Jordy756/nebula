@@ -1,6 +1,6 @@
 ---
 title: Video
-description: Embed local videos and YouTube videos in documentation pages.
+description: Embed local and external videos in documentation pages.
 ---
 
 import Video from '@features/docs/components/mdx/Video.astro';
@@ -8,19 +8,39 @@ import Youtube from '@features/docs/components/mdx/Youtube.astro';
 
 ## Local video
 
-Use `Video` for files served by your project or a direct video URL.
+Use `Video` for files stored in your project. The `src` can point to a file in `public/` or to an external video URL.
 
-<Video src="https://www.w3schools.com/html/mov_bbb.mp4" />
+### Internal horizontal video
+
+<Video src="/character-render-app.webm" />
 
 ```mdx
 import Video from '@features/docs/components/mdx/Video.astro';
 
+<Video src="/character-render-app.webm" />
+```
+
+### Internal vertical video
+
+<Video src="/vertical_vid.mp4" />
+
+```mdx
+<Video src="/vertical_vid.mp4" />
+```
+
+### External video
+
+<Video src="https://www.w3schools.com/html/mov_bbb.mp4" />
+
+```mdx
 <Video src="https://www.w3schools.com/html/mov_bbb.mp4" />
 ```
 
 ## YouTube video
 
-Use `Youtube` to embed a YouTube video.
+Use `Youtube` to embed a YouTube video. The `title` prop is required for accessibility because it describes the embedded player.
+
+### Standard video
 
 <Youtube src="https://youtu.be/dQw4w9WgXcQ" title="YouTube example" />
 
@@ -30,8 +50,10 @@ import Youtube from '@features/docs/components/mdx/Youtube.astro';
 <Youtube src="https://youtu.be/dQw4w9WgXcQ" title="YouTube example" />
 ```
 
-## Good practices
+### Short
 
-- Use local video for product demos you control.
-- Use YouTube for long or public content.
-- Add a `title` to embedded videos when it helps accessibility.
+<Youtube src="https://youtube.com/shorts/Sj4hJMZGUug?si=1G8H6E0FvOcyV3Xj" title="YouTube Shorts example" />
+
+```mdx
+<Youtube src="https://youtube.com/shorts/Sj4hJMZGUug?si=1G8H6E0FvOcyV3Xj" title="YouTube Shorts example" />
+```

@@ -1,6 +1,6 @@
 ---
 title: Video
-description: Inserta videos locales y videos de YouTube en páginas de documentación.
+description: Inserta videos locales y externos en páginas de documentación.
 ---
 
 import Video from '@features/docs/components/mdx/Video.astro';
@@ -8,19 +8,39 @@ import Youtube from '@features/docs/components/mdx/Youtube.astro';
 
 ## Video local
 
-Usa `Video` para archivos servidos por tu proyecto o una URL directa de video.
+Usa `Video` para archivos guardados en tu proyecto. El `src` puede apuntar a un archivo en `public/` o a una URL externa de video.
 
-<Video src="https://www.w3schools.com/html/mov_bbb.mp4" />
+### Video interno horizontal
+
+<Video src="/character-render-app.webm" />
 
 ```mdx
 import Video from '@features/docs/components/mdx/Video.astro';
 
+<Video src="/character-render-app.webm" />
+```
+
+### Video interno vertical
+
+<Video src="/vertical_vid.mp4" />
+
+```mdx
+<Video src="/vertical_vid.mp4" />
+```
+
+### Video externo
+
+<Video src="https://www.w3schools.com/html/mov_bbb.mp4" />
+
+```mdx
 <Video src="https://www.w3schools.com/html/mov_bbb.mp4" />
 ```
 
 ## Video de YouTube
 
-Usa `Youtube` para insertar un video de YouTube.
+Usa `Youtube` para insertar un video de YouTube. La prop `title` es obligatoria para accesibilidad porque describe el reproductor embebido.
+
+### Video normal
 
 <Youtube src="https://youtu.be/dQw4w9WgXcQ" title="Ejemplo de YouTube" />
 
@@ -30,8 +50,10 @@ import Youtube from '@features/docs/components/mdx/Youtube.astro';
 <Youtube src="https://youtu.be/dQw4w9WgXcQ" title="Ejemplo de YouTube" />
 ```
 
-## Buenas prácticas
+### Short
 
-- Usar video local para demos del producto que controlas.
-- Usar YouTube para contenido largo o público.
-- Agregar un `title` a los videos embebidos cuando ayude a la accesibilidad.
+<Youtube src="https://youtube.com/shorts/Sj4hJMZGUug?si=1G8H6E0FvOcyV3Xj" title="Ejemplo de YouTube Shorts" />
+
+```mdx
+<Youtube src="https://youtube.com/shorts/Sj4hJMZGUug?si=1G8H6E0FvOcyV3Xj" title="Ejemplo de YouTube Shorts" />
+```

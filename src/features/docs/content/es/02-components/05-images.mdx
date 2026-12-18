@@ -1,30 +1,69 @@
 ---
 title: Imágenes
-description: Muestra imágenes en docs usando el componente MDX de imagen.
+description: Muestra imágenes locales y externas en docs usando el componente MDX de imagen.
 ---
 
 import Img from '@features/docs/components/mdx/Img.astro';
 
 ## Componente de imagen
 
-Usa el componente `Img` cuando necesites una imagen dentro de una página MDX.
+Usa el componente `Img` cuando necesites una imagen dentro de una página MDX. La prop `alt` es obligatoria porque describe la imagen para lectores de pantalla y cuando la imagen no puede cargarse.
 
-<Img
-  src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop"
-  alt="Editor de codigo en una pantalla"
-/>
+### Imagen local
+
+Usa una ruta que empiece con `/` para imágenes guardadas en la carpeta `public/`.
+
+<Img src="/logo.webp" alt="Logo de Nebula" />
 
 ```mdx
 import Img from '@features/docs/components/mdx/Img.astro';
 
+<Img src="/logo.webp" alt="Logo de Nebula" />
+```
+
+### Imagen externa
+
+Usa una URL completa para imágenes alojadas fuera de tu proyecto.
+
 <Img
   src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop"
-  alt="Editor de codigo en una pantalla"
+  alt="Editor de código en una pantalla"
+/>
+
+```mdx
+<Img
+  src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop"
+  alt="Editor de código en una pantalla"
 />
 ```
 
-## Buenas prácticas
+## Orientaciones de imagen
 
-- Escribir siempre un texto `alt` con significado.
-- Usar imagenes que apoyen la explicacion.
-- Preferir imagenes optimizadas cuando sea posible.
+Puedes usar imágenes con diferentes orientaciones. Estos ejemplos muestran imágenes horizontales, verticales y cuadradas.
+
+### Horizontal
+
+<Img
+  src="https://images.unsplash.com/photo-1605379399642-870262d3d051?q=80&w=1506&auto=format&fit=crop"
+  alt="Mesa de trabajo de desarrollo"
+/>
+
+### Vertical
+
+<Img
+  src="https://images.unsplash.com/photo-1512850183-6d7990f42385?q=80&w=687&auto=format&fit=crop"
+  alt="Paisaje vertical"
+/>
+
+### Cuadrada
+
+<Img
+  src="https://images.unsplash.com/photo-1632516643720-e7f5d7d6ecc9?q=80&w=711&auto=format&fit=crop"
+  alt="Imagen abstracta cuadrada"
+/>
+
+```mdx
+<Img src="https://images.unsplash.com/photo-1605379399642-870262d3d051?q=80&w=1506&auto=format&fit=crop" alt="Mesa de trabajo de desarrollo" />
+<Img src="https://images.unsplash.com/photo-1512850183-6d7990f42385?q=80&w=687&auto=format&fit=crop" alt="Paisaje vertical" />
+<Img src="https://images.unsplash.com/photo-1632516643720-e7f5d7d6ecc9?q=80&w=711&auto=format&fit=crop" alt="Imagen abstracta cuadrada" />
+```

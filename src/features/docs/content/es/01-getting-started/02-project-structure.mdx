@@ -1,6 +1,6 @@
 ---
 title: Estructura del proyecto
-description: Como se organiza el contenido de docs y como agregar nuevas páginas.
+description: Cómo se organiza el contenido de docs y cómo agregar nuevas páginas.
 ---
 
 ## Ubicación del contenido
@@ -28,6 +28,7 @@ src/features/docs/content/
 - Mantener los mismos nombres de carpetas y archivos en `en/` y `es/`.
 - Usar prefijos numéricos para controlar el orden (`01-`, `02-`, `03-`).
 - Usar nombres claros y descriptivos para cada archivo.
+- Mantener un tema por página.
 
 ## Agregar una nueva página
 
@@ -35,6 +36,8 @@ src/features/docs/content/
 2. Crea el mismo archivo en la sección en español con la misma ruta.
 3. Agrega el frontmatter `title` y `description`.
 4. Escribe el contenido usando los componentes que encajen con la página.
+
+Cuando agregues una nueva página, mantén la misma estructura en ambos idiomas y documenta solo lo que el proyecto realmente soporta.
 
 ## Frontmatter
 
@@ -46,10 +49,3 @@ title: Título de la página
 description: Resumen corto que se muestra en la documentación.
 ---
 ```
-
-## Buenas prácticas
-
-- Mantener un tema por página.
-- Preferir ejemplos cortos y fáciles de copiar.
-- Usar la misma estructura en ambos idiomas.
-- Documentar solo lo que el proyecto realmente soporta.

@@ -13,26 +13,63 @@ Use the `title` field in the frontmatter and run `npm run dev` to preview the pa
 Use the `title` field in the frontmatter and run `npm run dev` to preview the page.
 ```
 
-## Code block
+## Code blocks
 
-Use code blocks for complete examples.
+Use code blocks for complete examples. Add the language name to enable syntax highlighting.
+
+### JavaScript
+
+```javascript
+const greet = (name) => {
+  return `Hello, ${name}!`;
+};
+
+console.log(greet('Nebula'));
+```
+
+### TypeScript
 
 ```ts
 import { getCollection } from 'astro:content';
 
 const docs = await getCollection('docs');
+console.log(docs.length);
 ```
 
-````md
-```ts
-import { getCollection } from 'astro:content';
+### Bash
 
-const docs = await getCollection('docs');
+```bash
+npm install
+npm run dev
 ```
-````
 
-## Good practices
+### JSON
 
-- Show the smallest useful example.
-- Use the right language label for syntax highlighting.
-- Prefer real project examples when possible.
+```json
+{
+  "name": "nebula",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev"
+  }
+}
+```
+
+### HTML
+
+```html
+<nav aria-label="Main navigation">
+  <a href="/en/docs/getting-started/introduction">Docs</a>
+</nav>
+```
+
+### CSS
+
+```css
+.card {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+}
+```
