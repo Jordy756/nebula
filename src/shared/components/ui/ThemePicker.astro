@@ -19,11 +19,25 @@ const t = useTranslations(currentLocale);
 </button>
 
 <script>
+  let themeTimer: number | undefined;
+
   document.addEventListener('click', (event) => {
     const button = (event.target as HTMLElement).closest('[data-theme-toggle]');
     if (!button) return;
 
-    const isDark = document.documentElement.classList.toggle('dark');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    const curtain = document.getElementById('curtain');
+    if (!curtain) return;
+
+    window.clearTimeout(themeTimer);
+    curtain.classList.remove('change-theme');
+
+    requestAnimationFrame(() => {
+      curtain.classList.add('change-theme');
+
+      themeTimer = window.setTimeout(() => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      }, 150);
+    });
   });
 </script>

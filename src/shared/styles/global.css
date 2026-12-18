@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant change-theme (&:where(.change-theme, .change-theme *));
 
 @theme inline {
   --color-primary-50: var(--color-rose-50);
@@ -39,6 +40,56 @@
 
   --default-transition-duration: 300ms;
   --default-transition-timing-function: var(--ease-in-out);
+
+  --animate-change-theme: changeTheme 600ms linear;
+
+  @keyframes changeTheme {
+    0% {
+      background-color: light-dark(var(--color-neutral-950), var(--color-neutral-50));
+    }
+    50% {
+      width: 50vw;
+      height: 50vw;
+      scale: 10;
+      opacity: 1;
+    }
+    100% {
+      background-color: light-dark(var(--color-neutral-950), var(--color-neutral-50));
+      width: 50vw;
+      height: 50vw;
+      scale: 10;
+      opacity: 0;
+    }
+  }
+
+  @keyframes changeTheme {
+    0% {
+      background-color: light-dark(var(--color-neutral-950), var(--color-neutral-50));
+    }
+    50% {
+      width: 50vw;
+      height: 50vw;
+      scale: 10;
+      opacity: 1;
+    }
+    100% {
+      background-color: light-dark(var(--color-neutral-950), var(--color-neutral-50));
+      width: 50vw;
+      height: 50vw;
+      scale: 10;
+      opacity: 0;
+    }
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: curtain-reveal 600ms ease-out forwards;
 }
 
 @utility layout-grid {

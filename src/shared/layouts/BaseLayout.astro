@@ -71,7 +71,11 @@ const currentPath = Astro.url.pathname.replace(`/${currentLocale}`, '') || '/';
   >
     <slot />
   </body> -->
-  <body class="overflow-x-clip bg-background text-base font-light text-pretty text-foreground transition-[color,background-color]">
+  <body class="overflow-x-clip bg-background text-base font-light text-pretty text-foreground">
+    <div
+      id="curtain"
+      class="pointer-events-none fixed top-0 left-0 z-1000 rounded-full change-theme:animate-change-theme"
+    ></div>
     <slot />
   </body>
 </html>
