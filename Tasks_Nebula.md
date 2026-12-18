@@ -2,7 +2,6 @@
 
 - [ ] Revisar i18n.
   - [ ] Revisar que todo tenga i18n.
-- [ ] Mejorar colores y valores de las transiciones de oscuro y claro.
 - [ ] Ver por que en PRD no se puede buscar (pagefind).
 - [ ] Limpiar todo y revisar todo muy bien (Accesibilidad, Lighthouse, SEO,...)
 - [ ] Hacer el responsive.
@@ -14,3 +13,19 @@
 - [ ] Mejorar UI Pre.
 - [ ] Hacer componente para files.
 - [ ] Hacer componentes para tabs.
+
+> [!NOTE]
+> Información útil que el lector no debería pasar por alto.
+
+> [!TIP]
+> Consejo o atajo práctico.
+
+> [!IMPORTANT]
+> Requisito o dato clave para que el flujo funcione.
+
+> [!WARNING]
+> Riesgo de error, pérdida de datos o ruptura.
+
+> [!CAUTION]
+> Consecuencia grave o acción irreversible.
+

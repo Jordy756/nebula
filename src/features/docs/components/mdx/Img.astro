@@ -10,9 +10,10 @@ interface Props extends HTMLAttributes<'img'> {
   alt: string;
   width?: number;
   height?: number;
+  objectFit?: 'object-none' | 'object-contain' | 'object-fill' | 'object-cover';
 }
 
-const { src, alt, class: className, width = 644, height = 362, ...rest } = Astro.props;
+const { src, alt, class: className, width = 644, height = 362, objectFit = 'object-cover ', ...rest } = Astro.props;
 
 const currentLocale = getCurrentLocale(Astro.currentLocale);
 const t = useTranslations(currentLocale);
@@ -26,7 +27,7 @@ const dialogId = `img-dialog-${crypto.randomUUID()}`;
     layout="constrained"
     width={width}
     height={height}
-    class:list={['aspect-video h-auto w-full rounded-sm object-contain bg-surface', className]}
+    class:list={['aspect-video h-auto w-full rounded-sm bg-surface', className, objectFit]}
     {...rest}
   />
   <button
@@ -43,16 +44,16 @@ const dialogId = `img-dialog-${crypto.randomUUID()}`;
 <dialog
   id={dialogId}
   closedby="any"
-  class="size-full bg-transparent"
+  class="size-full bg-transparent rounded-sm"
   aria-label={t('image.expandedAriaLabel').replace('{alt}', alt)}
 >
-  <figure class="flex size-full flex-col items-center overflow-y-auto rounded-sm">
+  <figure class="flex size-full flex-col items-center justify-center overflow-y-auto">
     <Image
       src={src}
       alt={alt}
       width={width * 2}
       height={height * 2}
-      class:list={['aspect-auto h-full w-auto rounded-sm object-contain', className]}
+      class:list={['aspect-auto max-h-full w-auto rounded-sm object-contain', className]}
       {...rest}
     />
   </figure>

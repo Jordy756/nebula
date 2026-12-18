@@ -1,15 +1,15 @@
 ---
 interface Props {
-  type: 'info' | 'warning' | 'error';
+  type: 'note' | 'tip' | 'important' | 'warning' | 'danger';
   title: string;
 }
 
 const { type, title } = Astro.props;
 
 const noteStyles = {
-  info: 'border-[#3246FF] bg-[#161D4E] text-[#76ADFF]',
-  warning: 'border-[#EEBC52] bg-[#4F4122] text-[#F9DA95]',
-  error: 'border-[#BD0249] bg-[#3C0116] text-[#FE78AD]',
+  note: 'border-red-500 bg-red-500 text-red-500',
+  warning: 'border-yellow bg-yellow text-yellow',
+  danger: 'border-red-500 bg-red-500 text-red-500',
 };
 ---
 
