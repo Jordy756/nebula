@@ -1,0 +1,38 @@
+---
+title: Código
+description: Código en línea y bloques de codigo para comandos y ejemplos.
+---
+
+## Código en línea
+
+Usa código en línea para referencias cortas como nombres de archivos, comandos o props.
+
+Usa el campo `title` en el frontmatter y ejecuta `npm run dev` para ver la página.
+
+```md
+Usa el campo `title` en el frontmatter y ejecuta `npm run dev` para ver la página.
+```
+
+## Bloque de codigo
+
+Usa bloques de codigo para ejemplos completos.
+
+```ts
+import { getCollection } from 'astro:content';
+
+const docs = await getCollection('docs');
+```
+
+````md
+```ts
+import { getCollection } from 'astro:content';
+
+const docs = await getCollection('docs');
+```
+````
+
+## Buenas prácticas
+
+- Mostrar el ejemplo útil mas pequeño.
+- Usar la etiqueta de lenguaje correcta para el resaltado.
+- Preferir ejemplos reales del proyecto cuando sea posible.

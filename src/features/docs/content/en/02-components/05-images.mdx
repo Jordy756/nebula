@@ -1,0 +1,30 @@
+---
+title: Images
+description: Display images in docs using the MDX image component.
+---
+
+import Img from '@features/docs/components/mdx/Img.astro';
+
+## Image component
+
+Use the `Img` component when you need an image inside an MDX page.
+
+<Img
+  src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop"
+  alt="Code editor on a screen"
+/>
+
+```mdx
+import Img from '@features/docs/components/mdx/Img.astro';
+
+<Img
+  src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop"
+  alt="Code editor on a screen"
+/>
+```
+
+## Good practices
+
+- Always write a meaningful `alt` text.
+- Use images that support the explanation.
+- Prefer optimized images when possible.

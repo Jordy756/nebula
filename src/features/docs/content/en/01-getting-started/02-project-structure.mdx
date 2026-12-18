@@ -1,0 +1,55 @@
+---
+title: Project Structure
+description: How docs content is organized and how to add new pages.
+---
+
+## Content location
+
+All documentation lives inside `src/features/docs/content/`.
+
+The content is split by language first, then by section:
+
+```text
+src/features/docs/content/
+├── en/
+│   ├── 01-getting-started/
+│   │   ├── 01-introduction.mdx
+│   │   └── 02-project-structure.mdx
+│   └── 02-components/
+│       ├── 01-text.mdx
+│       └── ...
+└── es/
+    ├── 01-getting-started/
+    └── 02-components/
+```
+
+## Naming rules
+
+- Keep the same folder and file names in `en/` and `es/`.
+- Use numeric prefixes to control order (`01-`, `02-`, `03-`).
+- Use clear, descriptive names for each file.
+
+## Add a new page
+
+1. Create the `.mdx` file in the English section.
+2. Create the same file in the Spanish section with the same path.
+3. Add the frontmatter `title` and `description`.
+4. Write the content using the components that fit the page.
+
+## Frontmatter
+
+Every docs page needs this metadata:
+
+```mdx
+---
+title: Page title
+description: Short summary shown in the docs.
+---
+```
+
+## Good practices
+
+- Keep one topic per page.
+- Prefer short examples that are easy to copy.
+- Use the same structure in both languages.
+- Document only what the project actually supports.

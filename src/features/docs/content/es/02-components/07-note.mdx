@@ -1,0 +1,38 @@
+---
+title: Nota
+description: Resalta información importante con notas tipo callout.
+---
+
+import Note from '@features/docs/components/mdx/Note.astro';
+
+## Componente de nota
+
+Usa `Note` para resaltar información que necesita atención.
+
+<Note type="info" title="Info">
+  <p>Usa esto para contexto útil o guía adicional.</p>
+</Note>
+
+<Note type="warning" title="Advertencia">
+  <p>Usa esto cuando quien lee deba tener cuidado antes de hacer una acción.</p>
+</Note>
+
+<Note type="error" title="Error">
+  <p>Usa esto para problemas críticos o cosas que no se deben hacer.</p>
+</Note>
+
+```mdx
+import Note from '@features/docs/components/mdx/Note.astro';
+
+<Note type="info" title="Info">
+  <p>Usa esto para contexto útil o guía adicional.</p>
+</Note>
+```
+
+## Tipos disponibles
+
+| Tipo | Úsalo para |
+| :--- | :--- |
+| `info` | Notas generales y consejos |
+| `warning` | Advertencias importantes |
+| `error` | Problemas críticos o casos bloqueantes |

@@ -1,0 +1,37 @@
+---
+title: Video
+description: Embed local videos and YouTube videos in documentation pages.
+---
+
+import Video from '@features/docs/components/mdx/Video.astro';
+import Youtube from '@features/docs/components/mdx/Youtube.astro';
+
+## Local video
+
+Use `Video` for files served by your project or a direct video URL.
+
+<Video src="https://www.w3schools.com/html/mov_bbb.mp4" />
+
+```mdx
+import Video from '@features/docs/components/mdx/Video.astro';
+
+<Video src="https://www.w3schools.com/html/mov_bbb.mp4" />
+```
+
+## YouTube video
+
+Use `Youtube` to embed a YouTube video.
+
+<Youtube src="https://youtu.be/dQw4w9WgXcQ" title="YouTube example" />
+
+```mdx
+import Youtube from '@features/docs/components/mdx/Youtube.astro';
+
+<Youtube src="https://youtu.be/dQw4w9WgXcQ" title="YouTube example" />
+```
+
+## Good practices
+
+- Use local video for product demos you control.
+- Use YouTube for long or public content.
+- Add a `title` to embedded videos when it helps accessibility.

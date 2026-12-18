@@ -1,0 +1,38 @@
+---
+title: Code
+description: Inline code and code blocks for commands and examples.
+---
+
+## Inline code
+
+Use inline code for short references like file names, commands, or props.
+
+Use the `title` field in the frontmatter and run `npm run dev` to preview the page.
+
+```md
+Use the `title` field in the frontmatter and run `npm run dev` to preview the page.
+```
+
+## Code block
+
+Use code blocks for complete examples.
+
+```ts
+import { getCollection } from 'astro:content';
+
+const docs = await getCollection('docs');
+```
+
+````md
+```ts
+import { getCollection } from 'astro:content';
+
+const docs = await getCollection('docs');
+```
+````
+
+## Good practices
+
+- Show the smallest useful example.
+- Use the right language label for syntax highlighting.
+- Prefer real project examples when possible.

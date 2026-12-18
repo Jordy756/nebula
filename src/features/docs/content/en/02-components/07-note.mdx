@@ -1,0 +1,38 @@
+---
+title: Note
+description: Highlight important information with note callouts.
+---
+
+import Note from '@features/docs/components/mdx/Note.astro';
+
+## Note component
+
+Use `Note` to highlight information that needs attention.
+
+<Note type="info" title="Info">
+  <p>Use this for helpful context or extra guidance.</p>
+</Note>
+
+<Note type="warning" title="Warning">
+  <p>Use this when the reader should be careful before taking an action.</p>
+</Note>
+
+<Note type="error" title="Error">
+  <p>Use this for critical issues or things that must not be done.</p>
+</Note>
+
+```mdx
+import Note from '@features/docs/components/mdx/Note.astro';
+
+<Note type="info" title="Info">
+  <p>Use this for helpful context or extra guidance.</p>
+</Note>
+```
+
+## Available types
+
+| Type | Use it for |
+| :--- | :--- |
+| `info` | General notes and tips |
+| `warning` | Important cautions |
+| `error` | Critical problems or blocking cases |
