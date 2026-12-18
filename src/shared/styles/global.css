@@ -44,8 +44,8 @@
   --animate-change-theme: changeTheme 600ms linear;
 
   @keyframes changeTheme {
-    0% {
-      background-color: light-dark(var(--color-neutral-950), var(--color-neutral-50));
+    0%{
+      background-color: var(--color-foreground);
     }
     50% {
       width: 50vw;
@@ -54,42 +54,13 @@
       opacity: 1;
     }
     100% {
-      background-color: light-dark(var(--color-neutral-950), var(--color-neutral-50));
+      background-color: var(--color-foreground);
       width: 50vw;
       height: 50vw;
       scale: 10;
       opacity: 0;
     }
   }
-
-  @keyframes changeTheme {
-    0% {
-      background-color: light-dark(var(--color-neutral-950), var(--color-neutral-50));
-    }
-    50% {
-      width: 50vw;
-      height: 50vw;
-      scale: 10;
-      opacity: 1;
-    }
-    100% {
-      background-color: light-dark(var(--color-neutral-950), var(--color-neutral-50));
-      width: 50vw;
-      height: 50vw;
-      scale: 10;
-      opacity: 0;
-    }
-  }
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-new(root) {
-  animation: curtain-reveal 600ms ease-out forwards;
 }
 
 @utility layout-grid {
