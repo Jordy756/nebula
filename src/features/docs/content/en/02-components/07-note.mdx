@@ -9,30 +9,40 @@ import Note from '@features/docs/components/mdx/Note.astro';
 
 Use `Note` to highlight information that needs attention.
 
-<Note type="info" title="Info">
-  <p>Use this for helpful context or extra guidance.</p>
+<Note type="note" title="Note">
+  Use this for helpful context, general notes, or additional information.
+</Note>
+
+<Note type="tip" title="Tip">
+  Use this for tips, tricks, or recommended best practices.
+</Note>
+
+<Note type="important" title="Important">
+  Use this for key information that the reader should not overlook.
 </Note>
 
 <Note type="warning" title="Warning">
-  <p>Use this when the reader should be careful before taking an action.</p>
+  Use this when the reader should be careful before taking an action.
 </Note>
 
-<Note type="error" title="Error">
-  <p>Use this for critical issues or things that must not be done.</p>
+<Note type="danger" title="Danger">
+  Use this for critical problems, irreversible actions, or things that should not be done.
 </Note>
 
 ```mdx
 import Note from '@features/docs/components/mdx/Note.astro';
 
-<Note type="info" title="Info">
-  <p>Use this for helpful context or extra guidance.</p>
+<Note type="note" title="Note">
+  Use this for helpful context, general notes, or additional information.
 </Note>
 ```
 
 ## Available types
 
-| Type | Use it for |
-| :--- | :--- |
-| `info` | General notes and tips |
-| `warning` | Important cautions |
-| `error` | Critical problems or blocking cases |
+| Type        | Use it for                                                                 |
+| :---------- | :------------------------------------------------------------------------- |
+| `note`      | Helpful context, general notes, or additional information                  |
+| `tip`       | Tips, tricks, or recommended best practices                                |
+| `important` | Key information that the reader should not overlook                        |
+| `warning`   | Warnings that require caution before taking an action                      |
+| `danger`    | Critical problems, irreversible actions, or things that should not be done |

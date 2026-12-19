@@ -13,12 +13,12 @@ Use the `Img` component when you need an image inside an MDX page. The `alt` pro
 
 Use a path that starts with `/` for images stored in the `public/` folder.
 
-<Img src="/logo.webp" alt="Nebula logo" objectFit="object-contain" />
+<Img src="/logo.webp" alt="Nebula logo" objectFit="object-none" />
 
 ```mdx
 import Img from '@features/docs/components/mdx/Img.astro';
 
-<Img src="/logo.webp" alt="Nebula logo" objectFit="object-contain" />
+<Img src="/logo.webp" alt="Nebula logo" objectFit="object-none" />
 ```
 
 ### External image
@@ -63,7 +63,16 @@ You can use images with different orientations. These examples show horizontal, 
 />
 
 ```mdx
-<Img src="https://images.unsplash.com/photo-1605379399642-870262d3d051?q=80&w=1506&auto=format&fit=crop" alt="Developer desk setup" />
-<Img src="https://images.unsplash.com/photo-1512850183-6d7990f42385?q=80&w=687&auto=format&fit=crop" alt="Vertical landscape" />
-<Img src="https://images.unsplash.com/photo-1632516643720-e7f5d7d6ecc9?q=80&w=711&auto=format&fit=crop" alt="Square abstract image" />
+<Img
+  src="https://images.unsplash.com/photo-1605379399642-870262d3d051?q=80&w=1506&auto=format&fit=crop"
+  alt="Developer desk setup"
+/>
+<Img
+  src="https://images.unsplash.com/photo-1512850183-6d7990f42385?q=80&w=687&auto=format&fit=crop"
+  alt="Vertical landscape"
+/>
+<Img
+  src="https://images.unsplash.com/photo-1632516643720-e7f5d7d6ecc9?q=80&w=711&auto=format&fit=crop"
+  alt="Square abstract image"
+/>
 ```

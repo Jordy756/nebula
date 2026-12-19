@@ -1,4 +1,10 @@
 ---
+import NoteIcon from '@shared/components/icons/NoteIcon.astro';
+import TipIcon from '@shared/components/icons/TipIcon.astro';
+import WarningIcon from '@shared/components/icons/WarningIcon.astro';
+import ImportantIcon from '@shared/components/icons/ImportantIcon.astro';
+import DangerIcon from '@shared/components/icons/DangerIcon.astro';
+
 interface Props {
   type: 'note' | 'tip' | 'important' | 'warning' | 'danger';
   title: string;
@@ -6,18 +12,38 @@ interface Props {
 
 const { type, title } = Astro.props;
 
-const noteStyles = {
-  note: 'border-red-500 bg-red-500 text-red-500',
-  warning: 'border-yellow bg-yellow text-yellow',
-  danger: 'border-red-500 bg-red-500 text-red-500',
+const note = {
+  note: {
+    class: 'border-blue-500 bg-[#E5EFFD] dark:bg-[#0D1637] text-blue-600 dark:text-blue-400',
+    Icon: NoteIcon,
+  },
+  tip: {
+    class: 'border-green-500 bg-[#E1F8EA] dark:bg-[#082312] text-green-600 dark:text-green-400',
+    Icon: TipIcon,
+  },
+  important: {
+    class: 'border-purple-500 bg-[#F5ECFD] dark:bg-[#220834] text-purple-600 dark:text-purple-400',
+    Icon: ImportantIcon,
+  },
+  warning: {
+    class: 'border-yellow-500 bg-[#FBF4CF] dark:bg-[#291B08] text-yellow-600 dark:text-yellow-400',
+    Icon: WarningIcon,
+  },
+  danger: {
+    class: 'border-red-500 bg-[#FBE9E9] dark:bg-[#2F0809] text-red-600 dark:text-red-400',
+    Icon: DangerIcon,
+  },
 };
+
+const { Icon, class: variantClass } = note[type];
 ---
 
-<aside class:list={['flex flex-col border-l-4 p-4', noteStyles[type]]}>
-  <header>
-    <h3 class="mt-0 mb-0 text-inherit">{title}</h3>
+<aside class:list={['flex flex-col gap-1 rounded-sm border-l-4 p-4', variantClass]}>
+  <header class="flex items-center gap-2">
+    <Icon width={20} height={20} class="shrink-0" />
+    <h3 class="text-lg">{title}</h3>
   </header>
-  <div class="text-neutral-50">
+  <div class="flex flex-col gap-2 text-foreground">
     <slot />
   </div>
 </aside>

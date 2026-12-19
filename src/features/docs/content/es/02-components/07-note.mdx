@@ -9,30 +9,40 @@ import Note from '@features/docs/components/mdx/Note.astro';
 
 Usa `Note` para resaltar información que necesita atención.
 
-<Note type="info" title="Info">
-  <p>Usa esto para contexto útil o guía adicional.</p>
+<Note type="note" title="Nota">
+  Usa esto para contexto útil, notas generales o información adicional.
+</Note>
+
+<Note type="tip" title="Tip">
+  Usa esto para consejos, trucos o buenas prácticas recomendadas.
+</Note>
+
+<Note type="important" title="Importante">
+  Usa esto para información clave que quien lee no debe pasar por alto.
 </Note>
 
 <Note type="warning" title="Advertencia">
-  <p>Usa esto cuando quien lee deba tener cuidado antes de hacer una acción.</p>
+  Usa esto cuando quien lee deba tener cuidado antes de realizar una acción.
 </Note>
 
-<Note type="error" title="Error">
-  <p>Usa esto para problemas críticos o cosas que no se deben hacer.</p>
+<Note type="danger" title="Peligro">
+  Usa esto para problemas críticos, acciones irreversibles o cosas que no se deben hacer.
 </Note>
 
 ```mdx
 import Note from '@features/docs/components/mdx/Note.astro';
 
-<Note type="info" title="Info">
-  <p>Usa esto para contexto útil o guía adicional.</p>
+<Note type="note" title="Nota">
+  Usa esto para contexto útil, notas generales o información adicional.</p>
 </Note>
 ```
 
 ## Tipos disponibles
 
-| Tipo | Úsalo para |
-| :--- | :--- |
-| `info` | Notas generales y consejos |
-| `warning` | Advertencias importantes |
-| `error` | Problemas críticos o casos bloqueantes |
+| Tipo        | Úsalo para                                                               |
+| :---------- | :----------------------------------------------------------------------- |
+| `note`      | Contexto útil, notas generales o información adicional                   |
+| `tip`       | Consejos, trucos o buenas prácticas recomendadas                         |
+| `important` | Información clave que quien lee no debe pasar por alto                   |
+| `warning`   | Advertencias que requieren precaución antes de realizar una acción       |
+| `danger`    | Problemas críticos, acciones irreversibles o cosas que no se deben hacer |

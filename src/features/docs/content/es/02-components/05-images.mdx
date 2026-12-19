@@ -13,12 +13,12 @@ Usa el componente `Img` cuando necesites una imagen dentro de una página MDX. L
 
 Usa una ruta que empiece con `/` para imágenes guardadas en la carpeta `public/`.
 
-<Img src="/logo.webp" alt="Logo de Nebula" objectFit="object-contain" />
+<Img src="/logo.webp" alt="Logo de Nebula" objectFit="object-none" />
 
 ```mdx
 import Img from '@features/docs/components/mdx/Img.astro';
 
-<Img src="/logo.webp" alt="Logo de Nebula" objectFit="object-contain" />
+<Img src="/logo.webp" alt="Logo de Nebula" objectFit="object-none" />
 ```
 
 ### Imagen externa
@@ -63,7 +63,16 @@ Puedes usar imágenes con diferentes orientaciones. Estos ejemplos muestran imá
 />
 
 ```mdx
-<Img src="https://images.unsplash.com/photo-1605379399642-870262d3d051?q=80&w=1506&auto=format&fit=crop" alt="Mesa de trabajo de desarrollo" />
-<Img src="https://images.unsplash.com/photo-1512850183-6d7990f42385?q=80&w=687&auto=format&fit=crop" alt="Paisaje vertical" />
-<Img src="https://images.unsplash.com/photo-1632516643720-e7f5d7d6ecc9?q=80&w=711&auto=format&fit=crop" alt="Imagen abstracta cuadrada" />
+<Img
+  src="https://images.unsplash.com/photo-1605379399642-870262d3d051?q=80&w=1506&auto=format&fit=crop"
+  alt="Mesa de trabajo de desarrollo"
+/>
+<Img
+  src="https://images.unsplash.com/photo-1512850183-6d7990f42385?q=80&w=687&auto=format&fit=crop"
+  alt="Paisaje vertical"
+/>
+<Img
+  src="https://images.unsplash.com/photo-1632516643720-e7f5d7d6ecc9?q=80&w=711&auto=format&fit=crop"
+  alt="Imagen abstracta cuadrada"
+/>
 ```
