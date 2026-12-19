@@ -1,0 +1,11 @@
+{
+  "plugins": [["remark-frontmatter", ["yaml"]]],
+  "settings": {
+    "bullet": "-",
+    "emphasis": "_",
+    "strong": "*",
+    "rule": "-",
+    "ruleRepetition": 3,
+    "setext": false
+  }
+}

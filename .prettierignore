@@ -17,3 +17,6 @@ skills-lock.json
 coverage/
 .env
 .env.*
+
+# Documentation (MDX 3)
+*.mdx

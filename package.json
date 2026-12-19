@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "format": "prettier --write ."
+    "format": "prettier --write . && mdxlint . --output"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.0",
@@ -23,8 +23,10 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "mdxlint": "^1.0.0",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
-    "prettier-plugin-tailwindcss": "0.0.0-insiders.5b27f94"
+    "prettier-plugin-tailwindcss": "0.0.0-insiders.5b27f94",
+    "remark-frontmatter": "^5.0.0"
   }
 }
