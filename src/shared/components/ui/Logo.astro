@@ -3,20 +3,23 @@ import { Image } from 'astro:assets';
 import { getCurrentLocale, useTranslations } from '@shared/i18n/utils.ts';
 
 interface Props {
+  width?: number;
+  height?: number;
   class?: string;
-  width: number;
-  height: number;
 }
 
-const { class: className, width, height } = Astro.props;
+const { class: className, width = 42, height = 32 } = Astro.props;
 const currentLocale = getCurrentLocale(Astro.currentLocale);
 const t = useTranslations(currentLocale);
 ---
 
-<Image
-  src="/logo.webp"
-  alt={t('logo.alt')}
-  width={width}
-  height={height}
-  class:list={['h-6 w-auto object-contain', className]}
-/>
+<a href={`/${currentLocale}/`} aria-label={t('nav.home')} class="mr-auto flex items-center justify-between gap-4">
+  <Image
+    src="/logo.png"
+    alt={t('logo.alt')}
+    width={width}
+    height={height}
+    class:list={['h-8 w-auto object-contain dark:invert', className]}
+  />
+  <span class="text-2xl font-semibold uppercase">Kova</span>
+</a>

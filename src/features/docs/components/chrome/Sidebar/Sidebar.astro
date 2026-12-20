@@ -36,10 +36,7 @@ const sidebar = buildSidebar(docs, currentLocale);
     ]}
   >
     <header class="relative flex gap-4 p-4 max-lg:items-center lg:flex-col lg:after:absolute lg:after:top-full lg:after:left-0 lg:after:h-4 lg:after:w-full lg:after:bg-linear-to-b lg:after:from-surface lg:after:to-transparent">
-      <h2 class="sr-only">{t('nav.sidebar')}</h2>
-      <a href={`/${currentLocale}/`} aria-label={t('nav.home')} class="mr-auto">
-        <Logo width={100} height={24} />
-      </a>
+      <Logo />
       <SearchTrigger />
       <button popovertarget="sidebar-open" class="lg:hidden">
         <PanelIcon width={24} class="size-6" />
@@ -53,10 +50,7 @@ const sidebar = buildSidebar(docs, currentLocale);
     popover
   >
     <header class="relative flex p-4 after:absolute after:top-full after:left-0 after:h-4 after:w-full after:bg-linear-to-b after:from-surface after:to-transparent">
-      <h2 class="sr-only">{t('nav.sidebar')}</h2>
-      <a href={`/${currentLocale}/`} aria-label={t('nav.home')}>
-        <Logo width={100} height={24} />
-      </a>
+      <Logo />
     </header>
     <SidebarBody navigation={sidebar} currentPath={currentPath} currentLocale={currentLocale} isMenu />
   </div>
