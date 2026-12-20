@@ -13,23 +13,27 @@ Usa el componente `Img` para añadir una imagen a una página MDX. La propiedad 
 
 Guarda la imagen en la carpeta `public/` y usa una ruta que comience con `/`.
 
-<Img src="/logo.webp" alt="Logo de Nebula" objectFit="object-none" />
+<Img src="/logo.png" alt="Logo de Nebula" objectFit="object-contain" />
 
 ```js
 import Img from '@features/docs/components/mdx/Img.astro';
 
-<Img src="/logo.webp" alt="Logo de Nebula" objectFit="object-none" />
+<Img
+  src="/logo.png"
+  alt="Logo de Nebula"
+  objectFit="object-contain"
+/>
 ```
 
 ### Imagen externa
 
 Para imágenes alojadas fuera del proyecto, indica la URL completa.
 
-<Img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop" alt="Editor de código en una pantalla" />
+<Img src="https://images.unsplash.com/photo-1638947693941-669835e07b4c?q=80&w=1470&auto=format&fit=crop" alt="Editor de código en una pantalla" />
 
 ```js
 <Img
-  src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop"
+  src="https://images.unsplash.com/photo-1638947693941-669835e07b4c?q=80&w=1470&auto=format&fit=crop"
   alt="Editor de código en una pantalla"
 />
 ```
@@ -40,27 +44,20 @@ Puedes usar imágenes con diferentes orientaciones. Estos ejemplos muestran imá
 
 ### Horizontal
 
-<Img src="https://images.unsplash.com/photo-1605379399642-870262d3d051?q=80&w=1506&auto=format&fit=crop" alt="Mesa de trabajo de desarrollo" />
+<Img src="https://images.unsplash.com/photo-1679210208096-4cd1e8a583ea?q=80&w=1632&auto=format&fit=crop" alt="Mesa de trabajo de desarrollo" />
 
 ### Vertical
 
-<Img src="https://images.unsplash.com/photo-1512850183-6d7990f42385?q=80&w=687&auto=format&fit=crop" alt="Paisaje vertical" />
-
-### Cuadrada
-
-<Img src="https://images.unsplash.com/photo-1632516643720-e7f5d7d6ecc9?q=80&w=711&auto=format&fit=crop" alt="Imagen abstracta cuadrada" />
+<Img src="https://images.unsplash.com/photo-1668953296563-2f4e3e043929?q=80&w=880&auto=format&fit=crop" alt="Imagen abstracta cuadrada" orientation="vertical" />
 
 ```js
 <Img
-  src="https://images.unsplash.com/photo-1605379399642-870262d3d051?q=80&w=1506&auto=format&fit=crop"
+  src="https://images.unsplash.com/photo-1679210208096-4cd1e8a583ea?q=80&w=1632&auto=format&fit=crop"
   alt="Mesa de trabajo de desarrollo"
 />
 <Img
-  src="https://images.unsplash.com/photo-1512850183-6d7990f42385?q=80&w=687&auto=format&fit=crop"
-  alt="Paisaje vertical"
-/>
-<Img
-  src="https://images.unsplash.com/photo-1632516643720-e7f5d7d6ecc9?q=80&w=711&auto=format&fit=crop"
+  src="https://images.unsplash.com/photo-1668953296563-2f4e3e043929?q=80&w=880&auto=format&fit=crop"
   alt="Imagen abstracta cuadrada"
+  orientation="vertical"
 />
 ```

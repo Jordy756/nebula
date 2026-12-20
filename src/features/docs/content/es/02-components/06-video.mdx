@@ -12,28 +12,40 @@ Usa `Video` para insertar un archivo de video. La propiedad `src` puede apuntar 
 
 ### Archivo horizontal
 
-<Video src="/character-render-app.webm" />
+<Video src="/horizontal_video.mp4" />
 
 ```js
 import Video from '@features/docs/components/mdx/Video.astro';
 
-<Video src="/character-render-app.webm" />
+<Video src="/horizontal_video.mp4" />
 ```
 
 ### Archivo vertical
 
-<Video src="/vertical_vid.mp4" />
+<Video src="/vertical_video.mp4" poster="/poster_vertical_video.png" orientation="vertical" objectFit="object-contain" />
 
 ```js
-<Video src="/vertical_vid.mp4" />
+<Video
+  src="/vertical_video.mp4"
+  poster="/poster_vertical_video.png"
+  orientation="vertical"
+  objectFit="object-contain"
+/>
 ```
 
 ### Video externo
 
-<Video src="https://www.w3schools.com/html/mov_bbb.mp4" />
+<Video src="https://videos.pexels.com/video-files/37859039/16061316_1440_1440_24fps.mp4" controls={false} muted autoplay loop orientation="vertical" />
 
 ```js
-<Video src="https://www.w3schools.com/html/mov_bbb.mp4" />
+<Video
+  src="https://videos.pexels.com/video-files/37859039/16061316_1440_1440_24fps.mp4"
+  controls={false}
+  muted
+  autoplay
+  loop
+  orientation="vertical"
+/>
 ```
 
 ## Video de YouTube
@@ -47,13 +59,20 @@ Usa `Youtube` para insertar un video alojado en YouTube. La propiedad `title` es
 ```js
 import Youtube from '@features/docs/components/mdx/Youtube.astro';
 
-<Youtube src="https://youtu.be/wL8DVHuWI7Y" title="Ejemplo de YouTube" />
+<Youtube
+  src="https://youtu.be/wL8DVHuWI7Y"
+  title="Ejemplo de YouTube"
+/>
 ```
 
 ### Short
 
-<Youtube src="https://youtu.be/PMmsi2fuPd8" title="Ejemplo de YouTube Shorts" />
+<Youtube src="https://youtube.com/shorts/PMmsi2fuPd8" title="Ejemplo de YouTube Shorts" orientation="vertical" />
 
 ```js
-<Youtube src="https://youtu.be/PMmsi2fuPd8" title="Ejemplo de YouTube Shorts" />
+<Youtube
+  src="https://youtube.com/shorts/PMmsi2fuPd8"
+  title="Ejemplo de YouTube Shorts"
+  orientation="vertical"
+/>
 ```

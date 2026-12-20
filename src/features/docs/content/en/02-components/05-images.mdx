@@ -13,23 +13,27 @@ Use the `Img` component to add an image to an MDX page. The `alt` property is re
 
 Save the image in the `public/` folder and use a path that starts with `/`.
 
-<Img src="/logo.webp" alt="Nebula logo" objectFit="object-none" />
+<Img src="/logo.png" alt="Nebula logo" objectFit="object-contain" />
 
 ```js
 import Img from '@features/docs/components/mdx/Img.astro';
 
-<Img src="/logo.webp" alt="Nebula logo" objectFit="object-none" />
+<Img
+  src="/logo.png"
+  alt="Nebula logo"
+  objectFit="object-contain"
+/>
 ```
 
 ### External image
 
 For images hosted outside your project, provide the full URL.
 
-<Img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop" alt="Code editor on a screen" />
+<Img src="https://images.unsplash.com/photo-1638947693941-669835e07b4c?q=80&w=1470&auto=format&fit=crop" alt="Code editor on a screen" />
 
 ```js
 <Img
-  src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop"
+  src="https://images.unsplash.com/photo-1638947693941-669835e07b4c?q=80&w=1470&auto=format&fit=crop"
   alt="Code editor on a screen"
 />
 ```
@@ -40,27 +44,20 @@ You can use images with different orientations. These examples show horizontal, 
 
 ### Horizontal
 
-<Img src="https://images.unsplash.com/photo-1605379399642-870262d3d051?q=80&w=1506&auto=format&fit=crop" alt="Developer desk setup" />
+<Img src="https://images.unsplash.com/photo-1679210208096-4cd1e8a583ea?q=80&w=1632&auto=format&fit=crop" alt="Developer desk setup" />
 
 ### Vertical
 
-<Img src="https://images.unsplash.com/photo-1512850183-6d7990f42385?q=80&w=687&auto=format&fit=crop" alt="Vertical landscape" />
-
-### Square
-
-<Img src="https://images.unsplash.com/photo-1632516643720-e7f5d7d6ecc9?q=80&w=711&auto=format&fit=crop" alt="Square abstract image" />
+<Img src="https://images.unsplash.com/photo-1668953296563-2f4e3e043929?q=80&w=880&auto=format&fit=crop" alt="Square abstract image" orientation="vertical" />
 
 ```js
 <Img
-  src="https://images.unsplash.com/photo-1605379399642-870262d3d051?q=80&w=1506&auto=format&fit=crop"
+  src="https://images.unsplash.com/photo-1679210208096-4cd1e8a583ea?q=80&w=1632&auto=format&fit=crop"
   alt="Developer desk setup"
 />
 <Img
-  src="https://images.unsplash.com/photo-1512850183-6d7990f42385?q=80&w=687&auto=format&fit=crop"
-  alt="Vertical landscape"
-/>
-<Img
-  src="https://images.unsplash.com/photo-1632516643720-e7f5d7d6ecc9?q=80&w=711&auto=format&fit=crop"
+  src="https://images.unsplash.com/photo-1668953296563-2f4e3e043929?q=80&w=880&auto=format&fit=crop"
   alt="Square abstract image"
+  orientation="vertical"
 />
 ```

@@ -4,18 +4,49 @@ import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends HTMLAttributes<'video'> {
   src: string;
+  poster?: string;
+  width?: number;
+  height?: number;
+  controls?: boolean;
+  playsinline?: boolean;
+  muted?: boolean;
+  loop?: boolean;
+  preload?: 'auto' | 'metadata' | 'none';
+  orientation?: 'horizontal' | 'vertical';
+  objectFit?: 'object-none' | 'object-contain' | 'object-fill' | 'object-cover';
 }
 
-const { src, class: className, controls = true, playsinline = false, preload = 'metadata', ...rest } = Astro.props;
+const {
+  src,
+  poster,
+  width = 644,
+  height = 644,
+  controls = true,
+  playsinline = false,
+  preload = 'metadata',
+  orientation = 'horizontal',
+  objectFit = 'object-cover ',
+  class: className,
+  ...rest
+} = Astro.props;
+console.log(controls);
 const currentLocale = getCurrentLocale(Astro.currentLocale);
 const t = useTranslations(currentLocale);
 ---
 
 <video
+  width={width}
+  height={height}
   controls={controls}
   playsinline={playsinline}
   preload={preload}
-  class:list={['aspect-video h-auto w-full rounded-sm bg-surface', className]}
+  poster={poster}
+  class:list={[
+    'h-auto w-full rounded-sm border bg-surface fullscreen:border-0 fullscreen:object-contain',
+    orientation === 'horizontal' ? 'aspect-video' : 'aspect-square',
+    objectFit,
+    className,
+  ]}
   {...rest}
 >
   <source src={src} type={`video/${src.split('.').pop()}`} />

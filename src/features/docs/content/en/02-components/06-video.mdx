@@ -12,28 +12,40 @@ Use `Video` to embed a video file. The `src` property can point to a file in the
 
 ### Horizontal video file
 
-<Video src="/character-render-app.webm" />
+<Video src="/horizontal_video.mp4" />
 
 ```js
 import Video from '@features/docs/components/mdx/Video.astro';
 
-<Video src="/character-render-app.webm" />
+<Video src="/horizontal_video.mp4" />
 ```
 
 ### Vertical video file
 
-<Video src="/vertical_vid.mp4" />
+<Video src="/vertical_video.mp4" poster="/poster_vertical_video.png" orientation="vertical" objectFit="object-contain" />
 
 ```js
-<Video src="/vertical_vid.mp4" />
+<Video
+  src="/vertical_video.mp4"
+  poster="/poster_vertical_video.png"
+  orientation="vertical"
+  objectFit="object-contain"
+/>
 ```
 
 ### External video
 
-<Video src="https://www.w3schools.com/html/mov_bbb.mp4" />
+<Video src="https://videos.pexels.com/video-files/37859039/16061316_1440_1440_24fps.mp4" controls={false} muted autoplay loop orientation="vertical" />
 
 ```js
-<Video src="https://www.w3schools.com/html/mov_bbb.mp4" />
+<Video
+  src="https://videos.pexels.com/video-files/37859039/16061316_1440_1440_24fps.mp4"
+  controls={false}
+  muted
+  autoplay
+  loop
+  orientation="vertical"
+/>
 ```
 
 ## YouTube video
@@ -47,13 +59,20 @@ Use `Youtube` to embed a video hosted on YouTube. The `title` property is requir
 ```js
 import Youtube from '@features/docs/components/mdx/Youtube.astro';
 
-<Youtube src="https://youtu.be/wL8DVHuWI7Y" title="YouTube example" />
+<Youtube 
+  src="https://youtu.be/wL8DVHuWI7Y"
+  title="YouTube example"
+/>
 ```
 
 ### Short
 
-<Youtube src="https://youtu.be/PMmsi2fuPd8" title="YouTube Shorts example" />
+<Youtube src="https://youtube.com/shorts/PMmsi2fuPd8" title="YouTube Shorts example" orientation="vertical" />
 
 ```js
-<Youtube src="https://youtu.be/PMmsi2fuPd8" title="YouTube Shorts example" />
+<Youtube
+  src="https://youtube.com/shorts/PMmsi2fuPd8"
+  title="YouTube Shorts example"
+  orientation="vertical"
+/>
 ```

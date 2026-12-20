@@ -4,6 +4,7 @@ description: Highlight information with notes that can also contain other MDX bl
 ---
 
 import Note from '@features/docs/components/mdx/Note.astro';
+import Img from '@features/docs/components/mdx/Img.astro';
 
 ## Note component
 
@@ -35,6 +36,7 @@ Use `Note` to highlight information related to the main content. In addition to 
 
 <Note type="tip" title="Recommended steps">
   Before publishing a page:
+
   1. Review the headings and spelling.
   2. Check that the links work.
   3. Preview the page.
@@ -55,7 +57,7 @@ Use `Note` to highlight information related to the main content. In addition to 
 <Note type="note" title="Project resource">
   You can include an image inside a note:
 
-  ![Nebula logo](/logo.png)
+  <Img src="/logo.png" alt="Nebula logo" objectFit="object-contain" />
 </Note>
 
 ### Table
@@ -72,7 +74,7 @@ Use `Note` to highlight information related to the main content. In addition to 
 
 Import the component at the beginning of the MDX file and set its type and title. The content between the opening and closing tags can include text and other compatible MDX blocks.
 
-```mdx
+```js
 import Note from '@features/docs/components/mdx/Note.astro';
 
 <Note type="note" title="Note">

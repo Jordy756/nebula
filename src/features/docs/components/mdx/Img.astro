@@ -10,10 +10,20 @@ interface Props extends HTMLAttributes<'img'> {
   alt: string;
   width?: number;
   height?: number;
+  orientation?: 'horizontal' | 'vertical';
   objectFit?: 'object-none' | 'object-contain' | 'object-fill' | 'object-cover';
 }
 
-const { src, alt, class: className, width = 644, height = 362, objectFit = 'object-cover ', ...rest } = Astro.props;
+const {
+  src,
+  alt,
+  class: className,
+  width = 644,
+  height = 644,
+  orientation = 'horizontal',
+  objectFit = 'object-cover ',
+  ...rest
+} = Astro.props;
 
 const currentLocale = getCurrentLocale(Astro.currentLocale);
 const t = useTranslations(currentLocale);
@@ -27,7 +37,12 @@ const dialogId = `img-dialog-${crypto.randomUUID()}`;
     layout="constrained"
     width={width}
     height={height}
-    class:list={['aspect-video h-auto w-full rounded-sm bg-surface', className, objectFit]}
+    class:list={[
+      'aspect-square h-auto w-full rounded-sm border bg-surface',
+      className,
+      orientation === 'horizontal' ? 'aspect-video' : 'aspect-square',
+      objectFit,
+    ]}
     {...rest}
   />
   <button
@@ -35,7 +50,7 @@ const dialogId = `img-dialog-${crypto.randomUUID()}`;
     commandfor={dialogId}
     aria-label={t('image.expand')}
     title={t('image.expand')}
-    class="absolute right-2 bottom-2 z-20 rounded-full bg-neutral-800/50 p-2 transition-opacity hover:opacity-75"
+    class="absolute right-2 bottom-2 z-10 rounded-full bg-neutral-800/50 p-2 transition-opacity hover:opacity-75"
   >
     <ExpandIcon width={16} height={16} class="size-4 text-neutral-50" />
   </button>

@@ -4,6 +4,7 @@ description: Destaca información con notas que también pueden contener otros b
 ---
 
 import Note from '@features/docs/components/mdx/Note.astro';
+import Img from '@features/docs/components/mdx/Img.astro';
 
 ## Componente de nota
 
@@ -56,7 +57,7 @@ Usa `Note` para destacar información relacionada con el contenido principal. Ad
 <Note type="note" title="Recurso del proyecto">
   Puedes incluir una imagen dentro de la nota:
 
-  ![Logotipo de Nebula](/logo.png)
+  <Img src="/logo.png" alt="Logo de Nebula" objectFit="object-contain" />
 </Note>
 
 ### Tabla
@@ -73,7 +74,7 @@ Usa `Note` para destacar información relacionada con el contenido principal. Ad
 
 Importa el componente al inicio del archivo MDX y define el tipo y el título. El contenido entre las etiquetas de apertura y cierre puede incluir texto y otros bloques MDX compatibles.
 
-```mdx
+```js
 import Note from '@features/docs/components/mdx/Note.astro';
 
 <Note type="note" title="Nota">

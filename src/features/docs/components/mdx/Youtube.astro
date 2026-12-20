@@ -5,9 +5,10 @@ import type { HTMLAttributes } from 'astro/types';
 interface Props extends HTMLAttributes<'iframe'> {
   src: string;
   title?: string;
+  orientation?: 'horizontal' | 'vertical';
 }
 
-const { src, title, class: className, ...rest } = Astro.props;
+const { src, title, orientation = 'horizontal', class: className, ...rest } = Astro.props;
 const currentLocale = getCurrentLocale(Astro.currentLocale);
 const t = useTranslations(currentLocale);
 
@@ -16,7 +17,13 @@ const videoId = match && match[2].length === 11 ? match[2] : null;
 const youtubeSrc = videoId ? `https://www.youtube-nocookie.com/embed/${videoId}` : src;
 ---
 
-<div class:list={['flex aspect-video h-auto w-full overflow-hidden rounded-sm', className]}>
+<div
+  class:list={[
+    'flex h-auto w-full overflow-hidden rounded-sm border',
+    orientation === 'horizontal' ? 'aspect-video' : 'aspect-square',
+    className,
+  ]}
+>
   <iframe
     src={youtubeSrc}
     title={title ?? t('video.defaultTitle')}
