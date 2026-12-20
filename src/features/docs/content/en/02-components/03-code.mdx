@@ -1,13 +1,13 @@
 ---
 title: Code
-description: Inline code and code blocks for commands and examples.
+description: Format short references, commands, and examples as code.
 ---
 
 ## Inline code
 
-Use inline code for short references like file names, commands, or props.
+Use inline code to mention file names, commands, properties, or short snippets within a paragraph.
 
-Use the `title` field in the frontmatter and run `npm run dev` to preview the page.
+Use the `title` field in the frontmatter and run `pnpm dev` to preview the page in your browser.
 
 ```md
 Use the `title` field in the frontmatter and run `npm run dev` to preview the page.
@@ -15,7 +15,7 @@ Use the `title` field in the frontmatter and run `npm run dev` to preview the pa
 
 ## Code blocks
 
-Use code blocks for complete examples. Add the language name to enable syntax highlighting.
+Use code blocks for complete examples. Add the language after the opening backticks to enable syntax highlighting.
 
 ### JavaScript
 
@@ -39,8 +39,8 @@ console.log(docs.length);
 ### Bash
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 ### JSON
@@ -50,7 +50,7 @@ npm run dev
   "name": "nebula",
   "type": "module",
   "scripts": {
-    "dev": "astro dev"
+    "dev": "astro dev --open"
   }
 }
 ```

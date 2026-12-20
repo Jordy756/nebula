@@ -1,11 +1,11 @@
 ---
 title: Estructura del proyecto
-description: Cómo se organiza el contenido de docs y cómo agregar nuevas páginas.
+description: Dónde se guarda el contenido y cómo agregar páginas de documentación.
 ---
 
 ## Ubicación del contenido
 
-Toda la documentación vive en `src/features/docs/content/`.
+Las páginas de documentación se guardan en `src/features/docs/content/`.
 
 El contenido se divide primero por idioma y luego por sección:
 
@@ -30,22 +30,23 @@ src/features/docs/content/
 - Usar nombres claros y descriptivos para cada archivo.
 - Mantener un tema por página.
 
-## Agregar una nueva página
+## Agregar una página
 
-1. Crea el archivo `.mdx` en la sección en inglés.
-2. Crea el mismo archivo en la sección en español con la misma ruta.
-3. Agrega el frontmatter `title` y `description`.
-4. Escribe el contenido usando los componentes que encajen con la página.
+1. Elige el idioma y la sección donde aparecerá la página.
+2. Crea un archivo `.mdx` con un nombre descriptivo y un prefijo numérico, por ejemplo `03-installation.mdx`.
+3. Si la página estará disponible en ambos idiomas, crea su traducción en la misma ruta relativa dentro de la otra carpeta de idioma.
+4. Agrega el frontmatter `title` y `description` al inicio del archivo.
+5. Escribe el contenido con Markdown y agrega componentes MDX cuando los necesites.
 
-Cuando agregues una nueva página, mantén la misma estructura en ambos idiomas y documenta solo lo que el proyecto realmente soporta.
+Mantener la misma estructura y los mismos nombres de archivo en ambos idiomas ayuda a que las traducciones correspondan entre sí. No es necesario crear una traducción si la página solo estará disponible en un idioma.
 
 ## Frontmatter
 
-Cada página de docs necesita esta metadata:
+Cada página necesita estos campos de metadatos en el frontmatter:
 
 ```mdx
 ---
 title: Título de la página
-description: Resumen corto que se muestra en la documentación.
+description: Descripción breve del contenido de la página.
 ---
 ```

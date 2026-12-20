@@ -1,37 +1,45 @@
 ---
 title: Introducción
-description: Qué es Nebula Docs y como esta organizada esta guía de documentación.
+description: Qué es Nebula y cómo crear y personalizar contenido con MDX.
 ---
 
-## Qué es Nebula Docs?
+## ¿Qué es Nebula?
 
-Nebula Docs es la funcionalidad de documentación de este proyecto. Está Está construida con colecciones de contenido de Astro y MDX, así que puedes escribir documentación en Markdown y renderizar componentes reales cuando los necesites.
+Nebula es una base para crear sitios de contenido que pueden combinar un blog y una sección de documentación. En lugar de escribir cada página desde cero, agregas archivos `.mdx` con la información que quieres publicar y el sitio los convierte en páginas listas para leer.
 
-Esta sección funciona como una guía pequeña del framework: explica la estructura, el modelo de contenido y los componentes que puedes usar en tus páginas.
+Aunque este tipo de sitio suele usarse para documentar API, servicios y productos tecnológicos, Nebula también sirve para organizar contenido sobre cualquier tema: animales, música, arte o lo que necesites. Lo importante es escribir el contenido en MDX y elegir los componentes adecuados para presentarlo.
 
-## Qué puedes hacer
+## ¿Qué puedes hacer?
 
-- Escribir páginas de documentación en `.mdx`.
+- Publicar artículos de blog y páginas de documentación desde archivos `.mdx`.
 - Organizar el contenido por idioma y por sección.
-- Usar Markdown estandar para texto, listas, tablas y código.
-- Usar componentes MDX para bloques más ricos como imágenes, videos y notas.
-- Mantener la misma estructura en cada idioma para que la documentación sea fácil de mantener.
+- Combinar Markdown con componentes para incluir imágenes, videos, notas y otros bloques.
+- Adaptar los componentes y estilos del proyecto a las necesidades de tu sitio.
+- Mantener una estructura coherente entre idiomas para que el contenido sea más fácil de actualizar.
 
-## Cómo usar esta sección
+## ¿Qué hace diferente a Nebula?
 
-1. Empieza en **Primeros pasos** para entender el modelo de contenido.
-2. Abre **Componentes** para ver cada bloque con un ejemplo corto.
-3. Copia el patrón que necesites y adapta el contenido a tu página.
+Nebula está pensada para que puedas personalizarla sin tener que descifrar una estructura complicada. Si un componente no encaja con tu proyecto, puedes modificarlo o reemplazarlo.
 
-## Ejemplo basico de página
+El proyecto también procura reducir el JavaScript del navegador, usa HTML semántico y aprovecha elementos nativos como `<details>`, `<dialog>` y la API Popover cuando son adecuados. Así, muchas interacciones no necesitan una biblioteca de JavaScript adicional.
+
+Además, Nebula aprovecha herramientas e integraciones del ecosistema Astro que ya están configuradas en el proyecto, como Satteri para procesar Markdown, la API de fuentes, la API de imágenes y la generación del sitemap. La estructura permite incorporar otras funciones de Astro a medida que las necesites.
+
+## Cómo empezar
+
+1. Revisa **Primeros pasos** para conocer la estructura del contenido.
+2. Consulta **Componentes** para ver ejemplos de los bloques disponibles.
+3. Crea o adapta un archivo `.mdx` y comprueba el resultado en el sitio.
+
+## Ejemplo de una página
 
 ```mdx
 ---
 title: Mi página
-description: Una descripcion corta de la página.
+description: Una descripción breve de esta página.
 ---
 
 ## Título de sección
 
-Este es un párrafo normal con texto en **negrita** y un [enlace](https://example.com).
+Escribe aquí tu contenido con **Markdown** y agrega componentes MDX cuando los necesites.
 ```

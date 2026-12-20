@@ -1,13 +1,13 @@
 ---
 title: Código
-description: Código en línea y bloques de código para comandos y ejemplos.
+description: Muestra referencias breves, comandos y ejemplos con formato de código.
 ---
 
 ## Código en línea
 
-Usa código en línea para referencias cortas como nombres de archivos, comandos o props.
+Usa código en línea para mencionar nombres de archivos, comandos, propiedades o fragmentos breves dentro de un párrafo.
 
-Usa el campo `title` en el frontmatter y ejecuta `npm run dev` para ver la página.
+Usa el campo `title` en el frontmatter y ejecuta `pnpm dev` para ver la página en el navegador.
 
 ```md
 Usa el campo `title` en el frontmatter y ejecuta `npm run dev` para ver la página.
@@ -15,7 +15,7 @@ Usa el campo `title` en el frontmatter y ejecuta `npm run dev` para ver la pági
 
 ## Bloques de código
 
-Usa bloques de código para ejemplos completos. Agrega el nombre del lenguaje para habilitar el resaltado de sintaxis.
+Usa bloques de código para mostrar ejemplos completos. Indica el lenguaje después de las comillas invertidas iniciales para aplicar el resaltado de sintaxis.
 
 ### JavaScript
 
@@ -39,8 +39,8 @@ console.log(docs.length);
 ### Bash
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 ### JSON
@@ -50,7 +50,7 @@ npm run dev
   "name": "nebula",
   "type": "module",
   "scripts": {
-    "dev": "astro dev"
+    "dev": "astro dev --open"
   }
 }
 ```

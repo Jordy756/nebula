@@ -1,6 +1,6 @@
 ---
 title: Video
-description: Inserta videos locales y externos en páginas de documentación.
+description: Inserta archivos de video y videos de YouTube en páginas MDX.
 ---
 
 import Video from '@features/docs/components/mdx/Video.astro';
@@ -8,9 +8,9 @@ import Youtube from '@features/docs/components/mdx/Youtube.astro';
 
 ## Video local
 
-Usa `Video` para archivos guardados en tu proyecto. El `src` puede apuntar a un archivo en `public/` o a una URL externa de video.
+Usa `Video` para insertar un archivo de video. La propiedad `src` puede apuntar a un archivo de la carpeta `public/` o a una URL externa directa al video.
 
-### Video interno horizontal
+### Archivo horizontal
 
 <Video src="/character-render-app.webm" />
 
@@ -20,7 +20,7 @@ import Video from '@features/docs/components/mdx/Video.astro';
 <Video src="/character-render-app.webm" />
 ```
 
-### Video interno vertical
+### Archivo vertical
 
 <Video src="/vertical_vid.mp4" />
 
@@ -38,7 +38,7 @@ import Video from '@features/docs/components/mdx/Video.astro';
 
 ## Video de YouTube
 
-Usa `Youtube` para insertar un video de YouTube. La prop `title` es obligatoria para accesibilidad porque describe el reproductor embebido.
+Usa `Youtube` para insertar un video alojado en YouTube. La propiedad `title` es obligatoria y describe el reproductor a quienes usan tecnologías de asistencia.
 
 ### Video normal
 

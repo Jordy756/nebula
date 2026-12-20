@@ -1,13 +1,13 @@
 ---
 title: Nota
-description: Resalta información importante con notas tipo callout.
+description: Destaca información con notas que también pueden contener otros bloques MDX.
 ---
 
 import Note from '@features/docs/components/mdx/Note.astro';
 
 ## Componente de nota
 
-Usa `Note` para resaltar información que necesita atención.
+Usa `Note` para destacar información relacionada con el contenido principal. Además de texto, puedes incluir dentro de la nota otros bloques compatibles con MDX, como listas, código, imágenes y tablas.
 
 <Note type="note" title="Nota">
   Usa esto para contexto útil, notas generales o información adicional.
@@ -27,17 +27,53 @@ Usa `Note` para resaltar información que necesita atención.
 
 <Note type="danger" title="Peligro">
   Usa esto para problemas críticos, acciones irreversibles o cosas que no se deben hacer.
-
-```js
-import Note from '@features/docs/components/mdx/Note.astro';
-
-<Note type="note" title="Nota">
-  Usa esto para contexto útil, notas generales o información adicional asddddddddddddddddddddddddddddd.
-</Note>
-```
 </Note>
 
-```js
+## Incluir otros bloques
+
+### Lista
+
+<Note type="tip" title="Pasos recomendados">
+  Antes de publicar una página:
+
+  1. Revisa los títulos y la ortografía.
+  2. Comprueba que los enlaces funcionen.
+  3. Verifica cómo se ve en pantalla.
+</Note>
+
+### Código
+
+<Note type="important" title="Conserva tus cambios">
+  Guarda una copia de la configuración antes de modificarla.
+
+  ```bash
+  pnpm build
+  ```
+</Note>
+
+### Imagen
+
+<Note type="note" title="Recurso del proyecto">
+  Puedes incluir una imagen dentro de la nota:
+
+  ![Logotipo de Nebula](/logo.png)
+</Note>
+
+### Tabla
+
+<Note type="warning" title="Compatibilidad">
+  | Elemento | Recomendación |
+  | :--- | :--- |
+  | Texto | Mantén el mensaje breve y claro. |
+  | Código | Indica el lenguaje del bloque. |
+  | Imagen | Escribe un texto alternativo descriptivo. |
+</Note>
+
+## Sintaxis
+
+Importa el componente al inicio del archivo MDX y define el tipo y el título. El contenido entre las etiquetas de apertura y cierre puede incluir texto y otros bloques MDX compatibles.
+
+```mdx
 import Note from '@features/docs/components/mdx/Note.astro';
 
 <Note type="note" title="Nota">
@@ -50,7 +86,7 @@ import Note from '@features/docs/components/mdx/Note.astro';
 | Tipo        | Úsalo para                                                               |
 | :---------- | :----------------------------------------------------------------------- |
 | `note`      | Contexto útil, notas generales o información adicional                   |
-| `tip`       | Consejos, trucos o buenas prácticas recomendadas                         |
-| `important` | Información clave que quien lee no debe pasar por alto                   |
-| `warning`   | Advertencias que requieren precaución antes de realizar una acción       |
-| `danger`    | Problemas críticos, acciones irreversibles o cosas que no se deben hacer |
+| `tip`       | Consejos o buenas prácticas                                              |
+| `important` | Información clave que no se debe pasar por alto                         |
+| `warning`   | Situaciones que requieren precaución antes de actuar                     |
+| `danger`    | Problemas críticos, acciones irreversibles o acciones que deben evitarse |

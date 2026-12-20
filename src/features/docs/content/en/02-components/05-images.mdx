@@ -1,17 +1,17 @@
 ---
 title: Images
-description: Display local and external images in docs using the MDX image component.
+description: Add local or external images to pages with the Img MDX component.
 ---
 
 import Img from '@features/docs/components/mdx/Img.astro';
 
 ## Image component
 
-Use the `Img` component when you need an image inside an MDX page. The `alt` prop is required because it describes the image for screen readers and when the image cannot load.
+Use the `Img` component to add an image to an MDX page. The `alt` property is required: it describes the image to screen reader users and appears if the image fails to load.
 
 ### Local image
 
-Use a path that starts with `/` for images stored in the `public/` folder.
+Save the image in the `public/` folder and use a path that starts with `/`.
 
 <Img src="/logo.webp" alt="Nebula logo" objectFit="object-none" />
 
@@ -23,7 +23,7 @@ import Img from '@features/docs/components/mdx/Img.astro';
 
 ### External image
 
-Use a full URL for images hosted outside your project.
+For images hosted outside your project, provide the full URL.
 
 <Img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1200&auto=format&fit=crop" alt="Code editor on a screen" />
 

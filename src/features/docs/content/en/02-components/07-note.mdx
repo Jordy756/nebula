@@ -1,13 +1,13 @@
 ---
 title: Note
-description: Highlight important information with note callouts.
+description: Highlight information with notes that can also contain other MDX blocks.
 ---
 
 import Note from '@features/docs/components/mdx/Note.astro';
 
 ## Note component
 
-Use `Note` to highlight information that needs attention.
+Use `Note` to highlight information related to the main content. In addition to text, a note can contain other MDX-compatible blocks, such as lists, code, images, and tables.
 
 <Note type="note" title="Note">
   Use this for helpful context, general notes, or additional information.
@@ -29,7 +29,50 @@ Use `Note` to highlight information that needs attention.
   Use this for critical problems, irreversible actions, or things that should not be done.
 </Note>
 
-```js
+## Include other blocks
+
+### List
+
+<Note type="tip" title="Recommended steps">
+  Before publishing a page:
+  1. Review the headings and spelling.
+  2. Check that the links work.
+  3. Preview the page.
+</Note>
+
+### Code
+
+<Note type="important" title="Keep your changes">
+  Save a copy of the configuration before modifying it.
+
+  ```bash
+  pnpm build
+  ```
+</Note>
+
+### Image
+
+<Note type="note" title="Project resource">
+  You can include an image inside a note:
+
+  ![Nebula logo](/logo.png)
+</Note>
+
+### Table
+
+<Note type="warning" title="Compatibility">
+  | Element | Recommendation |
+  | :--- | :--- |
+  | Text | Keep the message brief and clear. |
+  | Code | Specify the block's language. |
+  | Image | Write descriptive alternative text. |
+</Note>
+
+## Syntax
+
+Import the component at the beginning of the MDX file and set its type and title. The content between the opening and closing tags can include text and other compatible MDX blocks.
+
+```mdx
 import Note from '@features/docs/components/mdx/Note.astro';
 
 <Note type="note" title="Note">
@@ -39,10 +82,10 @@ import Note from '@features/docs/components/mdx/Note.astro';
 
 ## Available types
 
-| Type        | Use it for                                                                 |
-| :---------- | :------------------------------------------------------------------------- |
-| `note`      | Helpful context, general notes, or additional information                  |
-| `tip`       | Tips, tricks, or recommended best practices                                |
-| `important` | Key information that the reader should not overlook                        |
-| `warning`   | Warnings that require caution before taking an action                      |
-| `danger`    | Critical problems, irreversible actions, or things that should not be done |
+| Type        | Use it for                                                               |
+| :---------- | :---------------------------------------------------------------------- |
+| `note`      | Helpful context, general notes, or additional information                |
+| `tip`       | Tips or recommended practices                                            |
+| `important` | Key information that should not be overlooked                            |
+| `warning`   | Situations that require caution before taking action                      |
+| `danger`    | Critical problems, irreversible actions, or actions that should be avoided |

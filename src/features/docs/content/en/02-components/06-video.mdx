@@ -1,6 +1,6 @@
 ---
 title: Video
-description: Embed local and external videos in documentation pages.
+description: Embed video files and YouTube videos in MDX pages.
 ---
 
 import Video from '@features/docs/components/mdx/Video.astro';
@@ -8,9 +8,9 @@ import Youtube from '@features/docs/components/mdx/Youtube.astro';
 
 ## Local video
 
-Use `Video` for files stored in your project. The `src` can point to a file in `public/` or to an external video URL.
+Use `Video` to embed a video file. The `src` property can point to a file in the `public/` folder or to a direct external video URL.
 
-### Internal horizontal video
+### Horizontal video file
 
 <Video src="/character-render-app.webm" />
 
@@ -20,7 +20,7 @@ import Video from '@features/docs/components/mdx/Video.astro';
 <Video src="/character-render-app.webm" />
 ```
 
-### Internal vertical video
+### Vertical video file
 
 <Video src="/vertical_vid.mp4" />
 
@@ -38,7 +38,7 @@ import Video from '@features/docs/components/mdx/Video.astro';
 
 ## YouTube video
 
-Use `Youtube` to embed a YouTube video. The `title` prop is required for accessibility because it describes the embedded player.
+Use `Youtube` to embed a video hosted on YouTube. The `title` property is required and describes the player to people using assistive technology.
 
 ### Standard video
 
