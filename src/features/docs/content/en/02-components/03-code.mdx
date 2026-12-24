@@ -3,6 +3,8 @@ title: Code
 description: Format short references, commands, and examples as code.
 ---
 
+import Code from '@features/docs/components/mdx/Code.astro';
+
 ## Inline code
 
 Use inline code to mention file names, commands, properties, or short snippets within a paragraph.
@@ -19,13 +21,54 @@ Use code blocks for complete examples. Add the language after the opening backti
 
 ### JavaScript
 
-```javascript
-const greet = (name) => {
-  return `Hello, ${name}!`;
-};
+<Code tabs={['greet.js', 'greet.ts']} groupId="test">
+  <Fragment slot="greet.js">
+    ```javascript
+    const greet = (name) => {
+      return `Hello, ${name}!`;
+    };
 
-console.log(greet('Nebula'));
-```
+    console.log(greet('Nebula'));
+    ```
+  </Fragment>
+
+  <Fragment slot="greet.ts">
+    ```typescript
+    const greet = (name: string): string => {
+      return `Hello, ${name}!`;
+    };
+
+    console.log(greet('Nebula'));
+    ```
+  </Fragment>
+</Code>
+
+### Package managers
+
+<Code tabs={['pnpm', 'npm', 'bun']} groupId="package-manager">
+  <Fragment slot="pnpm" >
+    ```bash
+    pnpm install
+    pnpm dev
+    pnpm install
+    pnpm dev
+    ```
+  </Fragment>
+
+  <Fragment slot="npm">
+    ```bash
+    npm install
+    npm run dev
+    ```
+  </Fragment>
+
+  <Fragment slot="bun">
+    ```bash
+    bun install
+    bun dev
+    ```
+  </Fragment>
+</Code>
 
 ### TypeScript
 

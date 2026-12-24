@@ -213,13 +213,13 @@
 
     & :not(pre) > code {
       border-radius: var(--radius-sm);
-      background-color: light-dark(var(--color-neutral-950), var(--color-neutral-50));
+      background-color: var(--color-foreground);
       padding-inline: --spacing(1);
       padding-block: --spacing(0.5);
       font-family: var(--font-mono);
       font-size: var(--text-sm);
       font-weight: var(--font-weight-medium);
-      color: light-dark(var(--color-neutral-50), var(--color-neutral-950));
+      color: var(--color-background);
     }
 
     & pre > code {
@@ -235,9 +235,9 @@
     text-decoration-line: underline;
   }
 
-  .dark .astro-code,
+  /*.dark .astro-code,
   .dark .astro-code span {
     color: var(--shiki-dark) !important;
     text-decoration: var(--shiki-dark-text-decoration) !important;
-  }
+  }*/
 }
