@@ -21,8 +21,8 @@ Use code blocks for complete examples. Add the language after the opening backti
 
 ### JavaScript
 
-<Code tabs={['greet.js', 'greet.ts']} groupId="test">
-  <Fragment slot="greet.js">
+<Code tabs={['Javascript', 'Typescript']}>
+  <Fragment slot="Javascript">
     ```javascript
     const greet = (name) => {
       return `Hello, ${name}!`;
@@ -32,24 +32,21 @@ Use code blocks for complete examples. Add the language after the opening backti
     ```
   </Fragment>
 
-  <Fragment slot="greet.ts">
-    ```typescript
-    const greet = (name: string): string => {
-      return `Hello, ${name}!`;
-    };
+  <Fragment slot="Typescript">
+    ```ts
+    import { getCollection } from 'astro:content';
 
-    console.log(greet('Nebula'));
+    const docs = await getCollection('docs');
+    console.log(docs.length);
     ```
   </Fragment>
 </Code>
 
 ### Package managers
 
-<Code tabs={['pnpm', 'npm', 'bun']} groupId="package-manager">
-  <Fragment slot="pnpm" >
+<Code tabs={['pnpm', 'npm', 'bun', 'test1', 'test2', 'test3']}>
+  <Fragment slot="pnpm">
     ```bash
-    pnpm install
-    pnpm dev
     pnpm install
     pnpm dev
     ```
@@ -63,6 +60,27 @@ Use code blocks for complete examples. Add the language after the opening backti
   </Fragment>
 
   <Fragment slot="bun">
+    ```bash
+    bun install
+    bun dev
+    ```
+  </Fragment>
+
+  <Fragment slot="test1">
+    ```bash
+    bun install
+    bun dev
+    ```
+  </Fragment>
+
+  <Fragment slot="test2">
+    ```bash
+    bun install
+    bun dev
+    ```
+  </Fragment>
+
+  <Fragment slot="test3">
     ```bash
     bun install
     bun dev

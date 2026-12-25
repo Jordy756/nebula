@@ -3,108 +3,47 @@ interface Props {
   filename?: string;
   class?: string;
   tabs?: string[];
-  groupId?: string;
 }
 
-const { filename, class: className, tabs, groupId } = Astro.props;
-const group = groupId ?? `code-${crypto.randomUUID()}`;
+const { filename, class: className, tabs } = Astro.props;
+const hasTabs = tabs && tabs.length > 0;
 
-const tabStyles = [
-  {
-    peer: 'peer/t0',
-    label:
-      'peer-checked/t0:border-primary peer-checked/t0:text-foreground peer-focus-visible/t0:ring-2 peer-focus-visible/t0:ring-inset',
-    panel: 'peer-checked/t0:block',
-  },
-  {
-    peer: 'peer/t1',
-    label:
-      'peer-checked/t1:border-primary peer-checked/t1:text-foreground peer-focus-visible/t1:ring-2 peer-focus-visible/t1:ring-inset',
-    panel: 'peer-checked/t1:block',
-  },
-  {
-    peer: 'peer/t2',
-    label:
-      'peer-checked/t2:border-primary peer-checked/t2:text-foreground peer-focus-visible/t2:ring-2 peer-focus-visible/t2:ring-inset',
-    panel: 'peer-checked/t2:block',
-  },
-  {
-    peer: 'peer/t3',
-    label:
-      'peer-checked/t3:border-primary peer-checked/t3:text-foreground peer-focus-visible/t3:ring-2 peer-focus-visible/t3:ring-inset',
-    panel: 'peer-checked/t3:block',
-  },
-  {
-    peer: 'peer/t4',
-    label:
-      'peer-checked/t4:border-primary peer-checked/t4:text-foreground peer-focus-visible/t4:ring-2 peer-focus-visible/t4:ring-inset',
-    panel: 'peer-checked/t4:block',
-  },
-  {
-    peer: 'peer/t5',
-    label:
-      'peer-checked/t5:border-primary peer-checked/t5:text-foreground peer-focus-visible/t5:ring-2 peer-focus-visible/t5:ring-inset',
-    panel: 'peer-checked/t5:block',
-  },
-  {
-    peer: 'peer/t6',
-    label:
-      'peer-checked/t6:border-primary peer-checked/t6:text-foreground peer-focus-visible/t6:ring-2 peer-focus-visible/t6:ring-inset',
-    panel: 'peer-checked/t6:block',
-  },
-  {
-    peer: 'peer/t7',
-    label:
-      'peer-checked/t7:border-primary peer-checked/t7:text-foreground peer-focus-visible/t7:ring-2 peer-focus-visible/t7:ring-inset',
-    panel: 'peer-checked/t7:block',
-  },
-];
+let group: string | undefined, panelVisibilityClasses: string[] | undefined;
+
+if (hasTabs) {
+  group = `code-${crypto.randomUUID()}`;
+  panelVisibilityClasses = tabs.map(
+    (_, i) => `has-[ul>li:nth-of-type(${i + 1})_input:checked]:*:data-[panel="${i}"]:block`,
+  );
+}
 ---
 
-<div
-  class:list={['group relative flex w-full flex-wrap items-stretch overflow-hidden rounded-sm bg-surface', className]}
->
-  {tabs && tabs.length > 0 ? (
+<div class:list={['grid w-full overflow-hidden rounded-sm bg-surface', panelVisibilityClasses, className]}>
+  {hasTabs ? (
     <>
-      <fieldset class="flex" aria-label={filename ?? 'Code examples'}>
+      <ul class="flex scrollbar-thin overflow-x-auto border-b">
         {tabs.map((tab, i) => (
-          <input
-            type="radio"
-            id={`${group}-${i}`}
-            name={group}
-            value={tab}
-            checked={i === 0}
-            class:list={['sr-only', tabStyles[i]?.peer]}
-          />
+          <li class="contents font-medium whitespace-nowrap text-foreground/60">
+            <input type="radio" id={`${group}-${i}`} name={group} checked={i === 0} class="peer sr-only" />
+            <label
+              for={`${group}-${i}`}
+              class="cursor-pointer border-b-2 border-transparent px-4 py-2 transition-colors peer-checked:border-primary peer-checked:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-inset"
+            >
+              {tab}
+            </label>
+          </li>
         ))}
-        {tabs.map((tab, i) => (
-          <label
-            for={`${group}-${i}`}
-            class:list={[
-              'text-muted-foreground order-1 shrink-0 cursor-pointer border-b-2 border-transparent px-4 py-2 text-sm transition-colors',
-              tabStyles[i]?.label,
-            ]}
-          >
-            {tab}
-          </label>
-        ))}
-      </fieldset>
+      </ul>
       {tabs.map((tab, i) => (
-        <div data-tab={tab} class:list={['order-3 hidden basis-full', tabStyles[i]?.panel]}>
-          <slot name={tab} class="rounded-4xl" />
+        <div data-panel={i} class="hidden">
+          <slot name={tab} />
         </div>
       ))}
     </>
   ) : (
     <>
-      {filename && (
-        <div class="text-muted-foreground order-1 flex w-full items-center justify-between border-b px-4 py-2 font-normal">
-          <span>{filename}</span>
-        </div>
-      )}
-      <div class="order-3 basis-full">
-        <slot />
-      </div>
+      {filename && <div class="border-b px-4 py-2 font-medium">{filename}</div>}
+      <slot />
     </>
   )}
 </div>

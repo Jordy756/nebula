@@ -5,7 +5,7 @@ import { getCurrentLocale, useTranslations } from '@shared/i18n/utils.ts';
 const currentLocale = getCurrentLocale(Astro.currentLocale);
 const t = useTranslations(currentLocale);
 
-console.log({ props: Astro.props });
+// console.log({ props: Astro.props });
 ---
 
 <div class="group astro-code relative rounded-sm border" {...Astro.props}>
