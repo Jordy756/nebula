@@ -44,7 +44,7 @@ Use code blocks for complete examples. Add the language after the opening backti
 
 ### Package managers
 
-<Code tabs={['pnpm', 'npm', 'bun', 'test1', 'test2', 'test3']}>
+<Code tabs={['pnpm', 'npm', 'bun']}>
   <Fragment slot="pnpm">
     ```bash
     pnpm install
@@ -65,37 +65,18 @@ Use code blocks for complete examples. Add the language after the opening backti
     bun dev
     ```
   </Fragment>
-
-  <Fragment slot="test1">
-    ```bash
-    bun install
-    bun dev
-    ```
-  </Fragment>
-
-  <Fragment slot="test2">
-    ```bash
-    bun install
-    bun dev
-    ```
-  </Fragment>
-
-  <Fragment slot="test3">
-    ```bash
-    bun install
-    bun dev
-    ```
-  </Fragment>
 </Code>
 
 ### TypeScript
 
-```ts
-import { getCollection } from 'astro:content';
+<Code filename="test.ts">
+  ```ts
+  import { getCollection } from 'astro:content';
 
-const docs = await getCollection('docs');
-console.log(docs.length);
-```
+  const docs = await getCollection('docs');
+  console.log(docs.length);
+  ```
+</Code>
 
 ### Bash
 

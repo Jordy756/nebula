@@ -4,12 +4,10 @@ import { getCurrentLocale, useTranslations } from '@shared/i18n/utils.ts';
 
 const currentLocale = getCurrentLocale(Astro.currentLocale);
 const t = useTranslations(currentLocale);
-
-// console.log({ props: Astro.props });
 ---
 
-<div class="group astro-code relative rounded-sm border" {...Astro.props}>
-  <pre class="scrollbar-thin overflow-x-auto p-4 leading-relaxed"><slot /></pre>
+<div data-code-block class="group relative overflow-hidden rounded-sm border">
+  <pre class="scrollbar-thin overflow-x-auto bg-surface p-4 leading-relaxed"><slot /></pre>
   <button
     data-copy-code
     aria-label={t('code.copy')}
@@ -27,7 +25,7 @@ const t = useTranslations(currentLocale);
     const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-copy-code]');
     if (!button) return;
 
-    const pre = button.closest<HTMLElement>('.astro-code')?.querySelector<HTMLPreElement>('pre');
+    const pre = button.closest<HTMLPreElement>('[data-code-block]')?.querySelector('pre');
     const clipboardSuccess = button.querySelector<HTMLElement>('[data-type="success"]');
 
     if (!pre || !clipboardSuccess) return;

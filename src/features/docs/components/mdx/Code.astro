@@ -7,16 +7,16 @@ interface Props {
 const { filename, tabs } = Astro.props;
 
 const PANEL_CLASSES = [
-  'has-[ul>li:nth-of-type(1)_input:checked]:*:data-[panel="1"]:block',
-  'has-[ul>li:nth-of-type(2)_input:checked]:*:data-[panel="2"]:block',
-  'has-[ul>li:nth-of-type(3)_input:checked]:*:data-[panel="3"]:block',
-  'has-[ul>li:nth-of-type(4)_input:checked]:*:data-[panel="4"]:block',
-  'has-[ul>li:nth-of-type(5)_input:checked]:*:data-[panel="5"]:block',
-  'has-[ul>li:nth-of-type(6)_input:checked]:*:data-[panel="6"]:block',
-  'has-[ul>li:nth-of-type(7)_input:checked]:*:data-[panel="7"]:block',
-  'has-[ul>li:nth-of-type(8)_input:checked]:*:data-[panel="8"]:block',
-  'has-[ul>li:nth-of-type(9)_input:checked]:*:data-[panel="9"]:block',
-  'has-[ul>li:nth-of-type(10)_input:checked]:*:data-[panel="10"]:block',
+  'has-[ul>li:nth-of-type(1)_input:checked]:*:nth-2:block',
+  'has-[ul>li:nth-of-type(2)_input:checked]:*:nth-3:block',
+  'has-[ul>li:nth-of-type(3)_input:checked]:*:nth-4:block',
+  'has-[ul>li:nth-of-type(4)_input:checked]:*:nth-5:block',
+  'has-[ul>li:nth-of-type(5)_input:checked]:*:nth-6:block',
+  'has-[ul>li:nth-of-type(6)_input:checked]:*:nth-7:block',
+  'has-[ul>li:nth-of-type(7)_input:checked]:*:nth-8:block',
+  'has-[ul>li:nth-of-type(8)_input:checked]:*:nth-9:block',
+  'has-[ul>li:nth-of-type(9)_input:checked]:*:nth-10:block',
+  'has-[ul>li:nth-of-type(10)_input:checked]:*:nth-11:block',
 ];
 
 const hasTabs = tabs && tabs.length > 0;
@@ -26,10 +26,10 @@ if (hasTabs && tabs.length > PANEL_CLASSES.length) {
   throw new Error(`Maximum ${PANEL_CLASSES.length} tabs allowed. Add more entries to PANEL_CLASSES to support more.`);
 }
 
-const activePanelClasses = hasTabs ? PANEL_CLASSES.slice(0, tabs.length) : undefined;
+const activePanelClasses = hasTabs ? ['*:data-code-block:hidden', ...PANEL_CLASSES.slice(0, tabs.length)] : undefined;
 ---
 
-<div class:list={['w-full overflow-hidden rounded-sm border bg-surface', activePanelClasses]}>
+<div class:list={['w-full overflow-hidden rounded-sm border *:data-code-block:border-0', activePanelClasses]}>
   {hasTabs ? (
     <>
       <ul class="flex scrollbar-thin overflow-x-auto border-b">
@@ -45,10 +45,8 @@ const activePanelClasses = hasTabs ? PANEL_CLASSES.slice(0, tabs.length) : undef
           </li>
         ))}
       </ul>
-      {tabs.map((tab, index) => (
-        <div data-panel={index + 1} class="hidden">
-          <slot name={tab} hidden />
-        </div>
+      {tabs.map((tab) => (
+        <slot name={tab} />
       ))}
     </>
   ) : (
