@@ -1,32 +1,43 @@
 ---
 interface Props {
   filename?: string;
-  class?: string;
   tabs?: string[];
 }
 
-const { filename, class: className, tabs } = Astro.props;
+const { filename, tabs } = Astro.props;
+
+const PANEL_CLASSES = [
+  'has-[ul>li:nth-of-type(1)_input:checked]:*:data-[panel="1"]:block',
+  'has-[ul>li:nth-of-type(2)_input:checked]:*:data-[panel="2"]:block',
+  'has-[ul>li:nth-of-type(3)_input:checked]:*:data-[panel="3"]:block',
+  'has-[ul>li:nth-of-type(4)_input:checked]:*:data-[panel="4"]:block',
+  'has-[ul>li:nth-of-type(5)_input:checked]:*:data-[panel="5"]:block',
+  'has-[ul>li:nth-of-type(6)_input:checked]:*:data-[panel="6"]:block',
+  'has-[ul>li:nth-of-type(7)_input:checked]:*:data-[panel="7"]:block',
+  'has-[ul>li:nth-of-type(8)_input:checked]:*:data-[panel="8"]:block',
+  'has-[ul>li:nth-of-type(9)_input:checked]:*:data-[panel="9"]:block',
+  'has-[ul>li:nth-of-type(10)_input:checked]:*:data-[panel="10"]:block',
+];
+
 const hasTabs = tabs && tabs.length > 0;
+const group = hasTabs ? `code-${crypto.randomUUID()}` : undefined;
 
-let group: string | undefined, panelVisibilityClasses: string[] | undefined;
-
-if (hasTabs) {
-  group = `code-${crypto.randomUUID()}`;
-  panelVisibilityClasses = tabs.map(
-    (_, i) => `has-[ul>li:nth-of-type(${i + 1})_input:checked]:*:data-[panel="${i}"]:block`,
-  );
+if (hasTabs && tabs.length > PANEL_CLASSES.length) {
+  throw new Error(`Maximum ${PANEL_CLASSES.length} tabs allowed. Add more entries to PANEL_CLASSES to support more.`);
 }
+
+const activePanelClasses = hasTabs ? PANEL_CLASSES.slice(0, tabs.length) : undefined;
 ---
 
-<div class:list={['grid w-full overflow-hidden rounded-sm bg-surface', panelVisibilityClasses, className]}>
+<div class:list={['w-full overflow-hidden rounded-sm border bg-surface', activePanelClasses]}>
   {hasTabs ? (
     <>
       <ul class="flex scrollbar-thin overflow-x-auto border-b">
-        {tabs.map((tab, i) => (
+        {tabs.map((tab, index) => (
           <li class="contents font-medium whitespace-nowrap text-foreground/60">
-            <input type="radio" id={`${group}-${i}`} name={group} checked={i === 0} class="peer sr-only" />
+            <input type="radio" id={`${group}-${index}`} name={group} checked={index === 0} class="peer sr-only" />
             <label
-              for={`${group}-${i}`}
+              for={`${group}-${index}`}
               class="cursor-pointer border-b-2 border-transparent px-4 py-2 transition-colors peer-checked:border-primary peer-checked:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-inset"
             >
               {tab}
@@ -34,9 +45,9 @@ if (hasTabs) {
           </li>
         ))}
       </ul>
-      {tabs.map((tab, i) => (
-        <div data-panel={i} class="hidden">
-          <slot name={tab} />
+      {tabs.map((tab, index) => (
+        <div data-panel={index + 1} class="hidden">
+          <slot name={tab} hidden />
         </div>
       ))}
     </>
