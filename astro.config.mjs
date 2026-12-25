@@ -23,8 +23,9 @@ export default defineConfig({
     shikiConfig: {
       themes: {
         light: 'github-light-default',
-        dark: 'github-dark-default',
+        dark: 'tokyo-night',
       },
+      defaultColor: 'light-dark()',
       wrap: false,
     },
     processor: satteri({

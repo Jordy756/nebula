@@ -32,13 +32,16 @@ const activePanelClasses = hasTabs ? ['*:data-code-block:hidden', ...PANEL_CLASS
 <div class:list={['w-full overflow-hidden rounded-sm border *:data-code-block:border-0', activePanelClasses]}>
   {hasTabs ? (
     <>
-      <ul class="flex scrollbar-thin overflow-x-auto border-b">
+      <ul class="flex scrollbar-thin overflow-x-auto border-b bg-surface">
         {tabs.map((tab, index) => (
-          <li class="contents font-medium whitespace-nowrap text-foreground/60">
+          <li class="relative contents font-medium whitespace-nowrap text-foreground/60">
             <input type="radio" id={`${group}-${index}`} name={group} checked={index === 0} class="peer sr-only" />
             <label
               for={`${group}-${index}`}
-              class="cursor-pointer border-b-2 border-transparent px-4 py-2 transition-colors peer-checked:border-primary peer-checked:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-inset"
+              class:list={[
+                'cursor-pointer border-b-2 border-transparent px-4 py-2 transition-colors',
+                'peer-checked:border-primary peer-checked:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-inset',
+              ]}
             >
               {tab}
             </label>
@@ -51,7 +54,7 @@ const activePanelClasses = hasTabs ? ['*:data-code-block:hidden', ...PANEL_CLASS
     </>
   ) : (
     <>
-      {filename && <div class="border-b px-4 py-2 font-medium">{filename}</div>}
+      {filename && <div class="border-b bg-surface px-4 py-2 font-medium">{filename}</div>}
       <slot />
     </>
   )}
