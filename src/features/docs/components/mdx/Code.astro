@@ -29,18 +29,19 @@ if (hasTabs && tabs.length > PANEL_CLASSES.length) {
 const activePanelClasses = hasTabs ? ['*:data-code-block:hidden', ...PANEL_CLASSES.slice(0, tabs.length)] : undefined;
 ---
 
-<div class:list={['w-full overflow-hidden rounded-sm border *:data-code-block:border-0', activePanelClasses]}>
+<div class:list={['grid w-full overflow-hidden rounded-sm border *:data-code-block:border-0', activePanelClasses]}>
   {hasTabs ? (
     <>
       <ul class="flex scrollbar-thin overflow-x-auto border-b bg-surface">
         {tabs.map((tab, index) => (
-          <li class="relative contents font-medium whitespace-nowrap text-foreground/60">
+          <li class="relative flex font-medium whitespace-nowrap text-foreground/60 transition-[color] hover:text-foreground/80">
             <input type="radio" id={`${group}-${index}`} name={group} checked={index === 0} class="peer sr-only" />
             <label
               for={`${group}-${index}`}
               class:list={[
-                'cursor-pointer border-b-2 border-transparent px-4 py-2 transition-colors',
-                'peer-checked:border-primary peer-checked:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-inset',
+                'flex cursor-pointer items-center px-4 py-2 transition-[background-color]',
+                'before:pointer-events-none before:absolute before:bottom-0 before:left-1/2 before:h-px before:-translate-x-1/2 before:rounded-sm before:bg-primary before:opacity-0 before:transition-[width,opacity]',
+                'peer-checked:text-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-inset peer-checked:before:w-full peer-checked:before:opacity-100',
               ]}
             >
               {tab}
