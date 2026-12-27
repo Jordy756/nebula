@@ -1,0 +1,21 @@
+---
+import ChevronIcon from '@shared/components/icons/ChevronIcon.astro';
+
+interface Props {
+  question: string;
+  name?: string;
+  open?: boolean;
+}
+
+const { question, name, open } = Astro.props;
+---
+
+<details name={name} open={open} class="group rounded-sm border bg-surface">
+  <summary class="flex items-center gap-2 p-4 font-medium">
+    <ChevronIcon class="shrink-0 -rotate-90 transition-[rotate] group-open:rotate-0" />
+    <span>{question}</span>
+  </summary>
+  <div class="flex flex-col gap-4 p-4 pt-0">
+    <slot />
+  </div>
+</details>

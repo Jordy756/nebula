@@ -1,0 +1,69 @@
+---
+title: FAQ
+description: Answer common questions with native collapsible details that accept any MDX content.
+---
+
+import Faq from '@shared/components/mdx/Faq.astro';
+
+## FAQ component
+
+Use `Faq` to present questions and answers in a collapsible `<details>` element. The answer goes in the slot, so it can contain text, lists, code, tables, images, or other MDX components. Collapsing is native and needs no client JavaScript.
+
+<Faq question="What is Nebula?" open>
+  Nebula is an Astro documentation and blog starter built with Tailwind CSS v4, native HTML elements, and minimal client-side JavaScript.
+</Faq>
+
+<Faq question="Which languages are supported?">
+  Content is organized by locale, with English and Spanish available out of the box.
+</Faq>
+
+## Include other blocks
+
+### List
+
+<Faq question="How do I add a new page?">
+  1. Create an MDX file inside `src/features/docs/content/en/02-components/`.
+  2. Add the frontmatter `title` and `description`.
+  3. The sidebar and previous/next navigation update automatically.
+</Faq>
+
+### Code
+
+<Faq question="How do I run the project locally?">
+  Install the dependencies and start the development server:
+
+  ```bash
+  pnpm install
+  pnpm dev
+  ```
+</Faq>
+
+### Table
+
+<Faq question="Which props does Faq accept?">
+  | Prop       | Type      | Default | Description                          |
+  | :--------- | :-------- | :------ | :----------------------------------- |
+  | `question` | `string`  | —       | Text shown in the clickable summary. |
+  | `open`     | `boolean` | `false` | Expands the item on initial render.  |
+  | `class`    | `string`  | —       | Additional classes for the wrapper.  |
+</Faq>
+
+## Syntax
+
+Import the component at the beginning of the MDX file and pass the question as a prop. Everything between the opening and closing tags becomes the answer.
+
+```mdx
+import Faq from '@shared/components/mdx/Faq.astro';
+
+<Faq question="What is Nebula?">
+  Nebula is an Astro documentation and blog starter.
+</Faq>
+```
+
+To show an answer expanded by default, add `open`:
+
+```mdx
+<Faq question="What is Nebula?" open>
+  Nebula is an Astro documentation and blog starter.
+</Faq>
+```

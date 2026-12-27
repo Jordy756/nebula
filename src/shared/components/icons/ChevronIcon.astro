@@ -7,7 +7,7 @@ interface Props extends HTMLAttributes<'svg'> {
   class?: string;
 }
 
-const { width = 24, height = 24, class: className, ...props } = Astro.props;
+const { width = 16, height = 16, class: className, ...props } = Astro.props;
 ---
 
 <svg width={width} height={height} viewBox="0 0 24 24" class={className} aria-hidden="true" {...props}>

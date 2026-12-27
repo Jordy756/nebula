@@ -23,7 +23,7 @@ const isOpen = isGroup && node.items.some((item) => isCurrent(item.href));
     >
       <summary class="group flex cursor-pointer items-center justify-between gap-2 p-2 text-sm">
         <span>{node.title}</span>
-        <ChevronIcon width={16} height={16} class="size-4 transition-[rotate] group-open:rotate-180" />
+        <ChevronIcon class="shrink-0 transition-[rotate] group-open:rotate-180" />
       </summary>
       <ul class="flex-1">
         {node.items.map((item) => (

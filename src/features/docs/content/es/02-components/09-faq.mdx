@@ -1,0 +1,69 @@
+---
+title: FAQ
+description: Responde preguntas frecuentes con elementos details nativos que aceptan cualquier contenido MDX.
+---
+
+import Faq from '@shared/components/mdx/Faq.astro';
+
+## Componente de FAQ
+
+Usa `Faq` para mostrar preguntas y respuestas dentro de un elemento `<details>` plegable. La respuesta va en el slot, así que puede incluir texto, listas, código, tablas, imágenes u otros componentes MDX. El plegado es nativo y no necesita JavaScript en el cliente.
+
+<Faq question="¿Qué es Nebula?" open>
+  Nebula es una plantilla de documentación y blog hecha con Astro, Tailwind CSS v4, elementos HTML nativos y poco JavaScript en el navegador.
+</Faq>
+
+<Faq question="¿Qué idiomas están disponibles?">
+  El contenido está organizado por idioma y viene con inglés y español listos para usar.
+</Faq>
+
+## Incluir otros bloques
+
+### Lista
+
+<Faq question="¿Cómo agrego una página nueva?">
+  1. Crea un archivo MDX dentro de `src/features/docs/content/es/02-components/`.
+  2. Agrega `title` y `description` en el frontmatter.
+  3. La barra lateral y la navegación anterior/siguiente se actualizan automáticamente.
+</Faq>
+
+### Código
+
+<Faq question="¿Cómo ejecuto el proyecto en local?">
+  Instala las dependencias y arranca el servidor de desarrollo:
+
+  ```bash
+  pnpm install
+  pnpm dev
+  ```
+</Faq>
+
+### Tabla
+
+<Faq question="¿Qué props acepta Faq?">
+  | Prop       | Tipo      | Por defecto | Descripción                             |
+  | :--------- | :-------- | :---------- | :-------------------------------------- |
+  | `question` | `string`  | —           | Texto del resumen clickeable.           |
+  | `open`     | `boolean` | `false`     | Muestra la respuesta abierta al inicio. |
+  | `class`    | `string`  | —           | Clases adicionales para el contenedor.  |
+</Faq>
+
+## Sintaxis
+
+Importa el componente al inicio del archivo MDX y pasa la pregunta como prop. Todo lo que esté entre las etiquetas de apertura y cierre será la respuesta.
+
+```mdx
+import Faq from '@shared/components/mdx/Faq.astro';
+
+<Faq question="¿Qué es Nebula?">
+  Nebula es una plantilla de documentación y blog hecha con Astro.
+</Faq>
+```
+
+Para mostrar una respuesta abierta por defecto, agrega `open`:
+
+```mdx
+<Faq question="¿Qué es Nebula?" open>
+  Nebula es una plantilla de documentación y blog hecha con Astro.
+</Faq>
+```
