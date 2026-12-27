@@ -79,20 +79,27 @@ const tree = nodes ?? parse((await Astro.slots.render('default')).match(/<ul\b[^
 <ul
   class:list={[
     'flex flex-col gap-2 rounded-sm',
-    'not-in-[ul]:border not-in-[ul]:bg-surface not-in-[ul]:p-4',
-    'in-[ul]:pl-4',
+    'not-in-[ul]:border not-in-[ul]:bg-surface not-in-[ul]:p-4 in-[ul]:pl-8',
   ]}
 >
   {tree.map((node) => (
     <li class="flex items-center gap-2">
       {node.dir ? (
-        <details class="group w-full" open>
-          <summary class="flex items-center gap-2">
+        <details
+          open
+          class:list={[
+            'relative w-full overflow-y-clip [&[open]>summary_[data-folder="closed"]]:opacity-0 [&[open]>summary_[data-folder="open"]]:opacity-100',
+            'before:absolute before:top-7 before:left-2.5 before:h-full before:w-px before:bg-line',
+            node.children.length > 0 && '[&[open]>summary]:mb-2',
+          ]}
+        >
+          <summary class="flex items-center gap-2 transition-[margin]">
             <div class="relative">
-              <FolderIcon class="transition-opacity group-open:opacity-0" />
+              <FolderIcon data-folder="closed" class="transition-opacity" />
               <FolderIcon
                 variant="open"
-                class="absolute top-0 left-0 opacity-0 transition-opacity group-open:opacity-100"
+                data-folder="open"
+                class="absolute top-0 left-0 opacity-0 transition-opacity"
               />
             </div>
             <span set:html={node.name} />
