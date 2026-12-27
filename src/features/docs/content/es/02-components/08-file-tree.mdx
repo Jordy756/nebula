@@ -1,0 +1,118 @@
+---
+title: Árbol de archivos
+description: Muestra la estructura de un directorio con iconos de archivo y carpeta.
+---
+
+import FileTree from '@shared/components/mdx/FileTree.astro';
+
+## Árbol de archivos
+
+Usa `FileTree` para mostrar la estructura de un proyecto. Renderiza una lista Markdown como un árbol plegable, usando elementos nativos `<details>` y los iconos propios de archivo y carpeta del proyecto.
+
+<FileTree>
+  - astro.config.mjs
+  - package.json
+  - src
+    - components
+      - Header.astro
+      - Title.astro
+    - pages/
+</FileTree>
+
+## Sintaxis
+
+Escribe una lista Markdown desordenada dentro del componente. Anida elementos para crear carpetas, o termina un nombre con `/` para marcarlo como directorio.
+
+```mdx
+import FileTree from '@shared/components/mdx/FileTree.astro';
+
+<FileTree>
+
+- astro.config.mjs
+- package.json
+- src
+  - components
+    - Header.astro
+    - Title.astro
+  - pages/
+
+</FileTree>
+```
+
+## Resaltar elementos
+
+Envuelve un nombre en negrita para resaltar un archivo o carpeta importante.
+
+<FileTree>
+  - src
+    - components
+      - **Header.astro**
+      - Title.astro
+</FileTree>
+
+```mdx
+<FileTree>
+
+- src
+  - components
+    - **Header.astro**
+    - Title.astro
+
+</FileTree>
+```
+
+## Añadir comentarios
+
+Agrega texto después del nombre para mostrar un comentario corto.
+
+<FileTree>
+  - astro.config.mjs un archivo **importante**
+  - package.json
+  - src
+    - pages/ aquí viven las rutas
+</FileTree>
+
+```mdx
+<FileTree>
+
+- astro.config.mjs un archivo **importante**
+- package.json
+- src
+  - pages/ aquí viven las rutas
+
+</FileTree>
+```
+
+## Marcadores de posición
+
+Usa `...` o `…` cuando una carpeta contiene más archivos que no necesitas listar.
+
+<FileTree>
+  - src
+    - components
+      - Header.astro
+      - …
+</FileTree>
+
+```mdx
+<FileTree>
+
+- src
+  - components
+    - Header.astro
+    - …
+
+</FileTree>
+```
+
+## Cómo funciona
+
+Este componente sigue la misma idea que el `FileTree` de Starlight, pero simplificado para este proyecto:
+
+- La lista Markdown se renderiza como HTML en el slot del componente.
+- El componente lee esa lista y detecta directorios, archivos, comentarios, resaltados y marcadores de posición.
+- Los directorios se renderizan con `<details>` y `<summary>`, así que el plegado es nativo y no necesita JavaScript en el cliente.
+- Los archivos y carpetas usan los componentes propios `FileIcon` y `FolderIcon` del proyecto.
+- Los estilos se hacen con utilidades de Tailwind CSS v4.
+
+Si más adelante necesitas iconos por extensión, puedes agregar un mapa pequeño de extensión a icono. Para un conjunto pequeño de iconos, mantenerlo manual es más simple y evita dependencias extra.

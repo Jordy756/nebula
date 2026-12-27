@@ -1,0 +1,101 @@
+---
+import FileIcon from '@shared/components/icons/FileIcon.astro';
+import FolderIcon from '@shared/components/icons/FolderIcon.astro';
+
+type Node = {
+  name: string;
+  comment: string;
+  dir: boolean;
+  placeholder: boolean;
+  children: Node[];
+};
+
+interface Props {
+  nodes?: Node[];
+}
+
+const findEnd = (html: string, tag: string, from: number) => {
+  const open = new RegExp(`<${tag}\\b`, 'gi');
+  const close = new RegExp(`</${tag}>`, 'gi');
+  let depth = 0;
+  let i = from;
+
+  while (i < html.length) {
+    open.lastIndex = i;
+    close.lastIndex = i;
+    const o = open.exec(html);
+    const c = close.exec(html);
+    if (!c) return -1;
+    if (o && o.index < c.index) {
+      depth++;
+      i = o.index + o[0].length;
+    } else {
+      depth--;
+      i = c.index + c[0].length;
+      if (depth === 0) return c.index;
+    }
+  }
+
+  return -1;
+};
+
+const parse = (html: string): Node[] => {
+  const nodes: Node[] = [];
+  const li = /<li\b[^>]*>/gi;
+
+  for (let m = li.exec(html); m; m = li.exec(html)) {
+    const end = findEnd(html, 'li', m.index);
+    if (end === -1) break;
+
+    const content = html.slice(m.index + m[0].length, end).trim();
+    const ul = content.search(/<ul\b/i);
+    const entry = (ul === -1 ? content : content.slice(0, ul)).replace(/^<p\b[^>]*>([\s\S]*)<\/p>$/i, '$1').trim();
+    const nested = ul === -1 ? '' : (content.slice(ul).match(/^<ul\b[^>]*>([\s\S]*)<\/ul>/i)?.[1] ?? '');
+    const parts = entry.match(/^(<strong\b[^>]*>[\s\S]*?<\/strong>|<code\b[^>]*>[\s\S]*?<\/code>|[^\s<]+)([\s\S]*)$/i);
+    const name = (parts ? parts[1] : entry).trim();
+    const comment = (parts ? parts[2] : '').trim();
+    const text = name.replace(/<[^>]*>/g, '').trim();
+    const children = nested ? parse(nested) : [];
+    const dir = /\/$/.test(text) || children.length > 0;
+
+    nodes.push({
+      name: dir ? name.replace(/\/\s*(<\/(?:strong|code)>)?\s*$/, '$1') : name,
+      comment,
+      dir,
+      placeholder: /^(\.{3}|…)$/.test(text),
+      children,
+    });
+
+    li.lastIndex = end;
+  }
+
+  return nodes;
+};
+
+const { nodes } = Astro.props;
+const tree = nodes ?? parse((await Astro.slots.render('default')).match(/<ul\b[^>]*>([\s\S]*)<\/ul>/i)?.[1] ?? '');
+---
+
+<ul>
+  {tree.map((node) => (
+    <li class="flex items-center gap-2">
+      {node.dir ? (
+        <details open>
+          <summary class="flex items-center gap-2">
+            <FolderIcon data-folder-closed width={20} height={20} />
+            <FolderIcon data-folder-open variant="open" width={20} height={20} />
+            <span set:html={node.name} />
+            {node.comment && <span set:html={node.comment} />}
+          </summary>
+          {node.children.length > 0 && <Astro.self nodes={node.children} />}
+        </details>
+      ) : (
+        <>
+          {!node.placeholder && <FileIcon width={20} height={20} />}
+          <span set:html={node.name} />
+          {node.comment && <span set:html={node.comment} />}
+        </>
+      )}
+    </li>
+  ))}
+</ul>

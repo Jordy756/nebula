@@ -171,29 +171,48 @@
     left: 50%;
     opacity: 0;
     translate: -50% -50%;
-    transition-property: opacity, scale, overlay, display;
+    will-change: opacity;
+    transition-property: opacity, overlay, display;
     transition-duration: 300ms;
     transition-timing-function: var(--ease-in-out);
     transition-behavior: allow-discrete;
-    will-change: opacity, scale;
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  ::details-content {
+    height: 0;
+    overflow: clip;
+    will-change: height;
+    transition-property: content-visibility, height;
+    transition-duration: 300ms;
+    transition-timing-function: var(--ease-in-out);
+    transition-behavior: allow-discrete;
   }
 
   dialog[open] {
     opacity: 1;
   }
 
+  details[open]::details-content {
+    height: auto;
+  }
+
   @starting-style {
     dialog[open] {
       opacity: 0;
     }
-  }
 
-  ::details-content {
-    transition-property: content-visibility, height;
-    transition-duration: 300ms;
-    transition-timing-function: var(--ease-in-out);
-    transition-behavior: allow-discrete;
-    will-change: height;
+    details[open]::details-content {
+      height: 0;
+    }
   }
 
   *,

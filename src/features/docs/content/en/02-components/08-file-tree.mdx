@@ -1,0 +1,118 @@
+---
+title: File Tree
+description: Show a directory structure with file and folder icons.
+---
+
+import FileTree from '@shared/components/mdx/FileTree.astro';
+
+## File tree
+
+Use `FileTree` to display a project structure. It renders a Markdown list as a collapsible tree, using native `<details>` elements and your own file and folder icons.
+
+<FileTree>
+  - astro.config.mjs
+  - package.json
+  - src
+    - components
+      - Header.astro
+      - Title.astro
+    - pages/
+</FileTree>
+
+## Syntax
+
+Write an unordered Markdown list inside the component. Nest items to create folders, or end a name with `/` to mark it as a directory.
+
+```mdx
+import FileTree from '@shared/components/mdx/FileTree.astro';
+
+<FileTree>
+
+- astro.config.mjs
+- package.json
+- src
+  - components
+    - Header.astro
+    - Title.astro
+  - pages/
+
+</FileTree>
+```
+
+## Highlight entries
+
+Wrap a name in bold to highlight an important file or folder.
+
+<FileTree>
+  - src
+    - components
+      - **Header.astro**
+      - Title.astro
+</FileTree>
+
+```mdx
+<FileTree>
+
+- src
+  - components
+    - **Header.astro**
+    - Title.astro
+
+</FileTree>
+```
+
+## Add comments
+
+Add text after the name to show a short comment.
+
+<FileTree>
+  - astro.config.mjs an **important** file
+  - package.json
+  - src
+    - pages/ route files live here
+</FileTree>
+
+```mdx
+<FileTree>
+
+- astro.config.mjs an **important** file
+- package.json
+- src
+  - pages/ route files live here
+
+</FileTree>
+```
+
+## Placeholders
+
+Use `...` or `…` when a folder contains more files that you do not need to list.
+
+<FileTree>
+  - src
+    - components
+      - Header.astro
+      - …
+</FileTree>
+
+```mdx
+<FileTree>
+
+- src
+  - components
+    - Header.astro
+    - …
+
+</FileTree>
+```
+
+## How it works
+
+This component follows the same idea as Starlight's `FileTree`, but simplified for this project:
+
+- The Markdown list is rendered as HTML in the component slot.
+- The component reads that list and detects directories, files, comments, highlights, and placeholders.
+- Directories are rendered with `<details>` and `<summary>`, so collapsing is native and needs no client JavaScript.
+- Files and folders use the project's own `FileIcon` and `FolderIcon` components.
+- Styling is done with Tailwind CSS v4 utilities.
+
+If you ever need icon-by-extension support, you can add a small map from file extension to icon. For a small set of icons, keeping it manual is simpler and avoids extra dependencies.
