@@ -76,24 +76,35 @@ const { nodes } = Astro.props;
 const tree = nodes ?? parse((await Astro.slots.render('default')).match(/<ul\b[^>]*>([\s\S]*)<\/ul>/i)?.[1] ?? '');
 ---
 
-<ul>
+<ul
+  class:list={[
+    'flex flex-col gap-2 rounded-sm',
+    'not-in-[ul]:border not-in-[ul]:bg-surface not-in-[ul]:p-4',
+    'in-[ul]:pl-4',
+  ]}
+>
   {tree.map((node) => (
     <li class="flex items-center gap-2">
       {node.dir ? (
-        <details open>
+        <details class="group w-full" open>
           <summary class="flex items-center gap-2">
-            <FolderIcon data-folder-closed width={20} height={20} />
-            <FolderIcon data-folder-open variant="open" width={20} height={20} />
+            <div class="relative">
+              <FolderIcon class="transition-opacity group-open:opacity-0" />
+              <FolderIcon
+                variant="open"
+                class="absolute top-0 left-0 opacity-0 transition-opacity group-open:opacity-100"
+              />
+            </div>
             <span set:html={node.name} />
-            {node.comment && <span set:html={node.comment} />}
+            {node.comment && <span class="ml-auto text-neutral-600 dark:text-neutral-400" set:html={node.comment} />}
           </summary>
           {node.children.length > 0 && <Astro.self nodes={node.children} />}
         </details>
       ) : (
         <>
-          {!node.placeholder && <FileIcon width={20} height={20} />}
+          {!node.placeholder && <FileIcon />}
           <span set:html={node.name} />
-          {node.comment && <span set:html={node.comment} />}
+          {node.comment && <span class="ml-auto text-neutral-600 dark:text-neutral-400" set:html={node.comment} />}
         </>
       )}
     </li>
