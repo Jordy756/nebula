@@ -189,7 +189,6 @@
 
   ::details-content {
     height: 0;
-    overflow: clip;
     will-change: height;
     transition-property: content-visibility, height;
     transition-duration: 300ms;
