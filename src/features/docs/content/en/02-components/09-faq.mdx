@@ -21,13 +21,35 @@ Use `Faq` to present questions and answers in a collapsible `<details>` element.
 
 ### List
 
+Import the component at the beginning of the MDX file and pass the question as a prop. Everything between the opening and closing tags becomes the answer.
+
 <Faq question="How do I add a new page?">
   1. Create an MDX file inside `src/features/docs/content/en/02-components/`.
   2. Add the frontmatter `title` and `description`.
   3. The sidebar and previous/next navigation update automatically.
 </Faq>
 
+<Faq question="How do I run the project locally?">
+  Install the dependencies and start the development server:
+
+  ```bash
+  pnpm install
+  pnpm dev
+  ```
+</Faq>
+
 ### Code
+
+Import the component at the beginning of the MDX file and pass the question as a prop. Everything between the opening and closing tags becomes the answer.
+
+<Faq question="How do I run the project locally?">
+  Install the dependencies and start the development server:
+
+  ```bash
+  pnpm install
+  pnpm dev
+  ```
+</Faq>
 
 <Faq question="How do I run the project locally?">
   Install the dependencies and start the development server:
@@ -40,12 +62,23 @@ Use `Faq` to present questions and answers in a collapsible `<details>` element.
 
 ### Table
 
+Import the component at the beginning of the MDX file and pass the question as a prop. Everything between the opening and closing tags becomes the answer.
+
 <Faq question="Which props does Faq accept?">
   | Prop       | Type      | Default | Description                          |
   | :--------- | :-------- | :------ | :----------------------------------- |
   | `question` | `string`  | —       | Text shown in the clickable summary. |
-  | `open`     | `boolean` | `false` | Expands the item on initial render.  |
-  | `class`    | `string`  | —       | Additional classes for the wrapper.  |
+  | `open`     | `boolean` | - | Expands the item on initial render.  |
+  | `name`    | `string`  | —       |   |
+</Faq>
+
+<Faq question="How do I run the project locally?">
+  Install the dependencies and start the development server:
+
+  ```bash
+  pnpm install
+  pnpm dev
+  ```
 </Faq>
 
 ## Syntax

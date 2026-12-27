@@ -10,7 +10,12 @@ interface Props {
 const { question, name, open } = Astro.props;
 ---
 
-<details name={name} open={open} class="group rounded-sm border bg-surface">
+<details
+  data-faq-item
+  name={name}
+  open={open}
+  class="group rounded-sm border bg-surface [&:has(+[data-faq-item])]:-mb-2"
+>
   <summary class="flex items-center gap-2 p-4 font-medium">
     <ChevronIcon class="shrink-0 -rotate-90 transition-[rotate] group-open:rotate-0" />
     <span>{question}</span>
