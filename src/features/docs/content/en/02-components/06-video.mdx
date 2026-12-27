@@ -3,8 +3,8 @@ title: Video
 description: Embed video files and YouTube videos in MDX pages.
 ---
 
-import Video from '@features/docs/components/mdx/Video.astro';
-import Youtube from '@features/docs/components/mdx/Youtube.astro';
+import Video from '@shared/components/mdx/Video.astro';
+import Youtube from '@shared/components/mdx/Youtube.astro';
 
 ## Local video
 
@@ -15,7 +15,7 @@ Use `Video` to embed a video file. The `src` property can point to a file in the
 <Video src="/horizontal_video.mp4" />
 
 ```js
-import Video from '@features/docs/components/mdx/Video.astro';
+import Video from '@shared/components/mdx/Video.astro';
 
 <Video src="/horizontal_video.mp4" />
 ```
@@ -57,7 +57,7 @@ Use `Youtube` to embed a video hosted on YouTube. The `title` property is requir
 <Youtube src="https://youtu.be/wL8DVHuWI7Y" title="YouTube example" />
 
 ```js
-import Youtube from '@features/docs/components/mdx/Youtube.astro';
+import Youtube from '@shared/components/mdx/Youtube.astro';
 
 <Youtube 
   src="https://youtu.be/wL8DVHuWI7Y"

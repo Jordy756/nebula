@@ -3,8 +3,8 @@ title: Video
 description: Inserta archivos de video y videos de YouTube en páginas MDX.
 ---
 
-import Video from '@features/docs/components/mdx/Video.astro';
-import Youtube from '@features/docs/components/mdx/Youtube.astro';
+import Video from '@shared/components/mdx/Video.astro';
+import Youtube from '@shared/components/mdx/Youtube.astro';
 
 ## Video local
 
@@ -15,7 +15,7 @@ Usa `Video` para insertar un archivo de video. La propiedad `src` puede apuntar 
 <Video src="/horizontal_video.mp4" />
 
 ```js
-import Video from '@features/docs/components/mdx/Video.astro';
+import Video from '@shared/components/mdx/Video.astro';
 
 <Video src="/horizontal_video.mp4" />
 ```
@@ -57,7 +57,7 @@ Usa `Youtube` para insertar un video alojado en YouTube. La propiedad `title` es
 <Youtube src="https://youtu.be/wL8DVHuWI7Y" title="Ejemplo de YouTube" />
 
 ```js
-import Youtube from '@features/docs/components/mdx/Youtube.astro';
+import Youtube from '@shared/components/mdx/Youtube.astro';
 
 <Youtube
   src="https://youtu.be/wL8DVHuWI7Y"

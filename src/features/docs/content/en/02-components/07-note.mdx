@@ -3,30 +3,30 @@ title: Note
 description: Highlight information with notes that can also contain other MDX blocks.
 ---
 
-import Note from '@features/docs/components/mdx/Note.astro';
-import Img from '@features/docs/components/mdx/Img.astro';
+import Note from '@shared/components/mdx/Note.astro';
+import Img from '@shared/components/mdx/Img.astro';
 
 ## Note component
 
 Use `Note` to highlight information related to the main content. In addition to text, a note can contain other MDX-compatible blocks, such as lists, code, images, and tables.
 
-<Note type="note" title="Note">
+<Note variant="info" title="Note">
   Use this for helpful context, general notes, or additional information.
 </Note>
 
-<Note type="tip" title="Tip">
+<Note variant="tip" title="Tip">
   Use this for tips, tricks, or recommended best practices.
 </Note>
 
-<Note type="important" title="Important">
+<Note variant="important" title="Important">
   Use this for key information that the reader should not overlook.
 </Note>
 
-<Note type="warning" title="Warning">
+<Note variant="warning" title="Warning">
   Use this when the reader should be careful before taking an action.
 </Note>
 
-<Note type="danger" title="Danger">
+<Note variant="danger" title="Danger">
   Use this for critical problems, irreversible actions, or things that should not be done.
 </Note>
 
@@ -75,7 +75,7 @@ Use `Note` to highlight information related to the main content. In addition to 
 Import the component at the beginning of the MDX file and set its type and title. The content between the opening and closing tags can include text and other compatible MDX blocks.
 
 ```js
-import Note from '@features/docs/components/mdx/Note.astro';
+import Note from '@shared/components/mdx/Note.astro';
 
 <Note type="note" title="Note">
   Use this for helpful context, general notes, or additional information.

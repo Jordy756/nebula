@@ -7,14 +7,14 @@ const t = useTranslations(currentLocale);
 ---
 
 <div data-code-block class="group relative overflow-hidden rounded-sm border">
-  <pre class="scrollbar-thin overflow-x-auto p-4 leading-relaxed" {...Astro.props}><slot /></pre>
+  <pre class="scrollbar-thin overflow-x-auto bg-surface p-4 leading-relaxed"><slot /></pre>
   <button
     data-copy-code
     aria-label={t('code.copy')}
     class="absolute top-5 right-4 flex opacity-0 transition-opacity max-lg:opacity-100 lg:group-hover:opacity-100 lg:focus:opacity-100"
   >
     <ClipboardIcon class="text-neutral-500 transition-[color] hover:text-foreground" />
-    <ClipboardIcon type="success" class="absolute inset-0 text-green-600 opacity-0 transition-opacity" />
+    <ClipboardIcon variant="success" class="absolute inset-0 text-green-600 opacity-0 transition-opacity" />
   </button>
 </div>
 
@@ -26,7 +26,7 @@ const t = useTranslations(currentLocale);
     if (!button) return;
 
     const pre = button.closest<HTMLPreElement>('[data-code-block]')?.querySelector('pre');
-    const clipboardSuccess = button.querySelector<HTMLElement>('[data-type="success"]');
+    const clipboardSuccess = button.querySelector<HTMLElement>('[data-variant="success"]');
 
     if (!pre || !clipboardSuccess) return;
 

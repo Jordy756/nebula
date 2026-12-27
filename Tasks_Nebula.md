@@ -7,9 +7,9 @@
 - [ ] Hacer el responsive.
   - [ ] Ajustar el home.
   - [ ] Ajustar el Footer.
+  - [ ] Sidebar.
 - [ ] Logo para modo oscuro y claro.
 - [x] Microinteracciones.
 - [ ] Sidebar.
-- [ ] Mejorar UI Pre.
 - [ ] Hacer componente para files.
 - [ ] Hacer componentes para tabs.

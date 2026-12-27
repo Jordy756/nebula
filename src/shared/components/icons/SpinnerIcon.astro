@@ -1,12 +1,16 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-interface Props extends HTMLAttributes<'svg'> {}
+interface Props extends HTMLAttributes<'svg'> {
+  width?: number;
+  height?: number;
+  class?: string;
+}
 
-const { ...props } = Astro.props;
+const { width = 24, height = 24, class: className, ...props } = Astro.props;
 ---
 
-<svg viewBox="0 0 24 24" {...props} aria-hidden="true">
+<svg width={width} height={height} viewBox="0 0 24 24" class={className} aria-hidden="true" {...props}>
   <g>
     <rect width="2" height="5" x="11" y="1" fill="currentColor" opacity=".14"></rect>
     <rect width="2" height="5" x="11" y="1" fill="currentColor" opacity=".29" transform="rotate(30 12 12)"></rect>
