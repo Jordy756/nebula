@@ -27,15 +27,13 @@ Write an unordered Markdown list inside the component. Nest items to create fold
 import FileTree from '@shared/components/mdx/FileTree.astro';
 
 <FileTree>
-
-- astro.config.mjs
-- package.json
-- src
-  - components
-    - Header.astro
-    - Title.astro
-  - pages/
-
+  - astro.config.mjs
+  - package.json
+  - src
+    - components
+      - Header.astro
+      - Title.astro
+    - pages/
 </FileTree>
 ```
 
@@ -52,12 +50,10 @@ Wrap a name in bold to highlight an important file or folder.
 
 ```mdx
 <FileTree>
-
-- src
-  - components
-    - **Header.astro**
-    - Title.astro
-
+  - src
+    - components
+      - **Header.astro**
+      - Title.astro
 </FileTree>
 ```
 
@@ -74,12 +70,10 @@ Add text after the name to show a short comment.
 
 ```mdx
 <FileTree>
-
-- astro.config.mjs an **important** file
-- package.json
-- src
-  - pages/ route files live here
-
+  - astro.config.mjs an **important** file
+  - package.json
+  - src
+    - pages/ route files live here
 </FileTree>
 ```
 
@@ -96,12 +90,10 @@ Use `...` or `…` when a folder contains more files that you do not need to lis
 
 ```mdx
 <FileTree>
-
-- src
-  - components
-    - Header.astro
-    - …
-
+  - src
+    - components
+      - Header.astro
+      - …
 </FileTree>
 ```
 

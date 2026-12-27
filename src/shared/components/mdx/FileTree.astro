@@ -78,7 +78,7 @@ const tree = nodes ?? parse((await Astro.slots.render('default')).match(/<ul\b[^
 
 <ul
   class:list={[
-    'grid grid-cols-[max-content] gap-2 rounded-sm whitespace-nowrap',
+    'grid grid-cols-[1fr] gap-2 rounded-sm font-normal whitespace-nowrap',
     'not-in-[ul]:scrollbar-thin not-in-[ul]:overflow-x-auto not-in-[ul]:border not-in-[ul]:bg-surface not-in-[ul]:p-4 in-[ul]:pl-8',
   ]}
 >
@@ -94,7 +94,7 @@ const tree = nodes ?? parse((await Astro.slots.render('default')).match(/<ul\b[^
           ]}
         >
           <summary class="flex items-center gap-2 transition-[margin]">
-            <div class="relative shrink-0">
+            <div class="relative">
               <FolderIcon data-folder="closed" class="shrink-0 transition-opacity" />
               <FolderIcon
                 variant="open"

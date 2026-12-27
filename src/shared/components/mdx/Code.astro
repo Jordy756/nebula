@@ -39,7 +39,7 @@ const activePanelClasses = hasTabs ? ['*:data-code-block:hidden', ...PANEL_CLASS
     <>
       <ul class="flex scrollbar-thin overflow-x-auto border-b bg-surface">
         {tabs.map((tab, index) => (
-          <li class="relative flex font-medium whitespace-nowrap text-foreground/60 transition-[color] hover:text-foreground/80">
+          <li class="relative flex font-normal whitespace-nowrap text-foreground/60 transition-[color] hover:text-foreground/80">
             <input type="radio" id={`${group}-${index}`} name={group} checked={index === 0} class="peer sr-only" />
             <label
               for={`${group}-${index}`}
@@ -60,7 +60,7 @@ const activePanelClasses = hasTabs ? ['*:data-code-block:hidden', ...PANEL_CLASS
     </>
   ) : (
     <>
-      {filename && <div class="border-b bg-surface px-4 py-2 font-medium">{filename}</div>}
+      {filename && <div class="border-b bg-surface px-4 py-2 font-normal">{filename}</div>}
       <slot />
     </>
   )}

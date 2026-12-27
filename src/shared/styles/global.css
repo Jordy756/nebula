@@ -214,6 +214,11 @@
     }
   }
 
+  code {
+    font-family: var(--font-sans);
+    /*font-weight: var(--font-weight-normal);*/
+  }
+
   *,
   ::after,
   ::before,
@@ -227,22 +232,6 @@
   .markdown-body {
     & > :is(h1, h2, h3, h4, h5, h6) {
       margin-top: --spacing(8);
-    }
-
-    & :not(pre) > code {
-      border-radius: var(--radius-sm);
-      background-color: var(--color-foreground);
-      padding-inline: --spacing(1);
-      padding-block: --spacing(0.5);
-      font-family: var(--font-mono);
-      font-size: var(--text-sm);
-      font-weight: var(--font-weight-medium);
-      color: var(--color-background);
-    }
-
-    & pre > code {
-      font-family: var(--font-sans);
-      font-weight: var(--font-weight-normal);
     }
   }
 

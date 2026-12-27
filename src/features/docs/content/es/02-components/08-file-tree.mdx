@@ -27,15 +27,13 @@ Escribe una lista Markdown desordenada dentro del componente. Anida elementos pa
 import FileTree from '@shared/components/mdx/FileTree.astro';
 
 <FileTree>
-
-- astro.config.mjs
-- package.json
-- src
-  - components
-    - Header.astro
-    - Title.astro
-  - pages/
-
+  - astro.config.mjs
+  - package.json
+  - src
+    - components
+      - Header.astro
+      - Title.astro
+    - pages/
 </FileTree>
 ```
 
@@ -52,12 +50,10 @@ Envuelve un nombre en negrita para resaltar un archivo o carpeta importante.
 
 ```mdx
 <FileTree>
-
-- src
-  - components
-    - **Header.astro**
-    - Title.astro
-
+  - src
+    - components
+      - **Header.astro**
+      - Title.astro
 </FileTree>
 ```
 
@@ -74,12 +70,10 @@ Agrega texto después del nombre para mostrar un comentario corto.
 
 ```mdx
 <FileTree>
-
-- astro.config.mjs un archivo **importante**
-- package.json
-- src
-  - pages/ aquí viven las rutas
-
+  - astro.config.mjs un archivo **importante**
+  - package.json
+  - src
+    - pages/ aquí viven las rutas
 </FileTree>
 ```
 
@@ -96,12 +90,10 @@ Usa `...` o `…` cuando una carpeta contiene más archivos que no necesitas lis
 
 ```mdx
 <FileTree>
-
-- src
-  - components
-    - Header.astro
-    - …
-
+  - src
+    - components
+      - Header.astro
+      - …
 </FileTree>
 ```
 
