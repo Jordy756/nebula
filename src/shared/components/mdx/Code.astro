@@ -29,7 +29,12 @@ if (hasTabs && tabs.length > PANEL_CLASSES.length) {
 const activePanelClasses = hasTabs ? ['*:data-code-block:hidden', ...PANEL_CLASSES.slice(0, tabs.length)] : undefined;
 ---
 
-<div class:list={['grid w-full overflow-hidden rounded-sm border *:data-code-block:border-0', activePanelClasses]}>
+<div
+  class:list={[
+    'grid w-full overflow-hidden rounded-sm border *:data-code-block:rounded-none *:data-code-block:border-0',
+    activePanelClasses,
+  ]}
+>
   {hasTabs ? (
     <>
       <ul class="flex scrollbar-thin overflow-x-auto border-b bg-surface">
