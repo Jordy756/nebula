@@ -1,0 +1,25 @@
+---
+interface Props {
+  steps: string[];
+  heading?: 'h3' | 'h4';
+}
+
+const { steps, heading = 'h3' } = Astro.props;
+const Heading = heading;
+---
+
+<ol class="flex flex-col gap-4 pl-12 [counter-reset:step]">
+  {steps.map((step, index) => (
+    <li
+      class:list={[
+        'relative flex flex-col gap-4',
+        '[counter-increment:step] before:absolute before:-left-12 before:grid before:size-8 before:place-items-center before:rounded-full before:border before:bg-surface before:font-semibold before:content-[counter(step)]',
+        heading === 'h3' ? 'before:top-0.5' : 'before:top-0',
+        'after:absolute after:top-12 after:-left-8 after:h-[calc(100%-48px)] after:w-px after:bg-line',
+      ]}
+    >
+      <Heading>{step}</Heading>
+      <slot name={`step-${index + 1}`} />
+    </li>
+  ))}
+</ol>

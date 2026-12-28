@@ -1,0 +1,33 @@
+---
+title: Steps
+description: Muestra pasos numerados con contenido personalizado dentro de cada paso.
+---
+
+import Steps from '@shared/components/mdx/Steps.astro';
+import Note from '@shared/components/mdx/Note.astro';
+
+## Componente Steps
+
+Usa `Steps` para mostrar una secuencia de acciones. Cada elemento de la lista se convierte en un paso numerado y puedes colocar cualquier contenido MDX dentro.
+
+<Steps heading="h4" steps={['Instala las dependencias', 'Inicia el servidor de desarrollo', 'Abre el proyecto']}>
+  <Fragment slot="step-1">
+    Ejecuta el comando de instalación en tu proyecto.
+
+    ```bash
+    pnpm install
+    ```
+  </Fragment>
+
+  <Fragment slot="step-2">
+    Levanta Astro en modo desarrollo.
+
+    ```bash
+    pnpm dev
+    ```
+  </Fragment>
+
+  <Fragment slot="step-3">
+    Visita [http://localhost:4321](http://localhost:4321) en tu navegador.
+  </Fragment>
+</Steps>
