@@ -4,7 +4,6 @@ interface Props {
     slug: string;
     text: string;
     depth: number;
-    index: number;
     x: number;
     prevX: number;
     hasTransition: boolean;
@@ -12,7 +11,7 @@ interface Props {
 }
 
 const { link } = Astro.props;
-const { slug, text, depth, index, x, prevX, hasTransition } = link;
+const { slug, text, depth, x, prevX, hasTransition } = link;
 ---
 
 <li class="relative flex py-1.5 text-sm first:pt-0">
@@ -24,11 +23,11 @@ const { slug, text, depth, index, x, prevX, hasTransition } = link;
     ]}
     data-toc-link
     data-heading-slug={slug}
-    data-toc-index={index}
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"
       class="absolute inset-s-0 -top-1.5 -z-1 h-full overflow-visible rtl:-scale-x-100"
+      aria-hidden="true"
     >
       {hasTransition ? (
         <>
@@ -38,40 +37,104 @@ const { slug, text, depth, index, x, prevX, hasTransition } = link;
             fill="none"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="stroke-line transition-[stroke] group-data-[active=true]:stroke-primary"
+            class="stroke-line"
           />
-          <line
-            x1={x}
-            y1="12"
-            x2={x}
-            y2="100%"
-            stroke-width="1"
-            class="stroke-line transition-[stroke] group-data-[active=true]:stroke-primary"
-          />
+          <line x1={x} y1="12" x2={x} y2="100%" stroke-width="1" class="stroke-line" />
         </>
       ) : (
-        <line
-          x1={x}
-          y1="0"
-          x2={x}
-          y2="100%"
-          stroke-width="1"
-          class="stroke-line transition-[stroke] group-data-[active=true]:stroke-primary"
-        />
+        <line x1={x} y1="0" x2={x} y2="100%" stroke-width="1" class="stroke-line" />
       )}
-      <circle
-        cx={prevX}
-        cy="0"
-        r="2"
-        class="fill-primary opacity-0 transition-opacity group-data-[active-edge=top]:opacity-100"
-      ></circle>
+    </svg>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      class="toc-active-line absolute inset-s-0 -top-1.5 -z-1 h-full overflow-visible [clip-path:inset(-3px_-3px_100%_-3px)] group-data-[active=true]:[clip-path:inset(-3px)] rtl:-scale-x-100"
+      aria-hidden="true"
+    >
+      {hasTransition ? (
+        <>
+          <path
+            d={`M ${prevX} 0 C ${prevX} 8 ${x} 4 ${x} 12`}
+            stroke-width="1"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="stroke-primary"
+          />
+          <line x1={x} y1="12" x2={x} y2="100%" stroke-width="1" class="stroke-primary" />
+        </>
+      ) : (
+        <line x1={x} y1="0" x2={x} y2="100%" stroke-width="1" class="stroke-primary" />
+      )}
+      <circle cx={prevX} cy="0" r="2" class="fill-primary opacity-0 group-data-[active-edge=top]:opacity-100"></circle>
       <circle
         cx={x}
         cy="100%"
         r="2"
-        class="fill-primary opacity-0 transition-opacity group-data-[active-edge=bottom]:opacity-100"
+        class="fill-primary opacity-0 group-data-[active-edge=bottom]:opacity-100"
       ></circle>
     </svg>
     {text}
   </a>
 </li>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    a[data-motion] .toc-active-line {
+      animation-duration: 300ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+
+    a[data-motion='enter-down'] .toc-active-line {
+      animation-name: reveal-down;
+    }
+
+    a[data-motion='enter-up'] .toc-active-line {
+      animation-name: reveal-up;
+    }
+
+    a[data-motion='exit-down'] .toc-active-line {
+      animation-name: hide-down;
+    }
+
+    a[data-motion='exit-up'] .toc-active-line {
+      animation-name: hide-up;
+    }
+
+    @keyframes reveal-down {
+      from {
+        clip-path: inset(-3px -3px 100% -3px);
+      }
+      to {
+        clip-path: inset(-3px);
+      }
+    }
+
+    @keyframes reveal-up {
+      from {
+        clip-path: inset(100% -3px -3px -3px);
+      }
+      to {
+        clip-path: inset(-3px);
+      }
+    }
+
+    @keyframes hide-down {
+      from {
+        clip-path: inset(-3px);
+      }
+      to {
+        clip-path: inset(100% -3px -3px -3px);
+      }
+    }
+
+    @keyframes hide-up {
+      from {
+        clip-path: inset(-3px);
+      }
+      to {
+        clip-path: inset(-3px -3px 100% -3px);
+      }
+    }
+  }
+</style>

@@ -21,7 +21,7 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
   const x = getLineX(depth);
   const prevX = getLineX(prevDepth);
 
-  return { slug, text, depth, index, x, prevX, hasTransition };
+  return { slug, text, depth, x, prevX, hasTransition };
 });
 ---
 

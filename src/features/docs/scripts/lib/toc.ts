@@ -12,8 +12,12 @@ const initTocObserver = () => {
   const visibleSlugs = new Set<string>();
   let lastScrollY = window.scrollY;
 
-  const setLinkActive = (link: HTMLAnchorElement, isActive: boolean) =>
+  const setLinkActive = (link: HTMLAnchorElement, isActive: boolean, scrollingDown: boolean) => {
+    if ((link.getAttribute('data-active') === 'true') === isActive) return;
+
+    link.setAttribute('data-motion', `${isActive ? 'enter' : 'exit'}-${scrollingDown ? 'down' : 'up'}`);
     isActive ? link.setAttribute('data-active', 'true') : link.removeAttribute('data-active');
+  };
 
   const findSlugAboveViewport = () => {
     let closestSlug = '';
@@ -46,7 +50,7 @@ const initTocObserver = () => {
 
     for (const { slug, link } of tocLinks) {
       const isActive = visibleSlugs.has(slug) || slug === fallbackSlug;
-      setLinkActive(link, isActive);
+      setLinkActive(link, isActive, scrollingDown);
 
       slug === edgeSlug
         ? link.setAttribute('data-active-edge', scrollingDown ? 'bottom' : 'top')
@@ -77,4 +81,3 @@ const initTocObserver = () => {
 };
 
 initTocObserver();
-// document.addEventListener('astro:page-load', initTocObserver);
