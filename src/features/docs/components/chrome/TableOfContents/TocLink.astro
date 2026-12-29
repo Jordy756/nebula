@@ -1,5 +1,6 @@
 ---
 interface Props {
+  overlay?: boolean;
   link: {
     slug: string;
     text: string;
@@ -10,7 +11,7 @@ interface Props {
   };
 }
 
-const { link } = Astro.props;
+const { link, overlay = false } = Astro.props;
 const { slug, text, depth, x, prevX, hasTransition } = link;
 ---
 
@@ -18,10 +19,14 @@ const { slug, text, depth, x, prevX, hasTransition } = link;
   <a
     href={`#${slug}`}
     class:list={[
-      'group text-neutral-600 transition-[color,opacity] hover:opacity-75 data-[active=true]:text-primary dark:text-neutral-400',
+      overlay
+        ? 'group text-transparent'
+        : 'group text-neutral-600 transition-[color,opacity] hover:opacity-75 data-[active=true]:text-primary dark:text-neutral-400',
       depth === 2 ? 'ms-5' : 'ms-8',
     ]}
-    data-toc-link
+    tabindex={overlay ? -1 : undefined}
+    data-toc-link={!overlay ? true : undefined}
+    data-toc-marker={overlay ? slug : undefined}
     data-heading-slug={slug}
   >
     <svg
@@ -37,104 +42,44 @@ const { slug, text, depth, x, prevX, hasTransition } = link;
             fill="none"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="stroke-line"
+            class:list={[overlay ? 'stroke-primary' : 'stroke-line']}
           />
-          <line x1={x} y1="12" x2={x} y2="100%" stroke-width="1" class="stroke-line" />
-        </>
-      ) : (
-        <line x1={x} y1="0" x2={x} y2="100%" stroke-width="1" class="stroke-line" />
-      )}
-    </svg>
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      class="toc-active-line absolute inset-s-0 -top-1.5 -z-1 h-full overflow-visible [clip-path:inset(-3px_-3px_100%_-3px)] group-data-[active=true]:[clip-path:inset(-3px)] rtl:-scale-x-100"
-      aria-hidden="true"
-    >
-      {hasTransition ? (
-        <>
-          <path
-            d={`M ${prevX} 0 C ${prevX} 8 ${x} 4 ${x} 12`}
+          <line
+            x1={x}
+            y1="12"
+            x2={x}
+            y2="100%"
             stroke-width="1"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="stroke-primary"
+            class:list={[overlay ? 'stroke-primary' : 'stroke-line']}
           />
-          <line x1={x} y1="12" x2={x} y2="100%" stroke-width="1" class="stroke-primary" />
         </>
       ) : (
-        <line x1={x} y1="0" x2={x} y2="100%" stroke-width="1" class="stroke-primary" />
+        <line
+          x1={x}
+          y1="0"
+          x2={x}
+          y2="100%"
+          stroke-width="1"
+          class:list={[overlay ? 'stroke-primary' : 'stroke-line']}
+        />
       )}
-      <circle cx={prevX} cy="0" r="2" class="fill-primary opacity-0 group-data-[active-edge=top]:opacity-100"></circle>
-      <circle
-        cx={x}
-        cy="100%"
-        r="2"
-        class="fill-primary opacity-0 group-data-[active-edge=bottom]:opacity-100"
-      ></circle>
+      {overlay && (
+        <circle
+          cx={prevX}
+          cy="0"
+          r="2"
+          class="fill-primary opacity-0 group-data-[active-edge=top]:opacity-100"
+        ></circle>
+      )}
+      {overlay && (
+        <circle
+          cx={x}
+          cy="100%"
+          r="2"
+          class="fill-primary opacity-0 group-data-[active-edge=bottom]:opacity-100"
+        ></circle>
+      )}
     </svg>
     {text}
   </a>
 </li>
-
-<style>
-  @media (prefers-reduced-motion: no-preference) {
-    a[data-motion] .toc-active-line {
-      animation-duration: 300ms;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-    }
-
-    a[data-motion='enter-down'] .toc-active-line {
-      animation-name: reveal-down;
-    }
-
-    a[data-motion='enter-up'] .toc-active-line {
-      animation-name: reveal-up;
-    }
-
-    a[data-motion='exit-down'] .toc-active-line {
-      animation-name: hide-down;
-    }
-
-    a[data-motion='exit-up'] .toc-active-line {
-      animation-name: hide-up;
-    }
-
-    @keyframes reveal-down {
-      from {
-        clip-path: inset(-3px -3px 100% -3px);
-      }
-      to {
-        clip-path: inset(-3px);
-      }
-    }
-
-    @keyframes reveal-up {
-      from {
-        clip-path: inset(100% -3px -3px -3px);
-      }
-      to {
-        clip-path: inset(-3px);
-      }
-    }
-
-    @keyframes hide-down {
-      from {
-        clip-path: inset(-3px);
-      }
-      to {
-        clip-path: inset(100% -3px -3px -3px);
-      }
-    }
-
-    @keyframes hide-up {
-      from {
-        clip-path: inset(-3px);
-      }
-      to {
-        clip-path: inset(-3px -3px 100% -3px);
-      }
-    }
-  }
-</style>

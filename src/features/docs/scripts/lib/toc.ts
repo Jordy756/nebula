@@ -12,12 +12,7 @@ const initTocObserver = () => {
   const visibleSlugs = new Set<string>();
   let lastScrollY = window.scrollY;
 
-  const setLinkActive = (link: HTMLAnchorElement, isActive: boolean, scrollingDown: boolean) => {
-    if ((link.getAttribute('data-active') === 'true') === isActive) return;
-
-    link.setAttribute('data-motion', `${isActive ? 'enter' : 'exit'}-${scrollingDown ? 'down' : 'up'}`);
-    isActive ? link.setAttribute('data-active', 'true') : link.removeAttribute('data-active');
-  };
+  const roots = document.querySelectorAll<HTMLElement>('[data-toc-root]');
 
   const findSlugAboveViewport = () => {
     let closestSlug = '';
@@ -50,11 +45,24 @@ const initTocObserver = () => {
 
     for (const { slug, link } of tocLinks) {
       const isActive = visibleSlugs.has(slug) || slug === fallbackSlug;
-      setLinkActive(link, isActive, scrollingDown);
+      isActive ? link.setAttribute('data-active', 'true') : link.removeAttribute('data-active');
+    }
 
-      slug === edgeSlug
-        ? link.setAttribute('data-active-edge', scrollingDown ? 'bottom' : 'top')
-        : link.removeAttribute('data-active-edge');
+    for (const root of roots) {
+      const overlay = root.querySelector<HTMLElement>('[data-toc-overlay]');
+      const active = root.querySelectorAll<HTMLAnchorElement>('[data-toc-link][data-active="true"]');
+      const first = active[0]?.closest<HTMLElement>('li');
+      const last = active[active.length - 1]?.closest<HTMLElement>('li');
+      if (!overlay || !first || !last || !root.getClientRects().length) continue;
+
+      overlay.style.setProperty('--toc-top', `${first.offsetTop - 9}px`);
+      overlay.style.setProperty('--toc-bottom', `${last.offsetTop + last.offsetHeight - 3}px`);
+
+      for (const marker of overlay.querySelectorAll<HTMLElement>('[data-toc-marker]')) {
+        marker.dataset.tocMarker === edgeSlug
+          ? marker.setAttribute('data-active-edge', scrollingDown ? 'bottom' : 'top')
+          : marker.removeAttribute('data-active-edge');
+      }
     }
   };
 
@@ -76,6 +84,10 @@ const initTocObserver = () => {
     tocLinks.push({ slug, link, section });
     observer.observe(section);
   }
+
+  const resizeObserver = new ResizeObserver(updateActiveLinks);
+  for (const root of roots) resizeObserver.observe(root);
+  document.getElementById('toc-popover')?.addEventListener('toggle', updateActiveLinks);
 
   if (!tocLinks.length) observer.disconnect();
 };

@@ -47,22 +47,44 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
         class="ml-auto shrink-0 -rotate-90 transition-[rotate] xl:hidden [aside:has(#toc-popover:popover-open)_&]:rotate-0"
       />
     </button>
-    <ul class="relative hidden flex-col xl:flex">
-      {links.map((link) => (
-        <TocLink link={link} />
-      ))}
-    </ul>
+    <div data-toc-root class="relative hidden w-full xl:block">
+      <ul class="relative flex flex-col">
+        {links.map((link) => (
+          <TocLink link={link} />
+        ))}
+      </ul>
+      <ul
+        aria-hidden="true"
+        data-toc-overlay
+        class="pointer-events-none absolute inset-0 flex flex-col [clip-path:inset(var(--toc-top,0px)_-4px_calc(100%_-_var(--toc-bottom,0px))_-4px)] motion-safe:transition-[clip-path] motion-safe:duration-300 motion-safe:ease-linear"
+      >
+        {links.map((link) => (
+          <TocLink link={link} overlay />
+        ))}
+      </ul>
+    </div>
   </nav>
   <div
     id="toc-popover"
     class="inset-auto mt-2 max-h-[60vh] w-[calc(min(65ch,100%)-32px)] overflow-x-hidden rounded-sm border bg-surface p-4 transition-[clip-path,overlay,display] transition-discrete [clip-path:inset(0_0_100%_0)] position-area-bottom open:[clip-path:inset(0_0_0_0)] starting:open:[clip-path:inset(0_0_100%_0)]"
     popover
   >
-    <ul class="relative flex flex-col">
-      {links.map((link) => (
-        <TocLink link={link} />
-      ))}
-    </ul>
+    <div data-toc-root class="relative">
+      <ul class="relative flex flex-col">
+        {links.map((link) => (
+          <TocLink link={link} />
+        ))}
+      </ul>
+      <ul
+        aria-hidden="true"
+        data-toc-overlay
+        class="pointer-events-none absolute inset-0 flex flex-col [clip-path:inset(var(--toc-top,0px)_-4px_calc(100%_-_var(--toc-bottom,0px))_-4px)] motion-safe:transition-[clip-path] motion-safe:duration-300 motion-safe:ease-linear"
+      >
+        {links.map((link) => (
+          <TocLink link={link} overlay />
+        ))}
+      </ul>
+    </div>
   </div>
 </aside>
 
