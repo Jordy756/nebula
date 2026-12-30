@@ -15,10 +15,10 @@ const { link } = Astro.props;
 const { slug, text, depth, index, x, prevX, hasTransition } = link;
 ---
 
-<li class="relative flex py-1.5 text-sm first:pt-0" style={`--toc-trigger: --toc-${index}`}>
+<li class:list={['flex text-sm', depth === 2 ? 'gap-2' : 'gap-4']} style={`--toc-trigger: --toc-${index}`}>
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    class="pointer-events-none absolute inset-s-0 -top-1.5 -z-1 h-full w-6 overflow-visible rtl:-scale-x-100"
+    class="w-5 shrink-0 overflow-visible contain-[size] rtl:-scale-x-100"
     aria-hidden="true"
   >
     {['stroke-line', 'stroke-primary'].map((stroke, index) => (
@@ -45,10 +45,7 @@ const { slug, text, depth, index, x, prevX, hasTransition } = link;
   </svg>
   <a
     href={`#${slug}`}
-    class:list={[
-      'toc-label text-neutral-600 transition-opacity hover:opacity-75 dark:text-neutral-400',
-      depth === 2 ? 'ms-5' : 'ms-8',
-    ]}
+    class:list={['toc-label flex-1 py-1.5 text-neutral-600 transition-opacity hover:opacity-75 dark:text-neutral-400']}
   >
     {text}
   </a>
