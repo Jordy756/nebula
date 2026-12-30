@@ -28,44 +28,50 @@ const { slug, text, depth, index, x, prevX, hasTransition } = link;
     tabindex={overlay ? -1 : undefined}
     style={`--toc-trigger: --toc-${index}`}
   >
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
+    <span
       class:list={[
-        'absolute inset-s-0 -top-1.5 -z-1 h-full overflow-visible rtl:-scale-x-100',
-        overlay && 'toc-active-line',
+        'pointer-events-none absolute inset-s-0 -top-1.5 -z-1 h-full w-6 rtl:-scale-x-100',
+        overlay && 'toc-line-enter',
       ]}
       aria-hidden="true"
     >
-      {hasTransition ? (
-        <>
-          <path
-            d={`M ${prevX} 0 C ${prevX} 8 ${x} 4 ${x} 12`}
-            stroke-width="1"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class:list={[overlay ? 'stroke-primary' : 'stroke-line']}
-          />
-          <line
-            x1={x}
-            y1="12"
-            x2={x}
-            y2="100%"
-            stroke-width="1"
-            class:list={[overlay ? 'stroke-primary' : 'stroke-line']}
-          />
-        </>
-      ) : (
-        <line
-          x1={x}
-          y1="0"
-          x2={x}
-          y2="100%"
-          stroke-width="1"
-          class:list={[overlay ? 'stroke-primary' : 'stroke-line']}
-        />
-      )}
-    </svg>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class:list={['h-full w-full overflow-visible', overlay && 'toc-line-exit']}
+      >
+        <g class:list={[overlay && 'toc-line-shape']}>
+          {hasTransition ? (
+            <>
+              <path
+                d={`M ${prevX} 0 C ${prevX} 8 ${x} 4 ${x} 12`}
+                stroke-width="1"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class:list={[overlay ? 'stroke-primary' : 'stroke-line']}
+              />
+              <line
+                x1={x}
+                y1="12"
+                x2={x}
+                y2="100%"
+                stroke-width="1"
+                class:list={[overlay ? 'stroke-primary' : 'stroke-line']}
+              />
+            </>
+          ) : (
+            <line
+              x1={x}
+              y1="0"
+              x2={x}
+              y2="100%"
+              stroke-width="1"
+              class:list={[overlay ? 'stroke-primary' : 'stroke-line']}
+            />
+          )}
+        </g>
+      </svg>
+    </span>
     {text}
   </a>
 </li>
@@ -76,9 +82,26 @@ const { slug, text, depth, index, x, prevX, hasTransition } = link;
     animation-trigger: var(--toc-trigger) play-forwards play-backwards;
   }
 
-  .toc-active-line {
-    animation: toc-line-active 300ms linear both;
-    animation-trigger: var(--toc-trigger) play-forwards play-backwards;
+  .toc-line-enter {
+    animation: toc-line-enter-down 300ms linear both;
+    animation-trigger: var(--toc-trigger) replay none;
+  }
+
+  .toc-line-exit {
+    animation: toc-line-exit-down 300ms linear both;
+    animation-trigger: var(--toc-trigger) reset play-forwards;
+  }
+
+  @container toc-scroll scroll-state(scrolled: block-start) {
+    .toc-line-enter {
+      transform: scaleY(-1);
+    }
+
+    .toc-line-shape {
+      transform: scaleY(-1);
+      transform-box: view-box;
+      transform-origin: center;
+    }
   }
 
   @keyframes toc-label-active {
@@ -87,7 +110,7 @@ const { slug, text, depth, index, x, prevX, hasTransition } = link;
     }
   }
 
-  @keyframes toc-line-active {
+  @keyframes toc-line-enter-down {
     from {
       clip-path: inset(-3px -3px 100% -3px);
     }
@@ -96,10 +119,12 @@ const { slug, text, depth, index, x, prevX, hasTransition } = link;
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .toc-label,
-    .toc-active-line {
-      animation-duration: 1ms;
+  @keyframes toc-line-exit-down {
+    from {
+      clip-path: inset(-3px);
+    }
+    to {
+      clip-path: inset(100% -3px -3px -3px);
     }
   }
 </style>
