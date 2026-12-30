@@ -62,11 +62,6 @@ const triggerStyles = links
           <TocLink link={link} />
         ))}
       </ul>
-      <ul aria-hidden="true" class="pointer-events-none absolute inset-0 flex flex-col">
-        {links.map((link) => (
-          <TocLink link={link} overlay />
-        ))}
-      </ul>
     </div>
   </nav>
   <div
@@ -78,11 +73,6 @@ const triggerStyles = links
       <ul class="relative flex flex-col">
         {links.map((link) => (
           <TocLink link={link} />
-        ))}
-      </ul>
-      <ul aria-hidden="true" class="pointer-events-none absolute inset-0 flex flex-col">
-        {links.map((link) => (
-          <TocLink link={link} overlay />
         ))}
       </ul>
     </div>
