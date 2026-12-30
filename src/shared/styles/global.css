@@ -48,12 +48,14 @@
     0% {
       background-color: var(--color-foreground);
     }
+
     50% {
       width: 50vw;
       height: 50vw;
       scale: 10;
       opacity: 1;
     }
+
     100% {
       background-color: var(--color-foreground);
       width: 50vw;
@@ -129,36 +131,6 @@
     font-family: var(--font-sans);
     font-weight: var(--font-weight-semibold);
     text-wrap: balance;
-  }
-
-  h1 {
-    font-size: var(--text-5xl);
-    line-height: var(--text-5xl--line-height);
-  }
-
-  h2 {
-    font-size: var(--text-4xl);
-    line-height: var(--text-4xl--line-height);
-  }
-
-  h3 {
-    font-size: var(--text-3xl);
-    line-height: var(--text-3xl--line-height);
-  }
-
-  h4 {
-    font-size: var(--text-2xl);
-    line-height: var(--text-2xl--line-height);
-  }
-
-  h5 {
-    font-size: var(--text-xl);
-    line-height: var(--text-xl--line-height);
-  }
-
-  h6 {
-    font-size: var(--text-lg);
-    line-height: var(--text-lg--line-height);
   }
 
   :is(button, a) {

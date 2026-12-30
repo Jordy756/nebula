@@ -5,7 +5,6 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import pagefind from 'astro-pagefind';
 import { defineConfig, fontProviders } from 'astro/config';
-import { sectionizeMdx } from './src/shared/markdown/sectionize.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -30,7 +29,7 @@ export default defineConfig({
       wrap: false,
     },
     processor: satteri({
-      hastPlugins: [(context) => (context.sourceFormat === 'mdx' ? satteriHeadingIdsPlugin() : null), sectionizeMdx],
+      hastPlugins: [satteriHeadingIdsPlugin()],
       features: {
         gfm: true,
         frontmatter: true,
