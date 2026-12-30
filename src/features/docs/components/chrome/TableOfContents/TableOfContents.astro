@@ -21,9 +21,18 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
   const x = getLineX(depth);
   const prevX = getLineX(prevDepth);
 
-  return { slug, text, depth, x, prevX, hasTransition };
+  return { slug, text, depth, index, x, prevX, hasTransition };
 });
+
+const triggerStyles = links
+  .map(({ slug, index }) => {
+    const escapedSlug = Array.from(slug, (character) => `\\${character.codePointAt(0)?.toString(16)} `).join('');
+    return `#doc-article [id="${escapedSlug}"] { timeline-trigger-name: --toc-${index}; timeline-trigger-source: view(); }`;
+  })
+  .join('\n');
 ---
+
+<style is:inline set:html={triggerStyles} />
 
 <aside
   data-pagefind-ignore
@@ -53,11 +62,7 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
           <TocLink link={link} />
         ))}
       </ul>
-      <ul
-        aria-hidden="true"
-        data-toc-overlay
-        class="pointer-events-none absolute inset-0 flex flex-col [clip-path:inset(var(--toc-top,0px)_-4px_calc(100%_-_var(--toc-bottom,0px))_-4px)] motion-safe:transition-[clip-path] motion-safe:duration-300 motion-safe:ease-linear"
-      >
+      <ul aria-hidden="true" class="pointer-events-none absolute inset-0 flex flex-col">
         {links.map((link) => (
           <TocLink link={link} overlay />
         ))}
@@ -75,11 +80,7 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
           <TocLink link={link} />
         ))}
       </ul>
-      <ul
-        aria-hidden="true"
-        data-toc-overlay
-        class="pointer-events-none absolute inset-0 flex flex-col [clip-path:inset(var(--toc-top,0px)_-4px_calc(100%_-_var(--toc-bottom,0px))_-4px)] motion-safe:transition-[clip-path] motion-safe:duration-300 motion-safe:ease-linear"
-      >
+      <ul aria-hidden="true" class="pointer-events-none absolute inset-0 flex flex-col">
         {links.map((link) => (
           <TocLink link={link} overlay />
         ))}
@@ -87,5 +88,3 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
     </div>
   </div>
 </aside>
-
-<script src="../../../scripts/lib/toc.ts"></script>
