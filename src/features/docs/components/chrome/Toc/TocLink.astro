@@ -16,62 +16,57 @@ const { link, overlay = false } = Astro.props;
 const { slug, text, depth, index, x, prevX, hasTransition } = link;
 ---
 
-<li class="relative flex py-1.5 text-sm first:pt-0">
+<li class="relative flex py-1.5 text-sm first:pt-0" style={`--toc-trigger: --toc-${index}`}>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    class:list={[
+      'pointer-events-none absolute inset-s-0 -top-1.5 -z-1 h-full w-6 overflow-visible rtl:-scale-x-100',
+      overlay && 'toc-line-enter',
+    ]}
+    aria-hidden="true"
+  >
+    <g class:list={[overlay && 'toc-line-exit']}>
+      {hasTransition ? (
+        <>
+          <path
+            d={`M ${prevX} 0 C ${prevX} 8 ${x} 4 ${x} 12`}
+            stroke-width="1"
+            fill="none"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class:list={[overlay ? 'stroke-primary' : 'stroke-line']}
+          />
+          <line
+            x1={x}
+            y1="12"
+            x2={x}
+            y2="100%"
+            stroke-width="1"
+            class:list={[overlay ? 'stroke-primary' : 'stroke-line']}
+          />
+        </>
+      ) : (
+        <line
+          x1={x}
+          y1="0"
+          x2={x}
+          y2="100%"
+          stroke-width="1"
+          class:list={[overlay ? 'stroke-primary' : 'stroke-line']}
+        />
+      )}
+    </g>
+  </svg>
   <a
     href={`#${slug}`}
     class:list={[
       overlay
-        ? 'group text-transparent'
-        : 'toc-label group text-neutral-600 transition-opacity hover:opacity-75 dark:text-neutral-400',
+        ? 'text-transparent'
+        : 'toc-label text-neutral-600 transition-opacity hover:opacity-75 dark:text-neutral-400',
       depth === 2 ? 'ms-5' : 'ms-8',
     ]}
     tabindex={overlay ? -1 : undefined}
-    style={`--toc-trigger: --toc-${index}`}
   >
-    <span
-      class:list={[
-        'pointer-events-none absolute inset-s-0 -top-1.5 -z-1 h-full w-6 rtl:-scale-x-100',
-        overlay && 'toc-line-enter',
-      ]}
-      aria-hidden="true"
-    >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        class:list={['h-full w-full overflow-visible', overlay && 'toc-line-exit']}
-      >
-        <g>
-          {hasTransition ? (
-            <>
-              <path
-                d={`M ${prevX} 0 C ${prevX} 8 ${x} 4 ${x} 12`}
-                stroke-width="1"
-                fill="none"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class:list={[overlay ? 'stroke-primary' : 'stroke-line']}
-              />
-              <line
-                x1={x}
-                y1="12"
-                x2={x}
-                y2="100%"
-                stroke-width="1"
-                class:list={[overlay ? 'stroke-primary' : 'stroke-line']}
-              />
-            </>
-          ) : (
-            <line
-              x1={x}
-              y1="0"
-              x2={x}
-              y2="100%"
-              stroke-width="1"
-              class:list={[overlay ? 'stroke-primary' : 'stroke-line']}
-            />
-          )}
-        </g>
-      </svg>
-    </span>
     {text}
   </a>
 </li>

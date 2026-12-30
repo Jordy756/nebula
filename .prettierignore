@@ -15,6 +15,7 @@ skills-lock.json
 
 # Common environment and coverage artifacts
 coverage/
+public/
 .env
 .env.*
 
