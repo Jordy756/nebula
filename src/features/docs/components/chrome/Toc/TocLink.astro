@@ -39,7 +39,7 @@ const { slug, text, depth, index, x, prevX, hasTransition } = link;
         xmlns="http://www.w3.org/2000/svg"
         class:list={['h-full w-full overflow-visible', overlay && 'toc-line-exit']}
       >
-        <g class:list={[overlay && 'toc-line-shape']}>
+        <g>
           {hasTransition ? (
             <>
               <path
@@ -83,6 +83,8 @@ const { slug, text, depth, index, x, prevX, hasTransition } = link;
   }
 
   .toc-line-enter {
+    --toc-enter-hidden: inset(-3px -3px 100% -3px);
+    --toc-exit-hidden: inset(100% -3px -3px -3px);
     animation: toc-line-enter-down 300ms linear both;
     animation-trigger: var(--toc-trigger) replay none;
   }
@@ -94,13 +96,8 @@ const { slug, text, depth, index, x, prevX, hasTransition } = link;
 
   @container toc-scroll scroll-state(scrolled: block-start) {
     .toc-line-enter {
-      transform: scaleY(-1);
-    }
-
-    .toc-line-shape {
-      transform: scaleY(-1);
-      transform-box: view-box;
-      transform-origin: center;
+      --toc-enter-hidden: inset(100% -3px -3px -3px);
+      --toc-exit-hidden: inset(-3px -3px 100% -3px);
     }
   }
 
@@ -112,7 +109,7 @@ const { slug, text, depth, index, x, prevX, hasTransition } = link;
 
   @keyframes toc-line-enter-down {
     from {
-      clip-path: inset(-3px -3px 100% -3px);
+      clip-path: var(--toc-enter-hidden);
     }
     to {
       clip-path: inset(-3px);
@@ -124,7 +121,7 @@ const { slug, text, depth, index, x, prevX, hasTransition } = link;
       clip-path: inset(-3px);
     }
     to {
-      clip-path: inset(100% -3px -3px -3px);
+      clip-path: var(--toc-exit-hidden);
     }
   }
 </style>
