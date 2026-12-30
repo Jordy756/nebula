@@ -12,6 +12,8 @@ import OrderedList from '@shared/components/mdx/OrderedList.astro';
 import Pre from '@shared/components/mdx/Pre.astro';
 import InlineCode from '@shared/components/mdx/InlineCode.astro';
 import Strong from '@shared/components/mdx/Strong.astro';
+import Heading2 from '@shared/components/mdx/Heading2.astro';
+import Heading3 from '@shared/components/mdx/Heading3.astro';
 import Table from '@shared/components/mdx/Table.astro';
 import TableBody from '@shared/components/mdx/TableBody.astro';
 import TableData from '@shared/components/mdx/TableData.astro';
@@ -62,6 +64,8 @@ const next = nextPost
     <Content
       components={{
         a: Link,
+        h2: Heading2,
+        h3: Heading3,
         ul: UnorderedList,
         ol: OrderedList,
         li: ListItem,

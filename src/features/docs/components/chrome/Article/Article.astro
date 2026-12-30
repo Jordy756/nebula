@@ -27,7 +27,7 @@ const t = useTranslations(currentLocale);
       {description}
     </p>
   </header>
-  <div class="flex flex-1 flex-col gap-4 [&>:is(h1,h2,h3,h4,h5,h6)]:mt-8">
+  <div class="flex flex-1 flex-col gap-4 [&_section[data-mdx-section]]:flex [&_section[data-mdx-section]]:flex-col [&_section[data-mdx-section]]:gap-4 [&_section[data-mdx-section]>:is(h2,h3,h4,h5,h6)]:mt-8 [&>:is(h1,h2,h3,h4,h5,h6)]:mt-8">
     <slot />
   </div>
   <footer class="mt-12 flex flex-col gap-4 sm:flex-row">

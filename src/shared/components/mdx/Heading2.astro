@@ -1,0 +1,7 @@
+---
+const { id, 'data-section-heading': sectionHeading, ...rest } = Astro.props;
+---
+
+<h2 id={sectionHeading ? undefined : id} {...rest}>
+  <slot />
+</h2>
