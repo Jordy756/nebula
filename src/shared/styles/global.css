@@ -102,11 +102,11 @@
     backdrop-filter: blur(var(--blur-xs));
     opacity: 0;
     background-color: color-mix(in oklab, var(--color-black) 10%, transparent);
+    will-change: opacity;
     transition-property: opacity, overlay, display;
     transition-duration: 300ms;
     transition-timing-function: var(--ease-in-out);
     transition-behavior: allow-discrete;
-    will-change: opacity;
   }
 
   &:where([open], :popover-open, :open)::backdrop {
