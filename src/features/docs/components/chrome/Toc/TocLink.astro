@@ -1,0 +1,102 @@
+---
+interface Props {
+  link: {
+    slug: string;
+    text: string;
+    depth: number;
+    index: number;
+    x: number;
+    prevX: number;
+    hasTransition: boolean;
+  };
+}
+
+const { link } = Astro.props;
+const { slug, text, depth, index, x, prevX, hasTransition } = link;
+---
+
+<li class:list={['flex text-sm', depth === 2 ? 'gap-2' : 'gap-4']} style={`--toc-trigger: --toc-${index}`}>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    class="w-5 shrink-0 overflow-visible contain-[size] rtl:-scale-x-100"
+    aria-hidden="true"
+  >
+    {['stroke-line', 'stroke-primary'].map((stroke, index) => (
+      <g class:list={[index === 1 && 'toc-line-enter']}>
+        <g class:list={[index === 1 && 'toc-line-exit']}>
+          {hasTransition ? (
+            <>
+              <path
+                d={`M ${prevX} 0 C ${prevX} 8 ${x} 4 ${x} 12`}
+                stroke-width="1"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class={stroke}
+              />
+              <line x1={x} y1="12" x2={x} y2="100%" stroke-width="1" class={stroke} />
+            </>
+          ) : (
+            <line x1={x} y1="0" x2={x} y2="100%" stroke-width="1" class={stroke} />
+          )}
+        </g>
+      </g>
+    ))}
+  </svg>
+  <a
+    href={`#${slug}`}
+    class:list={['toc-label flex-1 py-1.5 text-neutral-600 transition-opacity hover:opacity-75 dark:text-neutral-400']}
+  >
+    {text}
+  </a>
+</li>
+
+<style>
+  .toc-label {
+    animation: toc-label-active 300ms linear both;
+    animation-trigger: var(--toc-trigger) play-forwards play-backwards;
+  }
+
+  .toc-line-enter {
+    --toc-enter-hidden: inset(-3px -3px 100% -3px);
+    --toc-exit-hidden: inset(100% -3px -3px -3px);
+    animation: toc-line-enter-down 300ms linear both;
+    animation-trigger: var(--toc-trigger) replay none;
+  }
+
+  .toc-line-exit {
+    animation: toc-line-exit-down 300ms linear 300ms both;
+    animation-trigger: var(--toc-trigger) reset play-forwards;
+  }
+
+  @container toc-scroll scroll-state(scrolled: block-start) {
+    .toc-line-enter {
+      --toc-enter-hidden: inset(100% -3px -3px -3px);
+      --toc-exit-hidden: inset(-3px -3px 100% -3px);
+    }
+  }
+
+  @keyframes toc-label-active {
+    to {
+      color: var(--color-primary);
+    }
+  }
+
+  @keyframes toc-line-enter-down {
+    from {
+      clip-path: var(--toc-enter-hidden) view-box;
+    }
+    to {
+      clip-path: inset(-3px) view-box;
+    }
+  }
+
+  @keyframes toc-line-exit-down {
+    from {
+      clip-path: inset(-3px) view-box;
+    }
+    to {
+      clip-path: var(--toc-exit-hidden) view-box;
+    }
+  }
+</style>

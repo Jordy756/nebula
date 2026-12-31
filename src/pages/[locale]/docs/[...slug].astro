@@ -1,16 +1,22 @@
 ---
 import Article from '@features/docs/components/chrome/Article/Article.astro';
-import TableOfContents from '@features/docs/components/chrome/TableOfContents/TableOfContents.astro';
+import Toc from '@features/docs/components/chrome/Toc/Toc.astro';
+import DocsLayout from '@features/docs/layouts/DocsLayout.astro';
 import Blockquote from '@shared/components/mdx/Blockquote.astro';
 import Deleted from '@shared/components/mdx/Deleted.astro';
 import Emphasis from '@shared/components/mdx/Emphasis.astro';
+import Heading2 from '@shared/components/mdx/Heading2.astro';
+import Heading3 from '@shared/components/mdx/Heading3.astro';
+import Heading4 from '@shared/components/mdx/Heading4.astro';
+import Heading5 from '@shared/components/mdx/Heading5.astro';
+import Heading6 from '@shared/components/mdx/Heading6.astro';
 import HorizontalRule from '@shared/components/mdx/HorizontalRule.astro';
 import Img from '@shared/components/mdx/Img.astro';
+import InlineCode from '@shared/components/mdx/InlineCode.astro';
 import Link from '@shared/components/mdx/Link.astro';
 import ListItem from '@shared/components/mdx/ListItem.astro';
 import OrderedList from '@shared/components/mdx/OrderedList.astro';
 import Pre from '@shared/components/mdx/Pre.astro';
-import InlineCode from '@shared/components/mdx/InlineCode.astro';
 import Strong from '@shared/components/mdx/Strong.astro';
 import Table from '@shared/components/mdx/Table.astro';
 import TableBody from '@shared/components/mdx/TableBody.astro';
@@ -19,7 +25,6 @@ import TableHead from '@shared/components/mdx/TableHead.astro';
 import TableHeader from '@shared/components/mdx/TableHeader.astro';
 import TableRow from '@shared/components/mdx/TableRow.astro';
 import UnorderedList from '@shared/components/mdx/UnorderedList.astro';
-import DocsLayout from '@features/docs/layouts/DocsLayout.astro';
 import { getCurrentLocale } from '@shared/i18n/utils.ts';
 import { getCollection, render } from 'astro:content';
 
@@ -65,6 +70,11 @@ const nextData = next
     <Content
       components={{
         a: Link,
+        h2: Heading2,
+        h3: Heading3,
+        h4: Heading4,
+        h5: Heading5,
+        h6: Heading6,
         ul: UnorderedList,
         ol: OrderedList,
         li: ListItem,
@@ -85,5 +95,5 @@ const nextData = next
       }}
     />
   </Article>
-  {headings.length > 0 && <TableOfContents slot="toc" headings={headings} />}
+  {headings.length > 0 && <Toc slot="toc" headings={headings} />}
 </DocsLayout>

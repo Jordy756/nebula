@@ -18,7 +18,7 @@ const Heading = heading;
         'after:absolute after:top-12 after:-left-8 after:h-[calc(100%-48px)] after:w-px after:bg-line',
       ]}
     >
-      <Heading>{step}</Heading>
+      <Heading class={heading === 'h3' ? 'text-3xl' : 'text-2xl'}>{step}</Heading>
       <slot name={`step-${index + 1}`} />
     </li>
   ))}

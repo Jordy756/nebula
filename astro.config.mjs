@@ -1,5 +1,5 @@
 // @ts-check
-import { satteri } from '@astrojs/markdown-satteri';
+import { satteri, satteriHeadingIdsPlugin } from '@astrojs/markdown-satteri';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
@@ -29,6 +29,7 @@ export default defineConfig({
       wrap: false,
     },
     processor: satteri({
+      hastPlugins: [satteriHeadingIdsPlugin()],
       features: {
         gfm: true,
         frontmatter: true,

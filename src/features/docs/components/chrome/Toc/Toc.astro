@@ -3,6 +3,7 @@ import TocIcon from '@features/docs/components/icons/TocIcon.astro';
 import ChevronIcon from '@shared/components/icons/ChevronIcon.astro';
 import { getCurrentLocale, useTranslations } from '@shared/i18n/utils.ts';
 import type { MarkdownHeading } from 'astro';
+import ScrollTocList from './ScrollTocList.astro';
 import TocLink from './TocLink.astro';
 
 interface Props {
@@ -21,9 +22,20 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
   const x = getLineX(depth);
   const prevX = getLineX(prevDepth);
 
-  return { slug, text, depth, x, prevX, hasTransition };
+  return { slug, text, depth, index, x, prevX, hasTransition };
 });
+
+const triggerStyles = links
+  .map(({ slug, index }) => {
+    const escapedSlug = Array.from(slug, (character) => `\\${character.codePointAt(0)?.toString(16)} `).join('');
+    return `#doc-article [id="${escapedSlug}"] { timeline-trigger-name: --toc-${index}; timeline-trigger-source: view(); }`;
+  })
+  .join('\n');
+
+const useScrollToc = false;
 ---
+
+<style is:inline set:html={triggerStyles} />
 
 <aside
   data-pagefind-ignore
@@ -48,20 +60,15 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
       />
     </button>
     <div data-toc-root class="relative hidden w-full xl:block">
-      <ul class="relative flex flex-col">
-        {links.map((link) => (
-          <TocLink link={link} />
-        ))}
-      </ul>
-      <ul
-        aria-hidden="true"
-        data-toc-overlay
-        class="pointer-events-none absolute inset-0 flex flex-col [clip-path:inset(var(--toc-top,0px)_-4px_calc(100%_-_var(--toc-bottom,0px))_-4px)] motion-safe:transition-[clip-path] motion-safe:duration-300 motion-safe:ease-linear"
-      >
-        {links.map((link) => (
-          <TocLink link={link} overlay />
-        ))}
-      </ul>
+      {useScrollToc ? (
+        <ScrollTocList links={links} />
+      ) : (
+        <ul class="relative flex flex-col">
+          {links.map((link) => (
+            <TocLink link={link} />
+          ))}
+        </ul>
+      )}
     </div>
   </nav>
   <div
@@ -70,22 +77,15 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
     popover
   >
     <div data-toc-root class="relative">
-      <ul class="relative flex flex-col">
-        {links.map((link) => (
-          <TocLink link={link} />
-        ))}
-      </ul>
-      <ul
-        aria-hidden="true"
-        data-toc-overlay
-        class="pointer-events-none absolute inset-0 flex flex-col [clip-path:inset(var(--toc-top,0px)_-4px_calc(100%_-_var(--toc-bottom,0px))_-4px)] motion-safe:transition-[clip-path] motion-safe:duration-300 motion-safe:ease-linear"
-      >
-        {links.map((link) => (
-          <TocLink link={link} overlay />
-        ))}
-      </ul>
+      {useScrollToc ? (
+        <ScrollTocList links={links} />
+      ) : (
+        <ul class="relative flex flex-col">
+          {links.map((link) => (
+            <TocLink link={link} />
+          ))}
+        </ul>
+      )}
     </div>
   </div>
 </aside>
-
-<script src="../../../scripts/lib/toc.ts"></script>

@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'h2'> {
+  id: string;
+}
+
+const { id, ...rest } = Astro.props;
+---
+
+<h3 id={id} {...rest} class="mt-8 text-3xl">
+  <slot />
+</h3>

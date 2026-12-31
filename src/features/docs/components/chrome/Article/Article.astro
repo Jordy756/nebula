@@ -22,12 +22,14 @@ const t = useTranslations(currentLocale);
 
 <article id="doc-article" data-pagefind-body class="flex w-full max-w-[65ch] flex-col gap-4 px-4 py-12">
   <header class="flex flex-col gap-4 border-b">
-    <h1 data-pagefind-meta="title">{title}</h1>
+    <h1 data-pagefind-meta="title" class="text-5xl">
+      {title}
+    </h1>
     <p data-pagefind-meta="description" class="mb-12">
       {description}
     </p>
   </header>
-  <div class="flex flex-1 flex-col gap-4 [&>:is(h1,h2,h3,h4,h5,h6)]:mt-8">
+  <div class="flex flex-1 flex-col gap-4">
     <slot />
   </div>
   <footer class="mt-12 flex flex-col gap-4 sm:flex-row">
