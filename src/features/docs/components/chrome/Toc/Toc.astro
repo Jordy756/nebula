@@ -47,8 +47,13 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
         class="ml-auto shrink-0 -rotate-90 transition-[rotate] xl:hidden [aside:has(#toc-popover:popover-open)_&]:rotate-0"
       />
     </button>
-    <div data-toc-root class="relative hidden w-full xl:block">
-      <ul aria-hidden="true" class="toc-scroll-overlay pointer-events-none absolute inset-0 flex flex-col">
+    <div data-toc-root class="hidden w-full grid-cols-1 grid-rows-1 xl:grid">
+      <ul class="col-start-1 row-start-1 flex flex-col">
+        {links.map((link) => (
+          <TocLink link={link} />
+        ))}
+      </ul>
+      <ul aria-hidden="true" class="toc-scroll-overlay pointer-events-none col-start-1 row-start-1 flex flex-col">
         {links.map((link) => (
           <TocLink link={link} active />
         ))}
@@ -60,8 +65,13 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
     class="inset-auto mt-2 max-h-[60vh] w-[calc(min(65ch,100%)-32px)] overflow-x-hidden rounded-sm border bg-surface p-4 transition-[clip-path,overlay,display] transition-discrete [clip-path:inset(0_0_100%_0)] position-area-bottom open:[clip-path:inset(0_0_0_0)] starting:open:[clip-path:inset(0_0_100%_0)]"
     popover
   >
-    <div data-toc-root class="relative">
-      <ul aria-hidden="true" class="toc-scroll-overlay pointer-events-none absolute inset-0 flex flex-col">
+    <div data-toc-root class="grid grid-cols-1 grid-rows-1">
+      <ul class="col-start-1 row-start-1 flex flex-col">
+        {links.map((link) => (
+          <TocLink link={link} />
+        ))}
+      </ul>
+      <ul aria-hidden="true" class="toc-scroll-overlay pointer-events-none col-start-1 row-start-1 flex flex-col">
         {links.map((link) => (
           <TocLink link={link} active />
         ))}
@@ -71,17 +81,16 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
 </aside>
 
 <style>
-  .toc-scroll-overlay {
-    display: none;
+  @supports (animation-timeline: scroll(root block)) {
+    .toc-scroll-overlay {
+      animation: toc-scroll-reveal auto linear both;
+      animation-timeline: scroll(root block);
+    }
   }
 
-  @supports (animation-timeline: scroll(root block)) {
-    @media (prefers-reduced-motion: no-preference) {
-      .toc-scroll-overlay {
-        display: flex;
-        animation: toc-scroll-reveal linear both;
-        animation-timeline: scroll(root block);
-      }
+  @supports not (animation-timeline: scroll(root block)) {
+    .toc-scroll-overlay {
+      display: none;
     }
   }
 
