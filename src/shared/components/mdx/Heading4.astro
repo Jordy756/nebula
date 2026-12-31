@@ -8,6 +8,6 @@ interface Props extends HTMLAttributes<'h2'> {
 const { id, ...rest } = Astro.props;
 ---
 
-<h4 id={id} {...rest} class="mt-8 text-4xl">
+<h4 id={id} {...rest} class="mt-8 text-2xl">
   <slot />
 </h4>

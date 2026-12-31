@@ -1,0 +1,55 @@
+---
+import ScrollTocLink from './ScrollTocLink.astro';
+
+interface Props {
+  links: {
+    slug: string;
+    text: string;
+    depth: number;
+    index: number;
+    x: number;
+    prevX: number;
+    hasTransition: boolean;
+  }[];
+}
+
+const { links } = Astro.props;
+---
+
+<div class="relative">
+  <ul class="flex flex-col">
+    {links.map((link) => (
+      <ScrollTocLink link={link} />
+    ))}
+  </ul>
+  <ul aria-hidden="true" class="toc-scroll-overlay pointer-events-none absolute inset-0 flex flex-col">
+    {links.map((link) => (
+      <ScrollTocLink link={link} active />
+    ))}
+  </ul>
+</div>
+
+<style>
+  .toc-scroll-overlay {
+    display: none;
+  }
+
+  @supports (animation-timeline: scroll(root block)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .toc-scroll-overlay {
+        display: flex;
+        animation: toc-scroll-reveal linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+
+  @keyframes toc-scroll-reveal {
+    from {
+      clip-path: inset(0 -3px 100% -3px);
+    }
+    to {
+      clip-path: inset(0 -3px 0 -3px);
+    }
+  }
+</style>

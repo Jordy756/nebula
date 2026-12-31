@@ -3,6 +3,7 @@ import TocIcon from '@features/docs/components/icons/TocIcon.astro';
 import ChevronIcon from '@shared/components/icons/ChevronIcon.astro';
 import { getCurrentLocale, useTranslations } from '@shared/i18n/utils.ts';
 import type { MarkdownHeading } from 'astro';
+import ScrollTocList from './ScrollTocList.astro';
 import TocLink from './TocLink.astro';
 
 interface Props {
@@ -30,6 +31,8 @@ const triggerStyles = links
     return `#doc-article [id="${escapedSlug}"] { timeline-trigger-name: --toc-${index}; timeline-trigger-source: view(); }`;
   })
   .join('\n');
+
+const useScrollToc = true;
 ---
 
 <style is:inline set:html={triggerStyles} />
@@ -57,11 +60,15 @@ const triggerStyles = links
       />
     </button>
     <div data-toc-root class="relative hidden w-full xl:block">
-      <ul class="relative flex flex-col">
-        {links.map((link) => (
-          <TocLink link={link} />
-        ))}
-      </ul>
+      {useScrollToc ? (
+        <ScrollTocList links={links} />
+      ) : (
+        <ul class="relative flex flex-col">
+          {links.map((link) => (
+            <TocLink link={link} />
+          ))}
+        </ul>
+      )}
     </div>
   </nav>
   <div
@@ -70,11 +77,15 @@ const triggerStyles = links
     popover
   >
     <div data-toc-root class="relative">
-      <ul class="relative flex flex-col">
-        {links.map((link) => (
-          <TocLink link={link} />
-        ))}
-      </ul>
+      {useScrollToc ? (
+        <ScrollTocList links={links} />
+      ) : (
+        <ul class="relative flex flex-col">
+          {links.map((link) => (
+            <TocLink link={link} />
+          ))}
+        </ul>
+      )}
     </div>
   </div>
 </aside>
