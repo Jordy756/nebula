@@ -3,7 +3,6 @@ import TocIcon from '@features/docs/components/icons/TocIcon.astro';
 import ChevronIcon from '@shared/components/icons/ChevronIcon.astro';
 import { getCurrentLocale, useTranslations } from '@shared/i18n/utils.ts';
 import type { MarkdownHeading } from 'astro';
-import ScrollTocList from './ScrollTocList.astro';
 import TocLink from './TocLink.astro';
 
 interface Props {
@@ -24,18 +23,7 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
 
   return { slug, text, depth, index, x, prevX, hasTransition };
 });
-
-const triggerStyles = links
-  .map(({ slug, index }) => {
-    const escapedSlug = Array.from(slug, (character) => `\\${character.codePointAt(0)?.toString(16)} `).join('');
-    return `#doc-article [id="${escapedSlug}"] { timeline-trigger-name: --toc-${index}; timeline-trigger-source: view(); }`;
-  })
-  .join('\n');
-
-const useScrollToc = false;
 ---
-
-<style is:inline set:html={triggerStyles} />
 
 <aside
   data-pagefind-ignore
@@ -60,15 +48,11 @@ const useScrollToc = false;
       />
     </button>
     <div data-toc-root class="relative hidden w-full xl:block">
-      {useScrollToc ? (
-        <ScrollTocList links={links} />
-      ) : (
-        <ul class="relative flex flex-col">
-          {links.map((link) => (
-            <TocLink link={link} />
-          ))}
-        </ul>
-      )}
+      <ul aria-hidden="true" class="toc-scroll-overlay pointer-events-none absolute inset-0 flex flex-col">
+        {links.map((link) => (
+          <TocLink link={link} active />
+        ))}
+      </ul>
     </div>
   </nav>
   <div
@@ -77,15 +61,36 @@ const useScrollToc = false;
     popover
   >
     <div data-toc-root class="relative">
-      {useScrollToc ? (
-        <ScrollTocList links={links} />
-      ) : (
-        <ul class="relative flex flex-col">
-          {links.map((link) => (
-            <TocLink link={link} />
-          ))}
-        </ul>
-      )}
+      <ul aria-hidden="true" class="toc-scroll-overlay pointer-events-none absolute inset-0 flex flex-col">
+        {links.map((link) => (
+          <TocLink link={link} active />
+        ))}
+      </ul>
     </div>
   </div>
 </aside>
+
+<style>
+  .toc-scroll-overlay {
+    display: none;
+  }
+
+  @supports (animation-timeline: scroll(root block)) {
+    @media (prefers-reduced-motion: no-preference) {
+      .toc-scroll-overlay {
+        display: flex;
+        animation: toc-scroll-reveal linear both;
+        animation-timeline: scroll(root block);
+      }
+    }
+  }
+
+  @keyframes toc-scroll-reveal {
+    from {
+      clip-path: inset(0 -3px 100% -3px);
+    }
+    to {
+      clip-path: inset(0 -3px 0 -3px);
+    }
+  }
+</style>
