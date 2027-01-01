@@ -35,12 +35,12 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
 >
   <nav class="mx-auto flex w-[min(65ch,100%)] flex-col gap-2 p-4 max-xl:items-start lg:p-4 lg:pl-0 xl:py-0">
     <button class="flex w-full items-center gap-2 xl:pointer-events-none" popovertarget="toc-popover">
-      <TocIcon class="shrink-0" />
+      <TocIcon />
       <h3 class="text-base font-semibold">{t('docs.toc.title')}</h3>
       <ChevronIcon
         width={20}
         height={20}
-        class="ml-auto shrink-0 -rotate-90 transition-[rotate] xl:hidden [aside:has(#toc-popover:popover-open)_&]:rotate-0"
+        class="ml-auto -rotate-90 transition-[rotate] xl:hidden [aside:has(#toc-popover:popover-open)_&]:rotate-0"
       />
     </button>
     <div class="relative hidden w-full xl:block">

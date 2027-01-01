@@ -22,7 +22,7 @@ const VARIANT_CLASSES: Record<NoteVariant, string> = {
 
 <aside class:list={['flex flex-col gap-1 rounded-sm border-l-4 p-4', VARIANT_CLASSES[variant], className]}>
   <header class="flex items-center gap-2">
-    <CalloutIcon variant={variant} class="shrink-0" />
+    <CalloutIcon variant={variant} />
     <h3 class="text-lg">{title}</h3>
   </header>
   <div class="flex flex-col gap-4 text-foreground">

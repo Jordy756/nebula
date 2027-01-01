@@ -17,11 +17,7 @@ const { slug, text, depth, x, prevX, hasTransition } = link;
 ---
 
 <li class:list={['flex text-sm', depth === 2 ? 'gap-2' : 'gap-4']}>
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    class="w-5 shrink-0 overflow-visible contain-[size] rtl:-scale-x-100"
-    aria-hidden="true"
-  >
+  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 shrink-0 overflow-visible contain-[size]" aria-hidden="true">
     {hasTransition ? (
       <>
         <path
@@ -48,10 +44,7 @@ const { slug, text, depth, x, prevX, hasTransition } = link;
   {active ? (
     <span class="flex-1 py-1.5 text-primary">{text}</span>
   ) : (
-    <a
-      href={`#${slug}`}
-      class="flex-1 py-1.5 text-neutral-600 transition-opacity hover:opacity-75 dark:text-neutral-400"
-    >
+    <a href={`#${slug}`} class="flex-1 py-1.5 text-muted transition-opacity hover:opacity-75">
       {text}
     </a>
   )}

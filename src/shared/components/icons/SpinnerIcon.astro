@@ -10,7 +10,14 @@ interface Props extends HTMLAttributes<'svg'> {
 const { width = 24, height = 24, class: className, ...props } = Astro.props;
 ---
 
-<svg width={width} height={height} viewBox="0 0 24 24" class={className} aria-hidden="true" {...props}>
+<svg
+  width={width}
+  height={height}
+  viewBox="0 0 24 24"
+  class:list={['shrink-0', className]}
+  aria-hidden="true"
+  {...props}
+>
   <g>
     <rect width="2" height="5" x="11" y="1" fill="currentColor" opacity=".14"></rect>
     <rect width="2" height="5" x="11" y="1" fill="currentColor" opacity=".29" transform="rotate(30 12 12)"></rect>

@@ -9,7 +9,5 @@
   - [ ] Ajustar el Footer.
   - [ ] Sidebar.
 - [ ] Logo para modo oscuro y claro.
-- [x] Microinteracciones.
 - [ ] Sidebar.
-- [ ] Hacer componente para files.
-- [ ] Hacer componentes para tabs.
+- [ ] Search Modal.

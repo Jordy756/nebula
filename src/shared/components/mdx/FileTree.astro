@@ -95,23 +95,23 @@ const tree = nodes ?? parse((await Astro.slots.render('default')).match(/<ul\b[^
         >
           <summary class="flex items-center gap-2 transition-[margin]">
             <div class="relative">
-              <FolderIcon data-folder="closed" class="shrink-0 transition-opacity" />
+              <FolderIcon data-folder="closed" class="transition-opacity" />
               <FolderIcon
                 variant="open"
                 data-folder="open"
-                class="absolute top-0 left-0 shrink-0 opacity-0 transition-opacity"
+                class="absolute top-0 left-0 opacity-0 transition-opacity"
               />
             </div>
             <span class="mr-4" set:html={node.name} />
-            {node.comment && <span class="ml-auto text-neutral-600 dark:text-neutral-400" set:html={node.comment} />}
+            {node.comment && <span class="ml-auto text-muted" set:html={node.comment} />}
           </summary>
           {node.children.length > 0 && <Astro.self nodes={node.children} />}
         </details>
       ) : (
         <>
-          {!node.placeholder && <FileIcon class="shrink-0" />}
+          {!node.placeholder && <FileIcon />}
           <span class="mr-4" set:html={node.name} />
-          {node.comment && <span class="ml-auto text-neutral-600 dark:text-neutral-400" set:html={node.comment} />}
+          {node.comment && <span class="ml-auto text-muted" set:html={node.comment} />}
         </>
       )}
     </li>

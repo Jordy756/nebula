@@ -10,7 +10,14 @@ interface Props extends HTMLAttributes<'svg'> {
 const { width = 16, height = 16, class: className, ...props } = Astro.props;
 ---
 
-<svg width={width} height={height} viewBox="0 0 24 24" class={className} aria-hidden="true" {...props}>
+<svg
+  width={width}
+  height={height}
+  viewBox="0 0 24 24"
+  class:list={['shrink-0', className]}
+  aria-hidden="true"
+  {...props}
+>
   <path
     fill="none"
     stroke="currentColor"

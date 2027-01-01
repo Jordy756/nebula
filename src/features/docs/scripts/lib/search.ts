@@ -10,7 +10,7 @@ const escape = (s: string | null | undefined): string =>
 
 const renderSub = (sub: PagefindResultData['sub_results'][number]): string => `
   <li class="relative pl-4 before:absolute before:top-0 before:left-0 before:h-[calc(100%+16px)] before:w-px before:bg-neutral-400 after:absolute after:top-1/2 after:left-0 after:h-px after:w-3 after:bg-neutral-400 last:before:h-1/2">
-    <a href="${escape(sub.url)}" class="text-sm text-neutral-600 dark:text-neutral-400">${sub.excerpt}</a>
+    <a href="${escape(sub.url)}" class="text-muted">${sub.excerpt}</a>
   </li>`;
 
 const renderResult = (r: PagefindResultData): string => {
@@ -18,7 +18,7 @@ const renderResult = (r: PagefindResultData): string => {
     ? `<ul class="ml-4 flex flex-col gap-2">${r.sub_results.map(renderSub).join('')}</ul>`
     : '';
 
-  return `<li class="flex flex-col gap-2"><h3 class="text-base font-semibold">${escape(r.meta.title)}</h3>${children}</li>`;
+  return `<li class="flex flex-col gap-2"><h3 class="font-semibold text-xl">${escape(r.meta.title)}</h3>${children}</li>`;
 };
 
 const formatCount = (count: number, locale: string, t: ReturnType<typeof useTranslations>): string => {
@@ -100,4 +100,5 @@ export const setupSearch = async (): Promise<void> => {
   input.addEventListener('input', handleInput, { signal });
 };
 
-document.addEventListener('astro:page-load', setupSearch);
+setupSearch();
+// document.addEventListener('astro:page-load', setupSearch);
