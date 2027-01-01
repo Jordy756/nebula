@@ -1,5 +1,4 @@
 import { getPagefind, setPagefindLanguage, type PagefindResultData } from '@shared/scripts/lib/pagefind.ts';
-import { debounce } from '@shared/scripts/utils/debounce.ts';
 import { useTranslations } from '@shared/i18n/utils.ts';
 
 const escape = (s: string | null | undefined): string =>
@@ -8,17 +7,13 @@ const escape = (s: string | null | undefined): string =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c,
   );
 
-const renderSub = (sub: PagefindResultData['sub_results'][number]): string => `
-  <li class="relative pl-4 before:absolute before:top-0 before:left-0 before:h-[calc(100%+16px)] before:w-px before:bg-neutral-400 after:absolute after:top-1/2 after:left-0 after:h-px after:w-3 after:bg-neutral-400 last:before:h-1/2">
-    <a href="${escape(sub.url)}" class="text-muted">${sub.excerpt}</a>
-  </li>`;
+const renderSub = (sub: PagefindResultData['sub_results'][number]): string =>
+  `<li><a href="${escape(sub.url)}">${sub.excerpt}</a></li>`;
 
 const renderResult = (r: PagefindResultData): string => {
-  const children = r.sub_results.length
-    ? `<ul class="ml-4 flex flex-col gap-2">${r.sub_results.map(renderSub).join('')}</ul>`
-    : '';
+  const children = r.sub_results.length ? `<ul>${r.sub_results.map(renderSub).join('')}</ul>` : '';
 
-  return `<li class="flex flex-col gap-2"><h3 class="font-semibold text-xl">${escape(r.meta.title)}</h3>${children}</li>`;
+  return `<li><h3>${escape(r.meta.title)}</h3>${children}</li>`;
 };
 
 const formatCount = (count: number, locale: string, t: ReturnType<typeof useTranslations>): string => {
@@ -49,17 +44,12 @@ export const setupSearch = async (): Promise<void> => {
   const locale = (document.documentElement.lang || 'en') as Parameters<typeof useTranslations>[0];
   const t = useTranslations(locale);
 
-  const pagefind = await getPagefind();
+  let pagefindPromise: ReturnType<typeof getPagefind> | undefined;
+  let request = 0;
 
-  if (!pagefind) {
-    status.textContent = t('docs.search.unavailable') + '';
-    return;
-  }
-
-  await setPagefindLanguage(locale);
-
-  const render = async (term: string): Promise<void> => {
-    if (signal.aborted) return;
+  const render = async (term: string, current: number): Promise<void> => {
+    const stale = () => signal.aborted || current !== request;
+    if (stale()) return;
 
     if (term === '') {
       list.innerHTML = '';
@@ -71,31 +61,48 @@ export const setupSearch = async (): Promise<void> => {
     spinner.classList.remove('hidden');
 
     try {
-      const search = await pagefind.search(term);
+      pagefindPromise ??= getPagefind().then(async (pagefind) => {
+        if (pagefind) await setPagefindLanguage(locale);
+        return pagefind;
+      });
+      const pagefind = await pagefindPromise;
+      if (!pagefind) throw new Error('Pagefind unavailable');
+      if (stale()) return;
+      const search = await pagefind.debouncedSearch(term, {}, 300);
 
-      if (signal.aborted) return;
+      if (stale() || !search) return;
 
       const data = await Promise.all(search.results.map((r) => r.data()));
       const totalResults = data.reduce((s, r) => s + r.sub_results.length, 0);
 
-      if (signal.aborted) return;
+      if (stale()) return;
 
       status.textContent = formatCount(totalResults, locale, t);
       list.innerHTML = data.map(renderResult).join('');
     } catch (error) {
-      if (signal.aborted) return;
+      if (stale()) return;
+      pagefindPromise = undefined;
       status.textContent = t('docs.search.unavailable') + '';
       list.innerHTML = '';
     } finally {
-      if (signal.aborted) return;
+      if (stale()) return;
 
       status.classList.remove('hidden');
       spinner.classList.add('hidden');
     }
   };
 
-  const debouncedRender = debounce(render, 300);
-  const handleInput = (e: Event) => debouncedRender((e.currentTarget as HTMLInputElement).value.trim());
+  const handleInput = (e: Event) => {
+    const term = (e.currentTarget as HTMLInputElement).value.trim();
+    const current = ++request;
+    if (term) {
+      render(term, current);
+    } else {
+      spinner.classList.add('hidden');
+      status.classList.remove('hidden');
+      render(term, current);
+    }
+  };
 
   input.addEventListener('input', handleInput, { signal });
 };

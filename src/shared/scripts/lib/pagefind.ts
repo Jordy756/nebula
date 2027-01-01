@@ -12,6 +12,11 @@ export interface PagefindSubResult {
 
 export interface PagefindClient {
   search: (term: string) => Promise<{ results: Array<{ data: () => Promise<PagefindResultData> }> }>;
+  debouncedSearch: (
+    term: string,
+    options?: Record<string, unknown>,
+    timeout?: number,
+  ) => Promise<{ results: Array<{ data: () => Promise<PagefindResultData> }> } | null>;
   init: () => Promise<void>;
   destroy: () => Promise<void>;
   options: (options: Record<string, unknown>) => Promise<void>;
@@ -36,6 +41,7 @@ export const getPagefind = async (): Promise<PagefindClient | null> => {
 export const setPagefindLanguage = async (language: string): Promise<void> => {
   const pf = await getPagefind();
   if (!pf) return;
+
   await pf.destroy();
   await pf.options({ language });
   await pf.init();
