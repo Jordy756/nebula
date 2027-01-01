@@ -42,9 +42,10 @@
   --default-transition-duration: 300ms;
   --default-transition-timing-function: var(--ease-in-out);
 
-  --animate-change-theme: changeTheme 600ms linear;
+  --animate-change-theme: change-theme 600ms linear;
+  --animate-toc-progress: toc-scroll-progress 300ms linear both;
 
-  @keyframes changeTheme {
+  @keyframes change-theme {
     0% {
       background-color: var(--color-foreground);
     }
@@ -64,6 +65,45 @@
       opacity: 0;
     }
   }
+
+  @keyframes toc-scroll-progress {
+    from {
+      clip-path: inset(0 -3px 100% -3px);
+    }
+
+    to {
+      clip-path: inset(0 -3px 0 -3px);
+    }
+  }
+}
+
+@utility grid-area-* {
+  grid-area: --value(--grid-area-*, [*]);
+}
+
+@utility position-area-* {
+  position-area: --value(--position-area-*, [*]);
+}
+
+@utility clip-path-inset-* {
+  --clip-inset: --value([*]);
+  clip-path: inset(var(--clip-inset));
+}
+
+@utility timeline-scroll {
+  animation-timeline: scroll();
+}
+
+@utility timeline-scroll-* {
+  animation-timeline: scroll(--value([*]));
+}
+
+@utility timeline-view {
+  animation-timeline: view();
+}
+
+@utility timeline-view-* {
+  animation-timeline: view(--value([*]));
 }
 
 @utility layout-grid {
@@ -89,14 +129,6 @@
     grid-template-areas: 'sidebar main toc';
     gap: 16px;
   }
-}
-
-@utility grid-area-* {
-  grid-area: --value(--grid-area-*, [*]);
-}
-
-@utility position-area-* {
-  position-area: --value(--position-area-*, [*]);
 }
 
 @utility overlay-backdrop {

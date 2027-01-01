@@ -3,22 +3,22 @@ title: Imágenes
 description: Añade imágenes locales o externas a las páginas con el componente MDX Img.
 ---
 
-import Img from '@shared/components/mdx/Img.astro';
+import Image from '@shared/components/mdx/Image.astro';
 
 ## Componente de imagen
 
-Usa el componente `Img` para añadir una imagen a una página MDX. La propiedad `alt` es obligatoria: ofrece una descripción a quienes usan lectores de pantalla y se muestra si la imagen no se carga.
+Usa el componente `Image` para añadir una imagen a una página MDX. La propiedad `alt` es obligatoria: ofrece una descripción a quienes usan lectores de pantalla y se muestra si la imagen no se carga.
 
 ### Imagen local
 
 Guarda la imagen en la carpeta `public/` y usa una ruta que comience con `/`.
 
-<Img src="/logo.png" alt="Logo de Nebula" objectFit="object-contain" />
+<Image src="/logo.png" alt="Logo de Nebula" objectFit="object-contain" />
 
 ```js
-import Img from '@shared/components/mdx/Img.astro';
+import Image from '@shared/components/mdx/Image.astro';
 
-<Img
+<Image
   src="/logo.png"
   alt="Logo de Nebula"
   objectFit="object-contain"
@@ -29,10 +29,10 @@ import Img from '@shared/components/mdx/Img.astro';
 
 Para imágenes alojadas fuera del proyecto, indica la URL completa.
 
-<Img src="https://images.unsplash.com/photo-1638947693941-669835e07b4c?q=80&w=1470&auto=format&fit=crop" alt="Editor de código en una pantalla" />
+<Image src="https://images.unsplash.com/photo-1638947693941-669835e07b4c?q=80&w=1470&auto=format&fit=crop" alt="Editor de código en una pantalla" />
 
 ```js
-<Img
+<Image
   src="https://images.unsplash.com/photo-1638947693941-669835e07b4c?q=80&w=1470&auto=format&fit=crop"
   alt="Editor de código en una pantalla"
 />
@@ -44,18 +44,18 @@ Puedes usar imágenes con diferentes orientaciones. Estos ejemplos muestran imá
 
 ### Horizontal
 
-<Img src="https://images.unsplash.com/photo-1679210208096-4cd1e8a583ea?q=80&w=1632&auto=format&fit=crop" alt="Mesa de trabajo de desarrollo" />
+<Image src="https://images.unsplash.com/photo-1679210208096-4cd1e8a583ea?q=80&w=1632&auto=format&fit=crop" alt="Mesa de trabajo de desarrollo" />
 
 ### Vertical
 
-<Img src="https://images.unsplash.com/photo-1668953296563-2f4e3e043929?q=80&w=880&auto=format&fit=crop" alt="Imagen abstracta cuadrada" orientation="vertical" />
+<Image src="https://images.unsplash.com/photo-1668953296563-2f4e3e043929?q=80&w=880&auto=format&fit=crop" alt="Imagen abstracta cuadrada" orientation="vertical" />
 
 ```js
-<Img
+<Image
   src="https://images.unsplash.com/photo-1679210208096-4cd1e8a583ea?q=80&w=1632&auto=format&fit=crop"
   alt="Mesa de trabajo de desarrollo"
 />
-<Img
+<Image
   src="https://images.unsplash.com/photo-1668953296563-2f4e3e043929?q=80&w=880&auto=format&fit=crop"
   alt="Imagen abstracta cuadrada"
   orientation="vertical"

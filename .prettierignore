@@ -13,9 +13,11 @@ dist/
 skill-lock.json
 skills-lock.json
 
+# Static public assets
+public/
+
 # Common environment and coverage artifacts
 coverage/
-public/
 .env
 .env.*
 

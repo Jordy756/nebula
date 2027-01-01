@@ -4,7 +4,6 @@ import ChevronIcon from '@shared/components/icons/ChevronIcon.astro';
 import { getCurrentLocale, useTranslations } from '@shared/i18n/utils.ts';
 import type { MarkdownHeading } from 'astro';
 import TocLink from './TocLink.astro';
-import { undefined } from 'astro:schema';
 
 interface Props {
   headings: MarkdownHeading[];
@@ -35,11 +34,7 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
   ]}
 >
   <nav class="mx-auto flex w-[min(65ch,100%)] flex-col gap-2 p-4 max-xl:items-start lg:p-4 lg:pl-0 xl:py-0">
-    <div class="flex items-center gap-2 max-xl:hidden">
-      <TocIcon class="shrink-0" />
-      <h3 class="text-base font-semibold">{t('docs.toc.title')}</h3>
-    </div>
-    <button class="flex w-full items-center gap-2 xl:hidden" popovertarget="toc-popover">
+    <button class="flex w-full items-center gap-2 xl:pointer-events-none" popovertarget="toc-popover">
       <TocIcon class="shrink-0" />
       <h3 class="text-base font-semibold">{t('docs.toc.title')}</h3>
       <ChevronIcon
@@ -52,7 +47,10 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
       {Array.from({ length: 2 }).map((_, index) => (
         <ul
           aria-hidden={index !== 0 ? true : null}
-          class:list={['flex flex-col', index !== 0 && 'toc-scroll-overlay pointer-events-none absolute inset-0']}
+          class:list={[
+            'flex flex-col',
+            index !== 0 && 'pointer-events-none absolute inset-0 animate-toc-progress timeline-scroll-[root]',
+          ]}
         >
           {links.map((link) => (
             <TocLink link={link} active={index !== 0} />
@@ -63,14 +61,17 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
   </nav>
   <div
     id="toc-popover"
-    class="inset-auto mt-2 max-h-[60vh] w-[calc(min(65ch,100%)-32px)] overflow-x-hidden rounded-sm border bg-surface p-4 transition-[clip-path,overlay,display] transition-discrete [clip-path:inset(0_0_100%_0)] position-area-bottom open:[clip-path:inset(0_0_0_0)] starting:open:[clip-path:inset(0_0_100%_0)]"
+    class="inset-auto mt-2 max-h-[60vh] w-[calc(min(65ch,100%)-32px)] overflow-x-hidden rounded-sm border bg-surface p-4 transition-[clip-path,overlay,display] transition-discrete clip-path-inset-[0_0_100%_0] position-area-bottom open:clip-path-inset-[0_0_0_0] starting:open:clip-path-inset-[0_0_100%_0]"
     popover
   >
     <div class="relative">
       {Array.from({ length: 2 }).map((_, index) => (
         <ul
           aria-hidden={index !== 0 ? true : null}
-          class:list={['flex flex-col', index !== 0 && 'toc-scroll-overlay pointer-events-none absolute inset-0']}
+          class:list={[
+            'flex flex-col',
+            index !== 0 && 'pointer-events-none absolute inset-0 animate-toc-progress timeline-scroll-[root]',
+          ]}
         >
           {links.map((link) => (
             <TocLink link={link} active={index !== 0} />
@@ -80,26 +81,3 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
     </div>
   </div>
 </aside>
-
-<style>
-  .toc-scroll-overlay {
-    display: none;
-  }
-
-  @supports (animation-timeline: scroll(root block)) {
-    .toc-scroll-overlay {
-      display: flex;
-      animation: toc-scroll-reveal linear both;
-      animation-timeline: scroll(root block);
-    }
-  }
-
-  @keyframes toc-scroll-reveal {
-    from {
-      clip-path: inset(0 -3px 100% -3px);
-    }
-    to {
-      clip-path: inset(0 -3px 0 -3px);
-    }
-  }
-</style>
