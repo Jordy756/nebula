@@ -48,7 +48,7 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
         class="ml-auto shrink-0 -rotate-90 transition-[rotate] xl:hidden [aside:has(#toc-popover:popover-open)_&]:rotate-0"
       />
     </button>
-    <div class="relative">
+    <div class="relative hidden w-full xl:block">
       {Array.from({ length: 2 }).map((_, index) => (
         <ul
           aria-hidden={index !== 0 ? true : null}
@@ -82,16 +82,15 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
 </aside>
 
 <style>
-  @supports (animation-timeline: scroll(root block)) {
-    .toc-scroll-overlay {
-      animation: toc-scroll-reveal auto linear both;
-      animation-timeline: scroll(root block);
-    }
+  .toc-scroll-overlay {
+    display: none;
   }
 
-  @supports not (animation-timeline: scroll(root block)) {
+  @supports (animation-timeline: scroll(root block)) {
     .toc-scroll-overlay {
-      display: none;
+      display: flex;
+      animation: toc-scroll-reveal linear both;
+      animation-timeline: scroll(root block);
     }
   }
 
