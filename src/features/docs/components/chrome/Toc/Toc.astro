@@ -4,6 +4,7 @@ import ChevronIcon from '@shared/components/icons/ChevronIcon.astro';
 import { getCurrentLocale, useTranslations } from '@shared/i18n/utils.ts';
 import type { MarkdownHeading } from 'astro';
 import TocLink from './TocLink.astro';
+import { undefined } from 'astro:schema';
 
 interface Props {
   headings: MarkdownHeading[];
@@ -47,17 +48,17 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
         class="ml-auto shrink-0 -rotate-90 transition-[rotate] xl:hidden [aside:has(#toc-popover:popover-open)_&]:rotate-0"
       />
     </button>
-    <div data-toc-root class="hidden w-full grid-cols-1 grid-rows-1 xl:grid">
-      <ul class="col-start-1 row-start-1 flex flex-col">
-        {links.map((link) => (
-          <TocLink link={link} />
-        ))}
-      </ul>
-      <ul aria-hidden="true" class="toc-scroll-overlay pointer-events-none col-start-1 row-start-1 flex flex-col">
-        {links.map((link) => (
-          <TocLink link={link} active />
-        ))}
-      </ul>
+    <div class="relative">
+      {Array.from({ length: 2 }).map((_, index) => (
+        <ul
+          aria-hidden={index !== 0 ? true : null}
+          class:list={['flex flex-col', index !== 0 && 'toc-scroll-overlay pointer-events-none absolute inset-0']}
+        >
+          {links.map((link) => (
+            <TocLink link={link} active={index !== 0} />
+          ))}
+        </ul>
+      ))}
     </div>
   </nav>
   <div
@@ -65,17 +66,17 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
     class="inset-auto mt-2 max-h-[60vh] w-[calc(min(65ch,100%)-32px)] overflow-x-hidden rounded-sm border bg-surface p-4 transition-[clip-path,overlay,display] transition-discrete [clip-path:inset(0_0_100%_0)] position-area-bottom open:[clip-path:inset(0_0_0_0)] starting:open:[clip-path:inset(0_0_100%_0)]"
     popover
   >
-    <div data-toc-root class="grid grid-cols-1 grid-rows-1">
-      <ul class="col-start-1 row-start-1 flex flex-col">
-        {links.map((link) => (
-          <TocLink link={link} />
-        ))}
-      </ul>
-      <ul aria-hidden="true" class="toc-scroll-overlay pointer-events-none col-start-1 row-start-1 flex flex-col">
-        {links.map((link) => (
-          <TocLink link={link} active />
-        ))}
-      </ul>
+    <div class="relative">
+      {Array.from({ length: 2 }).map((_, index) => (
+        <ul
+          aria-hidden={index !== 0 ? true : null}
+          class:list={['flex flex-col', index !== 0 && 'toc-scroll-overlay pointer-events-none absolute inset-0']}
+        >
+          {links.map((link) => (
+            <TocLink link={link} active={index !== 0} />
+          ))}
+        </ul>
+      ))}
     </div>
   </div>
 </aside>
