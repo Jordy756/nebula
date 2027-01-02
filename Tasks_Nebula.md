@@ -7,6 +7,5 @@
 - [ ] Hacer el responsive.
   - [ ] Ajustar el home.
   - [ ] Ajustar el Footer.
-  - [ ] Sidebar.
 - [ ] Logo para modo oscuro y claro.
 - [ ] Sidebar.

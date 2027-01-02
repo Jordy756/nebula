@@ -28,58 +28,54 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
 <aside
   data-pagefind-ignore
   class:list={[
-    'sticky top-16 left-0 z-10 flex max-h-screen scrollbar-none flex-col overflow-y-auto border-b grid-area-toc max-xl:bg-background lg:top-2 xl:top-0 xl:py-12',
+    'sticky top-18 left-0 z-50 flex max-h-screen scrollbar-none flex-col overflow-y-auto border-b grid-area-toc max-xl:bg-background lg:top-2 xl:top-0 xl:py-12',
     'max-lg:before:pointer-events-none max-lg:before:absolute max-lg:before:-top-2 max-lg:before:left-0 max-lg:before:size-8 max-lg:before:rounded-tl-2xl max-lg:before:border-t-8 max-lg:before:border-l-8 max-lg:before:border-surface',
     'max-lg:after:pointer-events-none max-lg:after:absolute max-lg:after:-top-2 max-lg:after:right-0 max-lg:after:size-8 max-lg:after:rounded-tr-2xl max-lg:after:border-t-8 max-lg:after:border-r-8 max-lg:after:border-surface',
   ]}
 >
-  <nav class="mx-auto flex w-[min(65ch,100%)] flex-col gap-2 p-4 max-xl:items-start lg:p-4 lg:pl-0 xl:py-0">
-    <button class="flex w-full items-center gap-2 xl:pointer-events-none" popovertarget="toc-popover">
-      <TocIcon />
-      <h3 class="text-base font-semibold">{t('docs.toc.title')}</h3>
-      <ChevronIcon
-        width={20}
-        height={20}
-        class="ml-auto -rotate-90 transition-[rotate] xl:hidden [aside:has(#toc-popover:popover-open)_&]:rotate-0"
-      />
-    </button>
-    <div class="relative hidden w-full xl:block">
-      {Array.from({ length: 2 }).map((_, index) => (
-        <ul
-          aria-hidden={index !== 0 ? true : null}
-          class:list={[
-            'flex flex-col',
-            index !== 0 &&
-              'pointer-events-none absolute inset-0 animate-toc-progress bg-background timeline-scroll-[root]',
-          ]}
-        >
-          {links.map((link) => (
-            <TocLink link={link} active={index !== 0} />
+  {[false, true].map((isMenu) => {
+    const Container = isMenu ? 'nav' : 'div';
+
+    return (
+      <Container
+        id={isMenu ? 'toc-popover' : undefined}
+        popover={isMenu ? '' : undefined}
+        class:list={[
+          isMenu
+            ? 'inset-auto mt-2 max-h-[60vh] w-[calc(min(65ch,100%)-32px)] overflow-x-hidden rounded-sm border bg-surface p-4 transition-[clip-path,overlay,display] transition-discrete clip-path-inset-[0_0_100%_0] position-area-bottom open:clip-path-inset-[0_0_0_0] xl:hidden starting:open:clip-path-inset-[0_0_100%_0]'
+            : 'mx-auto flex w-[min(65ch,100%)] flex-col gap-2 p-4 max-xl:items-start lg:p-4 lg:pl-0 xl:py-0',
+        ]}
+      >
+        {!isMenu && (
+          <button class="flex w-full items-center gap-2 xl:pointer-events-none" popovertarget="toc-popover">
+            <TocIcon />
+            <h3 class="text-base font-semibold">{t('docs.toc.title')}</h3>
+            <ChevronIcon
+              width={20}
+              height={20}
+              class="ml-auto -rotate-90 transition-[rotate] xl:hidden [aside:has(#toc-popover:popover-open)_&]:rotate-0"
+            />
+          </button>
+        )}
+        <div class:list={['relative w-full', !isMenu && 'hidden xl:block']}>
+          {Array.from({ length: 2 }).map((_, index) => (
+            <ul
+              aria-hidden={index !== 0 ? true : null}
+              class:list={[
+                'flex flex-col',
+                index !== 0 && [
+                  'pointer-events-none absolute inset-0 animate-toc-progress timeline-scroll-[root]',
+                  isMenu ? 'bg-surface' : 'bg-background',
+                ],
+              ]}
+            >
+              {links.map((link) => (
+                <TocLink link={link} active={index !== 0} />
+              ))}
+            </ul>
           ))}
-        </ul>
-      ))}
-    </div>
-  </nav>
-  <div
-    id="toc-popover"
-    class="inset-auto mt-2 max-h-[60vh] w-[calc(min(65ch,100%)-32px)] overflow-x-hidden rounded-sm border bg-surface p-4 transition-[clip-path,overlay,display] transition-discrete clip-path-inset-[0_0_100%_0] position-area-bottom open:clip-path-inset-[0_0_0_0] xl:hidden starting:open:clip-path-inset-[0_0_100%_0]"
-    popover
-  >
-    <div class="relative">
-      {Array.from({ length: 2 }).map((_, index) => (
-        <ul
-          aria-hidden={index !== 0 ? true : null}
-          class:list={[
-            'flex flex-col',
-            index !== 0 &&
-              'pointer-events-none absolute inset-0 animate-toc-progress bg-surface timeline-scroll-[root]',
-          ]}
-        >
-          {links.map((link) => (
-            <TocLink link={link} active={index !== 0} />
-          ))}
-        </ul>
-      ))}
-    </div>
-  </div>
+        </div>
+      </Container>
+    );
+  })}
 </aside>

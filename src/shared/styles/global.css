@@ -158,8 +158,6 @@
 @layer base {
   :root {
     interpolate-size: allow-keywords;
-    container-name: toc-scroll;
-    container-type: scroll-state;
   }
 
   :is(h1, h2, h3, h4, h5, h6) {

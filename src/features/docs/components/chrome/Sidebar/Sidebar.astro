@@ -1,8 +1,15 @@
 ---
 import { buildSidebar } from '@features/docs/scripts/lib/sidebar.ts';
+import ArrowOutwardIcon from '@shared/components/icons/ArrowOutwardIcon.astro';
+import GithubIcon from '@shared/components/icons/GithubIcon.astro';
+import PanelIcon from '@shared/components/icons/PanelIcon.astro';
+import LanguagePicker from '@shared/components/ui/LanguagePicker.astro';
+import Logo from '@shared/components/ui/Logo.astro';
+import ThemePicker from '@shared/components/ui/ThemePicker.astro';
 import { getCurrentLocale, useTranslations } from '@shared/i18n/utils.ts';
 import { getCollection } from 'astro:content';
-import SidebarBody from './SidebarBody.astro';
+import SearchTrigger from '../../ui/SearchTrigger.astro';
+import SidebarItem from './SidebarItem.astro';
 
 interface Props {
   class?: string;
@@ -14,7 +21,7 @@ const t = useTranslations(currentLocale);
 const currentPath = Astro.url.pathname;
 
 const docs = await getCollection('docs');
-const sidebar = buildSidebar(docs, currentLocale);
+const navigation = buildSidebar(docs, currentLocale);
 
 const socialLinks = [{ href: 'https://github.com/Jordy756/nebula', title: t('nav.nebula') }];
 ---
@@ -22,25 +29,94 @@ const socialLinks = [{ href: 'https://github.com/Jordy756/nebula', title: t('nav
 <aside
   data-pagefind-ignore
   class:list={[
-    'sticky top-0 left-0 z-100 max-h-screen bg-surface xl:before:absolute xl:before:top-0 xl:before:right-full xl:before:h-full xl:before:w-screen xl:before:bg-surface',
+    'sticky top-0 left-0 z-50 max-h-screen bg-surface xl:before:absolute xl:before:top-0 xl:before:right-full xl:before:h-full xl:before:w-screen xl:before:bg-surface',
     className,
   ]}
   transition:persist={`sidebar-${currentLocale}`}
 >
-  <div
-    class:list={[
-      'relative flex h-full w-[min(65ch,100%)] flex-col max-lg:mx-auto lg:w-[min(100%,300px)] xl:ml-auto',
-      'lg:before:pointer-events-none lg:before:absolute lg:before:top-0 lg:before:-right-6 lg:before:size-8 lg:before:rounded-tl-2xl lg:before:border-t-8 lg:before:border-l-8 lg:before:border-surface',
-      'lg:after:pointer-events-none lg:after:absolute lg:after:-right-6 lg:after:bottom-0 lg:after:size-8 lg:after:rounded-bl-2xl lg:after:border-b-8 lg:after:border-l-8 lg:after:border-surface',
-    ]}
-  >
-    <SidebarBody navigation={sidebar} currentPath={currentPath} currentLocale={currentLocale} />
-  </div>
-  <div
-    id="sidebar-open"
-    class="inset-[unset] top-0 right-0 h-dvh w-[min(350px,80%)] translate-x-full flex-col overlay-backdrop bg-surface transition-[translate,overlay,display] transition-discrete will-change-[translate] open:flex open:translate-x-0 starting:open:translate-x-full"
-    popover
-  >
-    <SidebarBody navigation={sidebar} currentPath={currentPath} currentLocale={currentLocale} isMenu />
-  </div>
+  {[false, true].map((isMenu) => (
+    <div
+      id={isMenu ? 'sidebar-open' : undefined}
+      popover={isMenu ? '' : undefined}
+      class:list={[
+        isMenu
+          ? 'inset-[unset] top-0 right-0 h-dvh w-[min(350px,80%)] translate-x-full flex-col rounded-sm overlay-backdrop bg-surface transition-[translate,overlay,display] transition-discrete will-change-[translate] open:flex open:translate-x-0 starting:open:translate-x-full'
+          : [
+              'relative flex h-full w-[min(65ch,100%)] flex-col max-lg:mx-auto lg:w-[min(100%,300px)] xl:ml-auto',
+              'lg:before:pointer-events-none lg:before:absolute lg:before:top-0 lg:before:-right-6 lg:before:size-8 lg:before:rounded-tl-2xl lg:before:border-t-8 lg:before:border-l-8 lg:before:border-surface',
+              'lg:after:pointer-events-none lg:after:absolute lg:after:-right-6 lg:after:bottom-0 lg:after:size-8 lg:after:rounded-bl-2xl lg:after:border-b-8 lg:after:border-l-8 lg:after:border-surface',
+            ],
+      ]}
+    >
+      <header
+        class:list={[
+          'relative flex p-4 after:absolute after:top-full after:left-0 after:h-4 after:w-full after:bg-linear-to-b after:from-surface after:to-transparent',
+          !isMenu && 'gap-4 max-lg:items-center max-lg:overflow-hidden lg:flex-col',
+        ]}
+      >
+        <Logo />
+        {!isMenu && (
+          <>
+            <SearchTrigger />
+            <button popovertarget="sidebar-open" class="lg:hidden">
+              <PanelIcon />
+            </button>
+          </>
+        )}
+      </header>
+      <nav
+        class:list={['w-full flex-1 scrollbar-none overflow-y-auto p-4', !isMenu && 'max-lg:hidden']}
+        aria-label={t('nav.main')}
+      >
+        <ul>
+          {navigation.map((node) => (
+            <SidebarItem node={node} currentPath={currentPath} />
+          ))}
+        </ul>
+      </nav>
+      <footer
+        class:list={[
+          'relative p-4 after:absolute after:bottom-full after:left-0 after:h-4 after:w-full after:bg-linear-to-t after:from-surface after:to-transparent',
+          !isMenu && 'max-lg:hidden',
+        ]}
+      >
+        <div class="flex flex-col gap-2 rounded-sm border p-2">
+          <div class="flex items-center justify-between gap-4">
+            <a
+              href="https://github.com/withastro/astro"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t('nav.github.ariaLabel')}
+              title={t('nav.github.ariaLabel')}
+              class="transition-opacity hover:opacity-75"
+            >
+              <GithubIcon width={22} class="size-5.5" />
+            </a>
+            <div class="flex items-center gap-1">
+              <LanguagePicker />
+              <ThemePicker />
+            </div>
+          </div>
+          <hr />
+          <nav>
+            <ul class="flex flex-col gap-2">
+              {socialLinks.map(({ href, title }) => (
+                <li>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group flex items-center gap-2 transition-opacity hover:opacity-75"
+                  >
+                    <span class="flex-1">{title}</span>
+                    <ArrowOutwardIcon />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  ))}
 </aside>
