@@ -10,4 +10,3 @@
   - [ ] Sidebar.
 - [ ] Logo para modo oscuro y claro.
 - [ ] Sidebar.
-- [ ] Search Modal.

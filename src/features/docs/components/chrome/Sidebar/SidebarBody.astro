@@ -6,6 +6,9 @@ import LanguagePicker from '@shared/components/ui/LanguagePicker.astro';
 import ThemePicker from '@shared/components/ui/ThemePicker.astro';
 import { useTranslations, type Locale } from '@shared/i18n/utils.ts';
 import SidebarItem from './SidebarItem.astro';
+import Logo from '@shared/components/ui/Logo.astro';
+import SearchTrigger from '../../ui/SearchTrigger.astro';
+import PanelIcon from '@shared/components/icons/PanelIcon.astro';
 
 interface Props {
   navigation: NavNode[];
@@ -17,10 +20,29 @@ interface Props {
 const { navigation, currentPath, currentLocale, isMenu = false } = Astro.props;
 const t = useTranslations(currentLocale);
 
-const socialLinks = [{ href: 'https://github.com/Jordy756/nebula', title: t('nav.nebula') }];
+
 ---
 
-<nav class="w-full flex-1 scrollbar-none overflow-y-auto p-4 max-lg:hidden" aria-label={t('nav.main')}>
+<header
+  class:list={[
+    'relative flex p-4 after:absolute after:top-full after:left-0 after:h-4 after:w-full after:bg-linear-to-b after:from-surface after:to-transparent',
+    !isMenu && 'gap-4 max-lg:items-center max-lg:overflow-hidden lg:flex-col',
+  ]}
+>
+  <Logo />
+  {!isMenu && (
+    <>
+      <SearchTrigger />
+      <button popovertarget="sidebar-open" class="lg:hidden">
+        <PanelIcon />
+      </button>
+    </>
+  )}
+</header>
+<nav
+  class:list={['w-full flex-1 scrollbar-none overflow-y-auto p-4', !isMenu && 'max-lg:hidden']}
+  aria-label={t('nav.main')}
+>
   <ul>
     {navigation.map((node) => (
       <SidebarItem node={node} currentPath={currentPath} />

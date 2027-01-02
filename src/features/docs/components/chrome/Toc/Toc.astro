@@ -49,7 +49,8 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
           aria-hidden={index !== 0 ? true : null}
           class:list={[
             'flex flex-col',
-            index !== 0 && 'pointer-events-none absolute inset-0 animate-toc-progress timeline-scroll-[root]',
+            index !== 0 &&
+              'pointer-events-none absolute inset-0 animate-toc-progress bg-background timeline-scroll-[root]',
           ]}
         >
           {links.map((link) => (
@@ -70,7 +71,8 @@ const links = filteredHeadings.map(({ slug, text, depth }, index) => {
           aria-hidden={index !== 0 ? true : null}
           class:list={[
             'flex flex-col',
-            index !== 0 && 'pointer-events-none absolute inset-0 animate-toc-progress timeline-scroll-[root]',
+            index !== 0 &&
+              'pointer-events-none absolute inset-0 animate-toc-progress bg-surface timeline-scroll-[root]',
           ]}
         >
           {links.map((link) => (

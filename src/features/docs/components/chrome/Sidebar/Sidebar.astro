@@ -1,10 +1,7 @@
 ---
-import PanelIcon from '@shared/components/icons/PanelIcon.astro';
-import Logo from '@shared/components/ui/Logo.astro';
+import { buildSidebar } from '@features/docs/scripts/lib/sidebar.ts';
 import { getCurrentLocale, useTranslations } from '@shared/i18n/utils.ts';
 import { getCollection } from 'astro:content';
-import { buildSidebar } from '@features/docs/scripts/lib/sidebar.ts';
-import SearchTrigger from '@features/docs/components/ui/SearchTrigger.astro';
 import SidebarBody from './SidebarBody.astro';
 
 interface Props {
@@ -18,6 +15,8 @@ const currentPath = Astro.url.pathname;
 
 const docs = await getCollection('docs');
 const sidebar = buildSidebar(docs, currentLocale);
+
+const socialLinks = [{ href: 'https://github.com/Jordy756/nebula', title: t('nav.nebula') }];
 ---
 
 <aside
@@ -35,13 +34,6 @@ const sidebar = buildSidebar(docs, currentLocale);
       'lg:after:pointer-events-none lg:after:absolute lg:after:-right-6 lg:after:bottom-0 lg:after:size-8 lg:after:rounded-bl-2xl lg:after:border-b-8 lg:after:border-l-8 lg:after:border-surface',
     ]}
   >
-    <header class="relative flex gap-4 p-4 max-lg:items-center lg:flex-col lg:after:absolute lg:after:top-full lg:after:left-0 lg:after:h-4 lg:after:w-full lg:after:bg-linear-to-b lg:after:from-surface lg:after:to-transparent">
-      <Logo />
-      <SearchTrigger />
-      <button popovertarget="sidebar-open" class="lg:hidden">
-        <PanelIcon />
-      </button>
-    </header>
     <SidebarBody navigation={sidebar} currentPath={currentPath} currentLocale={currentLocale} />
   </div>
   <div
@@ -49,9 +41,6 @@ const sidebar = buildSidebar(docs, currentLocale);
     class="inset-[unset] top-0 right-0 h-dvh w-[min(350px,80%)] translate-x-full flex-col overlay-backdrop bg-surface transition-[translate,overlay,display] transition-discrete will-change-[translate] open:flex open:translate-x-0 starting:open:translate-x-full"
     popover
   >
-    <header class="relative flex p-4 after:absolute after:top-full after:left-0 after:h-4 after:w-full after:bg-linear-to-b after:from-surface after:to-transparent">
-      <Logo />
-    </header>
     <SidebarBody navigation={sidebar} currentPath={currentPath} currentLocale={currentLocale} isMenu />
   </div>
 </aside>
