@@ -1,26 +1,26 @@
-import { getPagefind, setPagefindLanguage, type PagefindResultData } from '@shared/scripts/lib/pagefind.ts';
-import { useTranslations } from '@shared/i18n/utils.ts';
+import { getPagefind, type PagefindResultData } from '@shared/scripts/lib/pagefind.ts';
+import { useTranslations, type Locale } from '@shared/i18n/utils.ts';
 
-const escape = (s: string | null | undefined): string =>
-  (s ?? '').replace(
+const escapeHtml = (value: string | null | undefined): string =>
+  (value ?? '').replace(
     /[&<>"']/g,
-    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c,
+    (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character] ?? character,
   );
 
-const renderSub = (sub: PagefindResultData['sub_results'][number]): string =>
-  `<li><a href="${escape(sub.url)}">${sub.excerpt}</a></li>`;
+const renderSearchResults = (results: PagefindResultData[]): string =>
+  results
+    .map(({ meta, sub_results: subResults }) => {
+      return `<li><h3>${escapeHtml(meta.title)}</h3><ul>${subResults
+        .map(({ url, excerpt }) => `<li><a href="${escapeHtml(url)}">${excerpt}</a></li>`)
+        .join('')}</ul></li>`;
+    })
+    .join('');
 
-const renderResult = (r: PagefindResultData): string => {
-  const children = r.sub_results.length ? `<ul>${r.sub_results.map(renderSub).join('')}</ul>` : '';
-
-  return `<li><h3>${escape(r.meta.title)}</h3>${children}</li>`;
-};
-
-const formatCount = (count: number, locale: string, t: ReturnType<typeof useTranslations>): string => {
+const formatResultCount = (count: number, locale: string, t: ReturnType<typeof useTranslations>): string => {
   const templates = t('docs.search.resultsCount') as Record<Intl.LDMLPluralRule, string>;
-  const rule = new Intl.PluralRules(locale).select(count) as Intl.LDMLPluralRule;
+  const pluralRule = new Intl.PluralRules(locale).select(count) as Intl.LDMLPluralRule;
 
-  return (templates[rule] ?? templates.other).replace('{count}', String(count));
+  return (templates[pluralRule] ?? templates.other).replace('{count}', String(count));
 };
 
 let activeController: AbortController | null = null;
@@ -41,67 +41,54 @@ export const setupSearch = async (): Promise<void> => {
 
   if (!input || !status || !list || !spinner) return;
 
-  const locale = (document.documentElement.lang || 'en') as Parameters<typeof useTranslations>[0];
+  const locale = (document.documentElement.lang || 'en') as Locale;
   const t = useTranslations(locale);
 
-  let pagefindPromise: ReturnType<typeof getPagefind> | undefined;
-  let request = 0;
-
-  const render = async (term: string, current: number): Promise<void> => {
-    const stale = () => signal.aborted || current !== request;
-    if (stale()) return;
+  const searchAndRender = async (term: string): Promise<void> => {
+    const isStale = () => signal.aborted || term !== input.value.trim();
+    if (isStale()) return;
 
     if (term === '') {
       list.innerHTML = '';
-      status.textContent = formatCount(0, locale, t);
+      status.textContent = formatResultCount(0, locale, t);
+      status.classList.remove('hidden');
+      spinner.classList.add('hidden');
       return;
     }
 
-    status.classList.add('hidden');
-    spinner.classList.remove('hidden');
-
     try {
-      pagefindPromise ??= getPagefind().then(async (pagefind) => {
-        if (pagefind) await setPagefindLanguage(locale);
-        return pagefind;
-      });
-      const pagefind = await pagefindPromise;
+      const pagefind = await getPagefind(locale);
       if (!pagefind) throw new Error('Pagefind unavailable');
-      if (stale()) return;
-      const search = await pagefind.debouncedSearch(term, {}, 300);
+      if (isStale()) return;
+      const searchResponse = await pagefind.debouncedSearch(term, {}, 300);
 
-      if (stale() || !search) return;
+      if (isStale() || !searchResponse) return;
 
-      const data = await Promise.all(search.results.map((r) => r.data()));
-      const totalResults = data.reduce((s, r) => s + r.sub_results.length, 0);
+      status.classList.add('hidden');
+      spinner.classList.remove('hidden');
 
-      if (stale()) return;
+      const results = await Promise.all(searchResponse.results.map((result) => result.data()));
+      const totalResults = results.reduce((total, result) => total + result.sub_results.length, 0);
 
-      status.textContent = formatCount(totalResults, locale, t);
-      list.innerHTML = data.map(renderResult).join('');
+      if (isStale()) return;
+
+      status.textContent = formatResultCount(totalResults, locale, t);
+      list.innerHTML = renderSearchResults(results);
     } catch (error) {
-      if (stale()) return;
-      pagefindPromise = undefined;
+      if (isStale()) return;
       status.textContent = t('docs.search.unavailable') + '';
       list.innerHTML = '';
     } finally {
-      if (stale()) return;
+      if (isStale()) return;
 
       status.classList.remove('hidden');
       spinner.classList.add('hidden');
     }
   };
 
-  const handleInput = (e: Event) => {
-    const term = (e.currentTarget as HTMLInputElement).value.trim();
-    const current = ++request;
-    if (term) {
-      render(term, current);
-    } else {
-      spinner.classList.add('hidden');
-      status.classList.remove('hidden');
-      render(term, current);
-    }
+  const handleInput = (event: Event) => {
+    const term = (event.currentTarget as HTMLInputElement).value.trim();
+    searchAndRender(term);
   };
 
   input.addEventListener('input', handleInput, { signal });

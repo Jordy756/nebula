@@ -25,24 +25,20 @@ export interface PagefindClient {
 
 const url = `${(import.meta.env.BASE_URL ?? '/').replace(/\/$/, '')}/pagefind/pagefind.js`;
 
-let instance: PagefindClient | null = null;
+let instance: Promise<PagefindClient | null> | null = null;
 
-export const getPagefind = async (): Promise<PagefindClient | null> => {
-  if (instance) return instance;
-  try {
-    instance = (await import(/* @vite-ignore */ url)) as PagefindClient;
-    return instance;
-  } catch (error) {
-    console.error('Failed to load Pagefind', error);
-    return null;
-  }
-};
+export const getPagefind = (language: string): Promise<PagefindClient | null> => {
+  instance ??= import(/* @vite-ignore */ url)
+    .then(async (pagefind) => {
+      const client = pagefind as PagefindClient;
+      await client.options({ language });
+      return client;
+    })
+    .catch((error: unknown) => {
+      console.error('Failed to load Pagefind', error);
+      instance = null;
+      return null;
+    });
 
-export const setPagefindLanguage = async (language: string): Promise<void> => {
-  const pf = await getPagefind();
-  if (!pf) return;
-
-  await pf.destroy();
-  await pf.options({ language });
-  await pf.init();
+  return instance;
 };
